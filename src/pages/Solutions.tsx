@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
+import { Reveal } from '@/components/common/Reveal';
 import { SOLUTIONS } from '@/data/solutions';
 import { SERVICES } from '@/data/services';
 import {
@@ -68,7 +69,7 @@ export const Solutions: React.FC = () => {
       <section className="bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <Reveal className="lg:col-span-7 space-y-5">
               <SectionEyebrow align="left" variant="dark">
                 Architectural Solutions
               </SectionEyebrow>
@@ -85,7 +86,7 @@ export const Solutions: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
+                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
                 >
                   Discuss Your Architecture
                 </Button>
@@ -93,15 +94,15 @@ export const Solutions: React.FC = () => {
                   href="/services"
                   variant="outline"
                   size="lg"
-                  className="rounded-[5px] border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
+                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
                 >
                   Explore Underlying Services
                 </Button>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Quick-Select Matrix */}
-            <div className="lg:col-span-5 bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-6 space-y-4">
+            <Reveal delay={0.12} className="lg:col-span-5 bg-cygnusa-cosmic/30 border border-white/15 rounded-2xl p-6 space-y-4">
               <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cygnusa-gold font-heading block">
                 6 Core Solution Domains
               </span>
@@ -110,7 +111,7 @@ export const Solutions: React.FC = () => {
                   <a
                     key={sol.id}
                     href={`#${sol.slug}`}
-                    className="group flex items-center justify-between px-3.5 py-2.5 rounded-[5px] bg-cygnusa-void/70 border border-white/10 hover:border-cygnusa-sky text-xs font-medium text-slate-200 hover:text-white transition-colors"
+                    className="group flex items-center justify-between px-4 py-2.5 rounded-full bg-cygnusa-void/70 border border-white/10 hover:border-cygnusa-sky text-xs font-medium text-slate-200 hover:text-white transition-colors"
                   >
                     <span className="truncate">
                       0{idx + 1}. {sol.title}
@@ -119,7 +120,7 @@ export const Solutions: React.FC = () => {
                   </a>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -148,7 +149,7 @@ export const Solutions: React.FC = () => {
 
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white text-xs font-semibold transition-colors shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cygnusa-cosmic hover:bg-cygnusa-void text-white text-xs font-semibold transition-colors shrink-0"
             >
               <span>Consult Our Architects</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -185,7 +186,8 @@ export const Solutions: React.FC = () => {
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   )}
                 >
-                  <div className="rounded-xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card group">
+                  <Reveal className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card hover:shadow-xl transition-all duration-300 group">
+                    <div className="absolute top-0 inset-x-0 z-10 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                     <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
                         src={sol.imageUrl}
@@ -196,7 +198,7 @@ export const Solutions: React.FC = () => {
                     </div>
                     <div className="p-5 bg-cygnusa-void text-white flex items-center justify-between gap-4 border-t border-white/10">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic flex items-center justify-center text-white shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-cygnusa-cosmic flex items-center justify-center text-white shrink-0">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
@@ -212,7 +214,7 @@ export const Solutions: React.FC = () => {
                         {sol.statHighlight.value}
                       </span>
                     </div>
-                  </div>
+                  </Reveal>
                 </div>
 
                 {/* Narrative & Friction vs Outcomes (7 cols) */}
@@ -274,7 +276,7 @@ export const Solutions: React.FC = () => {
                       variant="primary"
                       size="md"
                       withArrow
-                      className="rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
+                      className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
                     >
                       Discuss Your Architecture
                     </Button>

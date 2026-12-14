@@ -419,25 +419,25 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Microsoft 365 & Azure Enterprise Licensing',
             description: 'Volume discount tiers, license rightsizing, and automated provisioning.',
-            href: '/services/software-hardware-reseller',
+            href: '/services/software-reseller',
           },
           {
             title: 'Enterprise Cybersecurity Procurement',
-            description: 'Authorized licensing for CrowdStrike, SentinelOne, Sophos, and Fortinet firewalls.',
-            href: '/services/software-hardware-reseller',
+            description: 'Authorized licensing for Sophos, Microsoft, Google, AWS, Adobe, and Zoho.',
+            href: '/services/software-reseller',
           },
           {
             title: 'Commercial Hardware Solutions',
-            description: 'Pre-configured laptops and servers from Dell, HP, and Lenovo with warranty support.',
-            href: '/services/software-hardware-reseller',
+            description: 'Pre-configured laptops, servers, and networking from HP, Lenovo, Zebra, and TP-Link.',
+            href: '/services/hardware-reseller',
           },
         ],
         featureCard: {
           title: 'Tier-1 Pricing & Consolidated Billing',
-          description: 'Save up to 20% on cloud and software subscriptions with a single trusted procurement partner.',
+          description: 'Save on cloud and software subscriptions with a single trusted procurement partner.',
           image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-          linkText: 'Explore Procurement',
-          linkHref: '/services/software-hardware-reseller',
+          linkText: 'Explore Software Reseller',
+          linkHref: '/services/software-reseller',
         },
       },
     ],
@@ -929,12 +929,12 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Microsoft Solutions Partner',
             description: 'Certified cloud solutions across Azure, Microsoft 365, and enterprise licensing.',
-            href: '/contact',
+            href: '/partners',
           },
           {
             title: 'Cybersecurity Alliances',
             description: 'Authorized deployment partners for CrowdStrike, SentinelOne, Sophos, and Fortinet.',
-            href: '/contact',
+            href: '/partners',
           },
         ],
         featureCard: {
@@ -955,17 +955,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Amazon Web Services (AWS)',
             description: 'Well-Architected Framework reviews, ECS/EKS migrations, and serverless builds.',
-            href: '/contact',
+            href: '/partners',
           },
           {
             title: 'Microsoft Azure',
             description: 'Hybrid cloud environments, Active Directory federation, and Azure AI pipelines.',
-            href: '/contact',
+            href: '/partners',
           },
           {
             title: 'Google Cloud Platform (GCP)',
             description: 'Big data pipelines, Kubernetes engine deployments, and machine learning.',
-            href: '/contact',
+            href: '/partners',
           },
         ],
         featureCard: {
@@ -1003,5 +1003,17 @@ export const NAVIGATION_DATA: NavItem[] = [
         },
       },
     ],
+  },
+  {
+    id: 'products',
+    label: 'Products',
+    href: '/products',
+    hasMegaMenu: false,
+  },
+  {
+    id: 'careers',
+    label: 'Careers',
+    href: '/careers',
+    hasMegaMenu: false,
   },
 ];

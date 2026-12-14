@@ -9,8 +9,6 @@ import { SERVICES } from '@/data/services';
 import { CASE_STUDIES } from '@/data/caseStudies';
 import {
   ArrowRight,
-  ChevronDown,
-  ChevronUp,
   ShieldCheck,
   Zap,
   Layers,
@@ -20,6 +18,7 @@ import {
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { EditorialCaseCard } from '@/components/common/EditorialCaseCard';
+import { Reveal } from '@/components/common/Reveal';
 import { cn } from '@/lib/utils';
 
 interface ServiceVspConfig {
@@ -218,11 +217,9 @@ const DEFAULT_VSP_CONFIG: ServiceVspConfig = {
 export const ServiceDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [activeTab, setActiveTab] = useState<number>(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
     setActiveTab(0);
-    setOpenFaq(0);
   }, [slug]);
 
   const service = SERVICES.find((s) => s.slug === slug);
@@ -301,7 +298,7 @@ export const ServiceDetail: React.FC = () => {
 
         <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <Reveal className="lg:col-span-7 space-y-5">
               <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
                 {service.category} · {config.heroKicker}
               </span>
@@ -324,7 +321,7 @@ export const ServiceDetail: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
+                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
                 >
                   Book a Free Consultation
                 </Button>
@@ -332,14 +329,14 @@ export const ServiceDetail: React.FC = () => {
                   href="#portfolio"
                   variant="outline"
                   size="lg"
-                  className="rounded-[5px] border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
+                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
                 >
                   Compare Engagement Tiers
                 </Button>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5">
+            <Reveal delay={0.14} className="lg:col-span-5">
               <div className="rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900 aspect-[16/10]">
                 <img
                   src={service.imageUrl}
@@ -348,7 +345,7 @@ export const ServiceDetail: React.FC = () => {
                   loading="eager"
                 />
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -358,7 +355,7 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
-          <div className="max-w-2xl mx-auto text-center mb-14 space-y-3">
+          <Reveal className="max-w-2xl mx-auto text-center mb-14 space-y-3">
             <SectionEyebrow>Unified Methodology</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
               Built for reliability, speed, and scale
@@ -366,14 +363,19 @@ export const ServiceDetail: React.FC = () => {
             <p className="text-sm text-cygnusa-mist font-sans">
               Four foundational pillars powering every CYGNUSA {service.title} engagement.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {fourPillars.map((pillar, idx) => {
               const PillarIcon = pillar.Icon;
               return (
-                <div key={idx} className="space-y-3">
-                  <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
+                <Reveal
+                  key={idx}
+                  delay={idx * 0.08}
+                  className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-white p-6 shadow-subtle hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3"
+                >
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                  <div className="w-10 h-10 rounded-xl bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
                     <PillarIcon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold font-heading text-cygnusa-cosmic leading-snug">
@@ -382,7 +384,7 @@ export const ServiceDetail: React.FC = () => {
                   <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
                     {pillar.description}
                   </p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -394,72 +396,102 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
-          <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
+          <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>The Power of One Partner</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
               Modernize mission-critical operations
             </h2>
-          </div>
+          </Reveal>
 
-          {/* Horizontal Tab Selector */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {platformTabs.map((tab, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setActiveTab(idx)}
-                className={cn(
-                  'px-4 py-2.5 rounded-[5px] text-xs sm:text-sm font-semibold font-sans transition-all cursor-pointer border',
-                  activeTab === idx
-                    ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-sm'
-                    : 'bg-white text-cygnusa-void border-cygnusa-border hover:border-cygnusa-cosmic/60'
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Active Tab Showcase Card */}
-          <div className="bg-white rounded-2xl border border-cygnusa-border shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 p-8 sm:p-12 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-sky font-heading block">
-                0{activeTab + 1} · Core Capability
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void leading-snug">
-                {platformTabs[activeTab].fullTitle}
-              </h3>
-              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
-                {platformTabs[activeTab].description}
-              </p>
-
-              <div className="p-4 rounded-xl bg-cygnusa-ether border border-cygnusa-border space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
-                  Challenge Addressed
-                </span>
-                <p className="text-xs sm:text-sm text-cygnusa-void font-sans">
-                  {platformTabs[activeTab].challengeSolved}
-                </p>
-              </div>
-
-              <div className="pt-1">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cygnusa-sky hover:underline"
-                >
-                  <span>Schedule a technical walkthrough</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left: Vertical Interactive Selector Cards */}
+            <div className="lg:col-span-5 flex flex-col gap-3">
+              {platformTabs.map((tab, idx) => {
+                const isActive = activeTab === idx;
+                return (
+                  <Reveal key={idx} delay={idx * 0.06}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab(idx)}
+                      className={cn(
+                        'w-full text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-start gap-4',
+                        isActive
+                          ? 'bg-white border-cygnusa-sky shadow-card ring-1 ring-cygnusa-sky/20'
+                          : 'bg-white/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-cosmic/40'
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          'w-9 h-9 rounded-full text-xs font-bold font-heading flex items-center justify-center shrink-0 transition-colors',
+                          isActive
+                            ? 'bg-cygnusa-sky text-white'
+                            : 'bg-cygnusa-ether text-cygnusa-cosmic border border-cygnusa-border'
+                        )}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div className="space-y-1">
+                        <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void block">
+                          {tab.label}
+                        </span>
+                        <p className="text-xs text-cygnusa-mist font-sans line-clamp-2">
+                          {tab.fullTitle}
+                        </p>
+                      </div>
+                    </button>
+                  </Reveal>
+                );
+              })}
             </div>
 
-            <div className="lg:col-span-6 h-full min-h-[300px] lg:min-h-[400px] bg-cygnusa-void">
-              <img
-                src={platformTabs[activeTab].image}
-                alt={platformTabs[activeTab].fullTitle}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            {/* Right: Dark Cosmic Spotlight Card */}
+            <Reveal delay={0.12} className="lg:col-span-7">
+              <div className="h-full bg-cygnusa-void text-white rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col justify-between">
+                <div className="relative h-52 sm:h-60 bg-slate-900 overflow-hidden">
+                  <img
+                    src={platformTabs[activeTab].image}
+                    alt={platformTabs[activeTab].fullTitle}
+                    className="w-full h-full object-cover opacity-85 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/40 to-transparent" />
+                  <span className="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-cygnusa-gold text-cygnusa-void text-[11px] font-bold uppercase tracking-wider font-heading">
+                    0{activeTab + 1} · Core Capability
+                  </span>
+                </div>
+
+                <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug">
+                      {platformTabs[activeTab].fullTitle}
+                    </h3>
+                    <p className="text-sm text-slate-300 font-sans leading-relaxed">
+                      {platformTabs[activeTab].description}
+                    </p>
+
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                        Challenge Addressed
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-200 font-sans">
+                        {platformTabs[activeTab].challengeSolved}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <Button
+                      href="/contact"
+                      variant="primary"
+                      size="md"
+                      withArrow
+                      className="bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white"
+                    >
+                      Schedule a technical walkthrough
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -481,15 +513,22 @@ export const ServiceDetail: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {config.tiers.map((tier, idx) => (
-              <div
+              <Reveal
                 key={idx}
+                delay={idx * 0.08}
                 className={cn(
-                  'rounded-xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 transition-all',
+                  'group relative overflow-hidden rounded-2xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl',
                   tier.highlight
                     ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-xl'
                     : 'bg-white text-cygnusa-void border-cygnusa-border shadow-subtle'
                 )}
               >
+                <div
+                  className={cn(
+                    'absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-gold/80 to-cygnusa-sky/80 transition-transform duration-300 origin-left',
+                    tier.highlight ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  )}
+                />
                 <div className="space-y-4">
                   <div className="space-y-1">
                     {tier.highlight && (
@@ -533,7 +572,7 @@ export const ServiceDetail: React.FC = () => {
                   variant={tier.highlight ? 'primary' : 'outline'}
                   size="md"
                   className={cn(
-                    'w-full rounded-[5px]',
+                    'w-full',
                     tier.highlight
                       ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
                       : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
@@ -541,7 +580,7 @@ export const ServiceDetail: React.FC = () => {
                 >
                   Request Scope &amp; Pricing
                 </Button>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -555,7 +594,7 @@ export const ServiceDetail: React.FC = () => {
                 {service.techStack.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border text-xs rounded-[5px] text-cygnusa-void font-sans font-medium"
+                    className="px-3.5 py-1 bg-cygnusa-ether border border-cygnusa-border text-xs rounded-full text-cygnusa-void font-sans font-medium"
                   >
                     {tech}
                   </span>
@@ -586,9 +625,10 @@ export const ServiceDetail: React.FC = () => {
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
               {config.stats.map((stat, idx) => (
-                <div
+                <Reveal
                   key={idx}
-                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-xl p-6 space-y-2"
+                  delay={idx * 0.08}
+                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-xl p-6 space-y-2 hover:-translate-y-1 transition-transform duration-300"
                 >
                   <span className="block text-3xl sm:text-4xl font-bold font-heading text-cygnusa-gold">
                     {stat.value}
@@ -596,7 +636,7 @@ export const ServiceDetail: React.FC = () => {
                   <p className="text-xs text-slate-200 font-sans leading-relaxed">
                     {stat.label}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -604,55 +644,7 @@ export const ServiceDetail: React.FC = () => {
       </section>
 
       {/* ===================================================================== */}
-      {/* 6. FREQUENTLY ASKED QUESTIONS ACCORDION (2-Column Split on White)     */}
-      {/* ===================================================================== */}
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-4 space-y-3">
-              <SectionEyebrow align="left">FAQ</SectionEyebrow>
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
-                Answers to common technical and commercial questions about our {service.title} practice.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8 divide-y divide-cygnusa-border border-t border-b border-cygnusa-border">
-              {config.faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={idx} className="py-5">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
-                    >
-                      <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-sky transition-colors">
-                        {faq.q}
-                      </span>
-                      {isOpen ? (
-                        <ChevronUp className="w-4 h-4 text-cygnusa-sky shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-cygnusa-mist shrink-0" />
-                      )}
-                    </button>
-                    {isOpen && (
-                      <p className="mt-3 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed pr-6">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ===================================================================== */}
-      {/* 7. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
+      {/* 6. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
       {/* ===================================================================== */}
       {relatedCases.length > 0 && (
         <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">

@@ -80,6 +80,16 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/products" className="hover:text-cygnusa-sky transition-colors">
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link to="/careers" className="hover:text-cygnusa-sky transition-colors">
+                  Careers
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-cygnusa-sky transition-colors">
                   Contact Us
                 </Link>
@@ -126,12 +136,12 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-cygnusa-mist">
               <li>
-                <Link to="/solutions" className="hover:text-cygnusa-sky transition-colors">
+                <Link to="/solutions#cloud-infrastructure" className="hover:text-cygnusa-sky transition-colors">
                   Cloud &amp; Infrastructure
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="hover:text-cygnusa-sky transition-colors">
+                <Link to="/solutions#digital-transformation" className="hover:text-cygnusa-sky transition-colors">
                   Digital Transformation
                 </Link>
               </li>
@@ -186,7 +196,7 @@ export const Footer: React.FC = () => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cygnusa-mist gap-4">
           <p>© {new Date().getFullYear()} CYGNUSA Technologies Private Limited. All Rights Reserved.</p>
           <div className="flex items-center space-x-6">
-            <Link to="/privacy-policy" className="hover:text-cygnusa-sky transition-colors">
+            <Link to="/terms" className="hover:text-cygnusa-sky transition-colors">
               Terms of Use
             </Link>
             <Link to="/privacy-policy" className="hover:text-cygnusa-sky transition-colors">

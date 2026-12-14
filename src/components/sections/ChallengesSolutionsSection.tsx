@@ -185,7 +185,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
               </div>
 
               {/* Overlapping White Card */}
-              <div className="relative z-10 -mt-10 mx-3 sm:mx-4 flex-1 bg-white rounded-2xl border border-cygnusa-border p-5 sm:p-6 shadow-lg group-hover:-translate-y-1 group-hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between space-y-4">
+              <div className="relative z-10 -mt-10 mx-3 sm:mx-4 flex-1 bg-white rounded-2xl border border-cygnusa-border p-5 sm:p-6 shadow-lg group-hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between space-y-4">
                 <div className="space-y-2.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
                     {item.quoteAuthor}
