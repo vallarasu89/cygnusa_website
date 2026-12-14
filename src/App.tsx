@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { MotionConfig } from 'framer-motion';
 import { MainLayout } from '@/components/layout/MainLayout';
 
 // Pages
@@ -24,6 +25,36 @@ import { Terms } from '@/pages/Terms';
 import { NotFound } from '@/pages/NotFound';
 
 import { scrollToTargetElement } from '@/lib/scrollUtils';
+
+// Helper for lazy-loading named page exports cleanly without altering existing page files
+function lazyNamed<K extends string>(
+  factory: () => Promise<Record<K, React.ComponentType>>,
+  exportName: K
+) {
+  return lazy(() =>
+    factory().then((module) => ({
+      default: module[exportName],
+    }))
+  );
+}
+
+// Route-level code-split pages
+const Home = lazyNamed(() => import('@/pages/Home'), 'Home');
+const About = lazyNamed(() => import('@/pages/About'), 'About');
+const Services = lazyNamed(() => import('@/pages/Services'), 'Services');
+const ServiceDetail = lazyNamed(() => import('@/pages/ServiceDetail'), 'ServiceDetail');
+const Solutions = lazyNamed(() => import('@/pages/Solutions'), 'Solutions');
+const Industries = lazyNamed(() => import('@/pages/Industries'), 'Industries');
+const IndustryDetail = lazyNamed(() => import('@/pages/IndustryDetail'), 'IndustryDetail');
+const CaseStudies = lazyNamed(() => import('@/pages/CaseStudies'), 'CaseStudies');
+const Insights = lazyNamed(() => import('@/pages/Insights'), 'Insights');
+const InsightDetail = lazyNamed(() => import('@/pages/InsightDetail'), 'InsightDetail');
+const Partners = lazyNamed(() => import('@/pages/Partners'), 'Partners');
+const Careers = lazyNamed(() => import('@/pages/Careers'), 'Careers');
+const ProjectEstimator = lazyNamed(() => import('@/pages/ProjectEstimator'), 'ProjectEstimator');
+const Contact = lazyNamed(() => import('@/pages/Contact'), 'Contact');
+const PrivacyPolicy = lazyNamed(() => import('@/pages/PrivacyPolicy'), 'PrivacyPolicy');
+const NotFound = lazyNamed(() => import('@/pages/NotFound'), 'NotFound');
 
 // Automatically scroll to top or target hash section on route change
 const ScrollToTop: React.FC = () => {

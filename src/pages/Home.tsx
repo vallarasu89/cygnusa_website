@@ -7,12 +7,16 @@ import { PlatformCapabilitiesSection } from '@/components/sections/PlatformCapab
 import { TrustSection } from '@/components/sections/TrustSection';
 import { CapabilitiesShowcaseSection } from '@/components/sections/CapabilitiesShowcaseSection';
 import { ChallengesSolutionsSection } from '@/components/sections/ChallengesSolutionsSection';
+import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
+import { TechStackSection } from '@/components/sections/TechStackSection';
+import { DevelopmentProcessSection } from '@/components/sections/DevelopmentProcessSection';
+import { ClientSuccessStoriesSection } from '@/components/sections/ClientSuccessStoriesSection';
 import { FeaturedReportSection } from '@/components/sections/FeaturedReportSection';
 import { DeliveryProcessSection } from '@/components/sections/DeliveryProcessSection';
 import { InsightsSection } from '@/components/sections/InsightsSection';
-import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { InteractiveGlobeSection } from '@/components/sections/InteractiveGlobe3D';
 import { LogoRevealSection } from '@/components/sections/LogoRevealSection';
+import { CareersCTASection } from '@/components/sections/CareersCTASection';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
 

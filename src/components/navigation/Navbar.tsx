@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_DATA, NavItem } from '@/data/navigation';
+import {
+  buildDynamicInsightsMegaMenuCategories,
+  fetchDynamicInsightsData,
+} from '@/lib/insightsApi';
 import { MegaMenu } from './MegaMenu';
 import { MobileNavigation } from './MobileNavigation';
 import { Search, Menu, ArrowRight, ChevronDown } from 'lucide-react';
@@ -14,8 +18,25 @@ export const Navbar: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hideForSubNav, setHideForSubNav] = useState(false);
+  const [navData, setNavData] = useState<NavItem[]>(NAVIGATION_DATA);
   const location = useLocation();
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchDynamicInsightsData().then(({ categories, insights }) => {
+      if (!active || categories.length === 0) return;
+      const dynamicInsightCategories = buildDynamicInsightsMegaMenuCategories(categories, insights);
+      setNavData(
+        NAVIGATION_DATA.map((item) =>
+          item.id === 'insights' ? { ...item, categories: dynamicInsightCategories } : item,
+        ),
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Page Scroll Progress Bar (Hitachi Vantara Reference)
   const { scrollYProgress } = useScroll();
@@ -25,7 +46,7 @@ export const Navbar: React.FC = () => {
     restDelta: 0.001,
   });
 
-  const activeNavItem = NAVIGATION_DATA.find((item) => item.id === activeMenuId);
+  const activeNavItem = navData.find((item) => item.id === activeMenuId);
 
   // Close submenu and reset sub-nav override on route change
   useEffect(() => {
@@ -78,7 +99,7 @@ export const Navbar: React.FC = () => {
       }
       if (item.id === 'why-cygnusa') {
         e.preventDefault();
-        scrollToTargetElement('trust-section', true);
+        scrollToTargetElement('trust', true);
         return;
       }
       if (item.id === 'insights') {

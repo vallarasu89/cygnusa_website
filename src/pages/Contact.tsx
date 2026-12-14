@@ -4,7 +4,8 @@ import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { Mail, Phone, Clock, ShieldCheck, MapPin } from 'lucide-react';
+import { Mail, Phone, Clock, ShieldCheck, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Contact: React.FC = () => {
   return (
@@ -126,6 +127,25 @@ export const Contact: React.FC = () => {
                         24/7/365 Tier-1 NOC monitoring for managed accounts
                       </span>
                     </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-cygnusa-border/70 flex flex-wrap gap-2.5">
+                    <a
+                      href="https://wa.me/919884081174"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      WhatsApp Direct
+                    </a>
+                    <Link
+                      to="/estimate"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[5px] bg-cygnusa-ether border border-cygnusa-border hover:border-cygnusa-sky text-cygnusa-cosmic text-xs font-semibold transition-colors"
+                    >
+                      Project Estimator
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
                 </div>
               </div>

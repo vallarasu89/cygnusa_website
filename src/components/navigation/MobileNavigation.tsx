@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_DATA, NavItem } from '@/data/navigation';
+import {
+  buildDynamicInsightsMegaMenuCategories,
+  fetchDynamicInsightsData,
+} from '@/lib/insightsApi';
 import { X, ChevronDown, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { cn } from '@/lib/utils';
@@ -16,7 +20,24 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   onClose,
 }) => {
   const [expandedNavId, setExpandedNavId] = useState<string | null>(null);
+  const [navData, setNavData] = useState<NavItem[]>(NAVIGATION_DATA);
   const location = useLocation();
+
+  useEffect(() => {
+    let active = true;
+    void fetchDynamicInsightsData().then(({ categories, insights }) => {
+      if (!active || categories.length === 0) return;
+      const dynamicInsightCategories = buildDynamicInsightsMegaMenuCategories(categories, insights);
+      setNavData(
+        NAVIGATION_DATA.map((item) =>
+          item.id === 'insights' ? { ...item, categories: dynamicInsightCategories } : item,
+        ),
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Close when route changes
   useEffect(() => {
@@ -79,7 +100,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
 
         {/* Scrollable Navigation List */}
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-2">
-          {NAVIGATION_DATA.map((item: NavItem) => {
+          {navData.map((item: NavItem) => {
             const isExpanded = expandedNavId === item.id;
             return (
               <div key={item.id} className="border-b border-cygnusa-border/60 pb-2">
