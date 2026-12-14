@@ -25,7 +25,7 @@ export const BackToTop: React.FC = () => {
     <button
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className="fixed bottom-6 right-6 z-40 p-3 bg-white border border-cygnusa-border text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky/50 rounded-[5px] shadow-card transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky active:scale-95"
+      className="fixed bottom-6 right-6 z-40 p-3 bg-white border border-cygnusa-border text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky/50 rounded-full shadow-card transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 active:scale-95"
     >
       <ArrowUp className="w-5 h-5" />
     </button>

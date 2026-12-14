@@ -9,35 +9,35 @@ const config: Config = {
     extend: {
       colors: {
         cygnusa: {
-          // Primary Brand Colors (30% / Main Identity)
-          sky: '#0EA5E9',          // Primary brand identity, buttons, links, active states
-          'sky-hover': '#0284C7',    // Interactive hover state
-          'sky-light': '#F0F9FF',    // Ether White tint
-          cosmic: '#1E3A8A',       // Cosmic Deep / Indigo for structure and depth
-          'cosmic-deep': '#1E3A8A',// Official Cosmic Deep
-          'cosmic-navy': '#0A1E4A',// Deep enterprise container background
-          void: '#0F172A',         // Void Black: primary typography & dark sections
+          // Primary Brand Colors (30% / Main Identity) — linked to src/styles/variables.css
+          sky: 'rgb(var(--color-cygnusa-sky-rgb) / <alpha-value>)',
+          'sky-hover': 'rgb(var(--color-cygnusa-sky-hover-rgb) / <alpha-value>)',
+          'sky-light': 'rgb(var(--color-ether-white-rgb) / <alpha-value>)',
+          cosmic: 'rgb(var(--color-cosmic-deep-rgb) / <alpha-value>)',
+          'cosmic-deep': 'rgb(var(--color-cosmic-deep-rgb) / <alpha-value>)',
+          'cosmic-navy': 'rgb(var(--color-cosmic-navy-rgb) / <alpha-value>)',
+          void: 'rgb(var(--color-void-black-rgb) / <alpha-value>)',
 
           // Secondary Neutrals & Surfaces (60%)
-          ether: '#F0F9FF',        // Ether White: official neutral canvas (60%)
-          'ether-slate': '#F8FAFC',// Secondary surface slate
-          mist: '#64748B',         // Silver Mist: secondary text
-          'mist-light': '#94A3B8',  // Muted metadata
-          surface: '#FFFFFF',      // Pure white card surfaces
-          border: '#E2E8F0',       // Subtle border
+          ether: 'rgb(var(--color-ether-white-rgb) / <alpha-value>)',
+          'ether-slate': 'rgb(var(--color-ether-slate-rgb) / <alpha-value>)',
+          mist: 'rgb(var(--color-silver-mist-rgb) / <alpha-value>)',
+          'mist-light': 'rgb(var(--color-mist-light-rgb) / <alpha-value>)',
+          surface: 'rgb(var(--color-surface-white-rgb) / <alpha-value>)',
+          border: 'rgb(var(--color-border-subtle-rgb) / <alpha-value>)',
 
           // Secondary Semantic
-          green: '#10B981',        // Abundance Green: success states, verification, SLAs
+          green: 'rgb(var(--color-abundance-green-rgb) / <alpha-value>)',
 
-          // Complementary Palette (10% Single Accent per composition - Brand Guidelines Page 7)
-          gold: '#F59E0B',         // Solar Gold: Important highlights, awards, alt CTAs
-          violet: '#7C3AED',       // Crown Violet: Premium & enterprise, used sparingly
-          cyan: '#06B6D4',         // Akasha Cyan: Data visualizations, charts, infographic accents
+          // Complementary Palette (10% Single Accent per composition)
+          gold: 'rgb(var(--color-solar-gold-rgb) / <alpha-value>)',
+          violet: 'rgb(var(--color-crown-violet-rgb) / <alpha-value>)',
+          cyan: 'rgb(var(--color-akasha-cyan-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {
-        heading: ['Poppins', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-heading)', 'Poppins', 'sans-serif'],
+        sans: ['var(--font-body)', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',

@@ -1,46 +1,47 @@
 :root {
   /* CYGNUSA Primary Brand Tokens (30% / Main Identity) */
   --color-cygnusa-sky: #0EA5E9;
-  /* Primary buttons, links, active states */
+  --color-cygnusa-sky-rgb: 14 165 233;
   --color-cygnusa-sky-hover: #0284C7;
-  /* Interactive hover state */
+  --color-cygnusa-sky-hover-rgb: 2 132 199;
   --color-cosmic-deep: #1E3A8A;
-  /* Cosmic Deep / Indigo for structure and depth */
+  --color-cosmic-deep-rgb: 30 58 138;
   --color-cosmic-navy: #0A1E4A;
-  /* Deep enterprise container background */
+  --color-cosmic-navy-rgb: 10 30 74;
   --color-void-black: #0F172A;
-  /* Void Black: primary typography & dark sections */
+  --color-void-black-rgb: 15 23 42;
 
   /* Secondary Neutrals & Surfaces (60% Neutral Canvas) */
   --color-ether-white: #F0F9FF;
-  /* Ether White: primary neutral canvas */
+  --color-ether-white-rgb: 240 249 255;
   --color-ether-slate: #F8FAFC;
-  /* Secondary neutral slate */
+  --color-ether-slate-rgb: 248 250 252;
   --color-surface-white: #FFFFFF;
-  /* Elevated card surfaces */
+  --color-surface-white-rgb: 255 255 255;
   --color-silver-mist: #64748B;
-  /* Silver Mist: secondary text */
+  --color-silver-mist-rgb: 100 116 139;
   --color-mist-light: #94A3B8;
-  /* Muted metadata */
+  --color-mist-light-rgb: 148 163 184;
   --color-border-subtle: #E2E8F0;
-  /* Subtle border */
+  --color-border-subtle-rgb: 226 232 240;
 
   /* Secondary Semantic */
   --color-abundance-green: #10B981;
-  /* Success states, verification, uptime SLAs */
+  --color-abundance-green-rgb: 16 185 129;
 
   /* Complementary Palette (10% Single Accent per composition - Brand Guidelines Page 7) */
   --color-solar-gold: #F59E0B;
-  /* Solar Gold: Important highlights, awards, alt CTAs */
+  --color-solar-gold-rgb: 245 158 11;
   --color-crown-violet: #7C3AED;
-  /* Crown Violet: Premium & enterprise, used sparingly */
+  --color-crown-violet-rgb: 124 58 237;
   --color-akasha-cyan: #06B6D4;
-  /* Akasha Cyan: Data visualizations, charts, infographic accents */
+  --color-akasha-cyan-rgb: 6 182 212;
 
   /* Typography */
   --font-heading: 'Poppins', sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
-  /* Navigation Height */
+  /* Navigation & Layout */
   --header-height: 92px;
+  --container-max-width: 1320px;
 }

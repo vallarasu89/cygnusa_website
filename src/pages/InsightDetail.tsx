@@ -226,7 +226,7 @@ export const InsightDetail: React.FC = () => {
                   variant="primary"
                   size="md"
                   withArrow
-                  className="w-full rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold"
+                  className="w-full bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold"
                 >
                   Book a Free Consultation
                 </Button>

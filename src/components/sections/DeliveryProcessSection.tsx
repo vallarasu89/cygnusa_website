@@ -1,0 +1,70 @@
+import React from 'react';
+import { Container } from '@/components/layout/Container';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { Reveal } from '@/components/common/Reveal';
+
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    title: 'Discover & Audit',
+    description:
+      'Baseline your cloud footprint, security posture, and engineering bottlenecks within the first two weeks.',
+  },
+  {
+    step: '02',
+    title: 'Architect & Govern',
+    description:
+      'Design target multi-cloud, FinOps, and ISO 27001 controls with clear milestones and executive governance.',
+  },
+  {
+    step: '03',
+    title: 'Build & Migrate',
+    description:
+      'Execute zero-downtime migrations, CI/CD automation, and modular software sprints with senior engineers.',
+  },
+  {
+    step: '04',
+    title: 'Run & Optimize',
+    description:
+      'Operate with 24/7 NOC/SOC monitoring, continuous cost optimization, and quarterly Virtual CTO reviews.',
+  },
+];
+
+export const DeliveryProcessSection: React.FC = () => {
+  return (
+    <section className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-cygnusa-border">
+      <Container>
+        <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-2.5">
+          <SectionEyebrow>How We Deliver</SectionEyebrow>
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            From assessment to 24/7 autonomous operations
+          </h2>
+        </Reveal>
+
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Connecting Line (Desktop) */}
+          <div
+            className="hidden lg:block absolute top-8 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-cygnusa-sky/30 via-cygnusa-cosmic/40 to-cygnusa-gold/50 pointer-events-none"
+            aria-hidden="true"
+          />
+
+          {PROCESS_STEPS.map((item, idx) => (
+            <Reveal key={item.step} delay={idx * 0.08}>
+              <div className="relative bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300 h-full">
+                <div className="w-11 h-11 rounded-full bg-cygnusa-void text-cygnusa-gold font-heading font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cygnusa-ether-slate relative z-10">
+                  {item.step}
+                </div>
+                <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+};

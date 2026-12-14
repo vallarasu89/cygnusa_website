@@ -92,7 +92,7 @@ export const Insights: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
+                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
                 >
                   Book a Free Consultation
                 </Button>
@@ -100,7 +100,7 @@ export const Insights: React.FC = () => {
                   href="/case-studies"
                   variant="outline"
                   size="lg"
-                  className="rounded-[5px] border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
+                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
                 >
                   Explore Case Studies
                 </Button>

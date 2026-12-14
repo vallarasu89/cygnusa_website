@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'link';
+  variant?: 'primary' | 'secondary' | 'navy' | 'gold' | 'outline' | 'ghost' | 'link';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
   external?: boolean;
@@ -23,13 +23,17 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium font-sans whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none rounded-[5px]';
+    'inline-flex items-center justify-center font-medium font-sans whitespace-nowrap transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed select-none rounded-full';
 
   const variants = {
     primary:
       'bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white shadow-subtle active:scale-[0.99]',
     secondary:
-      'bg-cygnusa-sky hover:bg-cygnusa-sky-dark text-white shadow-subtle active:scale-[0.99]',
+      'bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white shadow-subtle active:scale-[0.99]',
+    navy:
+      'bg-cygnusa-cosmic-navy hover:bg-cygnusa-cosmic text-white shadow-subtle active:scale-[0.99]',
+    gold:
+      'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-subtle active:scale-[0.99]',
     outline:
       'border border-cygnusa-border bg-white text-cygnusa-void hover:bg-slate-50 hover:border-slate-300 active:scale-[0.99]',
     ghost:

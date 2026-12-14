@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <circle cx="80" cy="80" r="76" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3.5"/>
+  <circle cx="80" cy="80" r="68" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="80" cy="80" r="46" fill="#0F172A"/>
+  <text x="80" y="29" text-anchor="middle" fill="#1E3A8A" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.4">CERTIFIED</text>
+  <text x="80" y="72" text-anchor="middle" fill="#F59E0B" font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1">ISO</text>
+  <text x="80" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="0.5">9001</text>
+  <text x="80" y="108" text-anchor="middle" fill="#38BDF8" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1">2015</text>
+  <text x="80" y="138" text-anchor="middle" fill="#1E3A8A" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8">QUALITY MGMT</text>
+</svg>

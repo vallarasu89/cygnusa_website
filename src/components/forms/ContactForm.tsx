@@ -255,7 +255,7 @@ export const ContactForm: React.FC = () => {
           variant="primary"
           size="lg"
           disabled={isSubmitting}
-          className="w-full rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold shadow-sm"
+          className="w-full rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold shadow-sm"
         >
           {isSubmitting ? (
             <span className="flex items-center gap-2">

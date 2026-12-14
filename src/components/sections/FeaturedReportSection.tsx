@@ -46,13 +46,13 @@ export const FeaturedReportSection: React.FC = () => {
                 variant="primary"
                 size="lg"
                 withArrow
-                className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 font-bold text-xs sm:text-sm shadow-md transition-all"
+                className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 font-bold text-xs sm:text-sm shadow-md transition-all"
               >
                 Read the Report
               </Button>
               <Link
                 to="/contact"
-                className="text-xs sm:text-sm font-semibold text-slate-300 hover:text-cygnusa-gold transition-colors inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] border border-white/20 hover:border-cygnusa-gold/60"
+                className="text-xs sm:text-sm font-semibold text-slate-300 hover:text-cygnusa-sky transition-colors inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-cygnusa-sky/60"
               >
                 <Download className="w-4 h-4" />
                 <span>Request PDF Summary</span>

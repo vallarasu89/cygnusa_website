@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
@@ -16,8 +17,8 @@ import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { cn } from '@/lib/utils';
 
 export const About: React.FC = () => {
-  const [activePhase, setActivePhase] = useState<number>(0);
   const subNavSentinelRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   // Hand off top bar to sticky sub-nav when scrolled past the hero
   useEffect(() => {
@@ -210,7 +211,7 @@ export const About: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white px-7 py-3 text-sm font-semibold shadow-sm"
+                  className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-bold shadow-sm"
                 >
                   Schedule Technical Consultation
                 </Button>
@@ -218,7 +219,7 @@ export const About: React.FC = () => {
                   href="#operating-model"
                   variant="outline"
                   size="lg"
-                  className="rounded-[5px] border-cygnusa-border text-cygnusa-void hover:bg-cygnusa-ether px-6 py-3 text-sm font-semibold"
+                  className="rounded-full border-cygnusa-border text-cygnusa-void hover:bg-cygnusa-ether px-6 py-3 text-sm font-semibold"
                 >
                   Explore Our Methodology
                 </Button>
@@ -258,7 +259,7 @@ export const About: React.FC = () => {
 
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-[5px] bg-cygnusa-void hover:bg-cygnusa-cosmic text-white text-xs font-semibold transition-colors shrink-0"
+              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cygnusa-void hover:bg-cygnusa-cosmic text-white text-xs font-semibold transition-colors shrink-0"
             >
               <span>Consult Our Team</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -364,86 +365,60 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          {/* 4-Step Phase Selector */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-            {operatingPhases.map((phase, idx) => {
-              const isActive = activePhase === idx;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActivePhase(idx)}
-                  className={cn(
-                    'text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer hover:-translate-y-0.5',
-                    isActive
-                      ? 'bg-cygnusa-cosmic border-cygnusa-gold shadow-md'
-                      : 'bg-white/5 border-white/15 hover:bg-white/10 hover:border-white/30'
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'text-[11px] font-bold uppercase tracking-wider font-heading block mb-1',
-                      isActive ? 'text-cygnusa-gold' : 'text-cygnusa-sky'
-                    )}
-                  >
-                    {phase.step}
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold font-heading text-white block line-clamp-1">
-                    {phase.title.replace(/^\d+\.\s*/, '')}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          {/* 4-Column Connected Phase Cards (All 4 Phases Visible at Once) */}
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Desktop Connecting Progress Line */}
+            <div
+              className="hidden lg:block absolute top-6 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-cygnusa-sky/40 via-cygnusa-cosmic to-cygnusa-gold/60 pointer-events-none"
+              aria-hidden="true"
+            />
 
-          {/* Active Phase Editorial Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6">
-              <div className="relative rounded-xl overflow-hidden border border-white/15 aspect-[16/10] bg-slate-900 shadow-xl group">
-                <img
-                  src={operatingPhases[activePhase].image}
-                  alt={operatingPhases[activePhase].title}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-[5px] bg-cygnusa-gold text-cygnusa-void text-[11px] font-bold uppercase tracking-wider font-heading">
-                  {operatingPhases[activePhase].step}
-                </span>
-              </div>
-            </div>
+            {operatingPhases.map((phase, idx) => (
+              <div
+                key={idx}
+                className="group relative flex flex-col justify-between rounded-2xl bg-white/[0.04] border border-white/15 hover:border-cygnusa-sky/50 hover:bg-white/[0.07] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden shadow-lg"
+              >
+                <div>
+                  {/* Top Step Node + Image */}
+                  <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+                    <img
+                      src={phase.image}
+                      alt={phase.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/30 to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-cygnusa-gold text-cygnusa-void text-xs font-bold font-heading flex items-center justify-center shadow-md">
+                      0{idx + 1}
+                    </span>
+                    <span className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-full bg-cygnusa-void/85 backdrop-blur-sm border border-white/15 text-[10px] font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
+                      {phase.step}
+                    </span>
+                  </div>
 
-            <div className="lg:col-span-6">
-              <div className="bg-white text-cygnusa-void rounded-xl p-6 sm:p-8 lg:p-10 shadow-xl border border-cygnusa-border space-y-5">
-                <div className="space-y-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
-                    Phase 0{activePhase + 1} · Execution Standard
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void leading-snug">
-                    {operatingPhases[activePhase].title}
-                  </h3>
+                  {/* Card Body */}
+                  <div className="p-5 space-y-2.5">
+                    <h3 className="text-base sm:text-lg font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-snug">
+                      {phase.title.replace(/^\d+\.\s*/, '')}
+                    </h3>
+                    <p className="text-xs text-slate-300 font-sans leading-relaxed line-clamp-3">
+                      {phase.description}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
-                  {operatingPhases[activePhase].description}
-                </p>
-
-                <div className="p-3.5 rounded-[5px] bg-cygnusa-ether border border-cygnusa-border/80 flex items-center gap-2.5 text-xs text-cygnusa-void font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0" />
-                  <span>ISO/IEC 27001:2022 &amp; 99.9% SLA Governed Delivery</span>
-                </div>
-
-                <div className="pt-2">
-                  <Button
-                    href={operatingPhases[activePhase].ctaHref}
-                    variant="primary"
-                    size="md"
-                    withArrow
-                    className="rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
+                {/* Card Footer CTA */}
+                <div className="px-5 pb-5 pt-2 border-t border-white/10">
+                  <Link
+                    to={phase.ctaHref}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cygnusa-gold hover:text-amber-300 transition-colors"
                   >
-                    {operatingPhases[activePhase].ctaLabel}
-                  </Button>
+                    <span>{phase.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -455,7 +430,13 @@ export const About: React.FC = () => {
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Title Cell */}
-            <div className="flex flex-col justify-center space-y-3 pr-2 py-2">
+            <motion.div
+              className="flex flex-col justify-center space-y-3 pr-2 py-2"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
               <SectionEyebrow align="left">Guiding Principles</SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
                 The CYGNUSA Guiding Values
@@ -463,26 +444,49 @@ export const About: React.FC = () => {
               <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
                 Our culture, engineering standards, and client partnerships are anchored in the CYGNUSA acronym.
               </p>
-            </div>
+            </motion.div>
 
             {/* 7 Value Cards */}
             {acronymValues.map((val, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between space-y-4"
+              <motion.article
+                key={val.letter}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.62,
+                  delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col"
               >
-                <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white font-heading font-bold text-base flex items-center justify-center shadow-xs">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-3 -top-6 font-heading font-bold text-[92px] leading-none text-cygnusa-ether select-none transition-colors duration-500 group-hover:text-sky-100/80"
+                >
+                  {val.letter}
+                </span>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
+                <div className="relative flex flex-1 flex-col space-y-3">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white font-heading font-bold text-base flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     {val.letter}
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold font-heading text-cygnusa-void leading-snug">
+                  <h3 className="text-sm sm:text-base font-bold font-heading text-cygnusa-void leading-snug transition-colors duration-300 group-hover:text-cygnusa-cosmic">
                     {val.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
                     {val.desc}
                   </p>
                 </div>
-              </div>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                />
+              </motion.article>
             ))}
           </div>
         </Container>
@@ -512,7 +516,7 @@ export const About: React.FC = () => {
                   variant="outline"
                   size="md"
                   withArrow
-                  className="rounded-[5px] border-cygnusa-border text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky"
+                  className="border-cygnusa-border text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky"
                 >
                   Explore our services
                 </Button>

@@ -94,16 +94,20 @@ export const Navbar: React.FC = () => {
       <header
         onMouseLeave={handleMouseLeave}
         className={cn(
-          'sticky top-0 z-40 w-full bg-white transition-all duration-200 border-b border-cygnusa-border relative',
+          'z-40 w-full transition-all duration-200',
+          location.pathname === '/'
+            ? cn(
+                'fixed top-0 left-0 right-0',
+                isScrolled ? 'bg-white/90 backdrop-blur-md border-b border-cygnusa-border/70 shadow-sm' : 'bg-transparent border-b border-transparent'
+              )
+            : 'sticky top-0 bg-white/95 backdrop-blur-md border-b border-cygnusa-border shadow-subtle',
           hideForSubNav && '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
         <div
           className={cn(
-            'w-full bg-white transition-all duration-200',
-            isScrolled
-              ? 'border-b border-cygnusa-border h-[76px]'
-              : 'h-[84px]'
+            'w-full bg-transparent transition-all duration-200',
+            isScrolled ? 'h-[76px]' : 'h-[84px]'
           )}
         >
           <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
@@ -119,7 +123,7 @@ export const Navbar: React.FC = () => {
                 alt="CYGNUSA Technologies"
                 className={cn(
                   'w-auto object-contain transition-all duration-200',
-                  isScrolled ? 'h-9 md:h-11' : 'h-10 md:h-12'
+                  isScrolled ? 'h-11 sm:h-12 md:h-14' : 'h-12 sm:h-14 md:h-16'
                 )}
               />
             </Link>
@@ -150,9 +154,13 @@ export const Navbar: React.FC = () => {
                       aria-controls={hasSubNav ? `mega-menu-${item.id}` : undefined}
                       className={cn(
                         'group flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-[5px] bg-transparent',
-                        isActive
-                          ? 'text-cygnusa-cosmic font-bold'
-                          : 'text-cygnusa-void hover:text-cygnusa-cosmic'
+                        !isScrolled && location.pathname === '/'
+                          ? isActive
+                            ? 'text-cygnusa-sky font-bold'
+                            : 'text-white hover:text-cygnusa-sky'
+                          : isActive
+                            ? 'text-cygnusa-cosmic font-bold'
+                            : 'text-cygnusa-void hover:text-cygnusa-cosmic'
                       )}
                     >
                       <span>{item.label}</span>
@@ -184,7 +192,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2.5 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
+                className={cn(
+                  'p-2.5 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
+                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
+                )}
                 aria-label="Search website"
                 title="Search website"
               >
@@ -195,7 +206,7 @@ export const Navbar: React.FC = () => {
               <div className="hidden sm:block">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide shadow-sm transition-all duration-200 active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide shadow-sm transition-all duration-200 active:scale-[0.98]"
                 >
                   <span>Contact Sales</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -206,7 +217,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
+                className={cn(
+                  'lg:hidden p-2 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
+                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
+                )}
                 aria-label="Open mobile menu"
               >
                 <Menu className="w-6 h-6" />

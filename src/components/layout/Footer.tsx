@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
             <img
               src="/logos/cygnusa-logo.png"
               alt="CYGNUSA Technologies"
-              className="h-10 w-auto object-contain"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
           </Link>
           <p className="text-xs text-cygnusa-mist max-w-md font-sans">

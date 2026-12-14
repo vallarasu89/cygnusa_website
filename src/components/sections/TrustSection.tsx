@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/layout/Container';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import brandMidasLogo from '@/assets/Trustee Logos/Picture1.png';
 import airportzoLogo from '@/assets/Trustee Logos/Picture2.png';
@@ -61,38 +62,210 @@ const CLIENT_LOGOS: ClientBrand[] = [
   { id: 'ognitron', name: 'Ognitron', category: 'Industrial Tech', image: ognitronLogo },
 ];
 
+const HEX_CLIP = 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)';
+
+const HexTile: React.FC<{
+  brand: ClientBrand;
+  delay?: number;
+  fromX?: number;
+}> = ({ brand, delay = 0, fromX = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.75, x: fromX }}
+    whileInView={{ opacity: 1, scale: 1, x: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    whileHover={{ y: -8, scale: 1.08 }}
+    whileTap={{ scale: 0.96 }}
+    transition={{
+      opacity: { duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] },
+      x: { duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] },
+      scale: { type: 'spring', stiffness: 360, damping: 22, delay },
+      y: { type: 'spring', stiffness: 380, damping: 22 },
+    }}
+    className="group relative w-[108px] h-[124px] xl:w-[122px] xl:h-[140px] flex items-center justify-center hover:z-30 shrink-0 cursor-pointer hover:drop-shadow-[0_14px_24px_rgba(14,165,233,0.22)] transition-[filter] duration-200"
+  >
+    {/* Animated gradient border layer on hover */}
+    <div
+      style={{ clipPath: HEX_CLIP }}
+      className="absolute inset-0 bg-slate-200/80 group-hover:bg-gradient-to-br group-hover:from-cygnusa-sky group-hover:to-cygnusa-gold transition-all duration-300"
+    />
+    {/* Inner white hexagon tile */}
+    <div
+      style={{ clipPath: HEX_CLIP }}
+      className="relative w-[calc(100%-2.5px)] h-[calc(100%-2.5px)] bg-white flex items-center justify-center px-3 overflow-hidden"
+    >
+      {/* Subtle top-down sheen on hover */}
+      <div
+        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-sky-100/50 to-transparent"
+        aria-hidden="true"
+      />
+      <img
+        src={brand.image}
+        alt={brand.name}
+        loading="lazy"
+        className="relative z-10 max-h-10 max-w-[82px] xl:max-h-12 xl:max-w-[96px] w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-110 select-none"
+      />
+    </div>
+  </motion.div>
+);
+
 export const TrustSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+  // Split 24 logos cleanly into Left (12 = 4x3) and Right (12 = 4x3) honeycomb clusters
+  const leftRows = [
+    CLIENT_LOGOS.slice(0, 3),
+    CLIENT_LOGOS.slice(3, 6),
+    CLIENT_LOGOS.slice(6, 9),
+    CLIENT_LOGOS.slice(9, 12),
+  ];
+  const rightRows = [
+    CLIENT_LOGOS.slice(12, 15),
+    CLIENT_LOGOS.slice(15, 18),
+    CLIENT_LOGOS.slice(18, 21),
+    CLIENT_LOGOS.slice(21, 24),
+  ];
+
   return (
     <section
       id="trust"
-      className="bg-cygnusa-ether/60 pt-56 sm:pt-64 lg:pt-72 pb-16 md:pb-24 border-b border-cygnusa-border relative"
+      className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-cygnusa-border relative overflow-hidden"
     >
       <div id="section-trust" className="scroll-mt-24" />
       <Container>
-        {/* Centered Headline */}
-        <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
-          <SectionEyebrow>Trust isn&apos;t given, it&apos;s earned</SectionEyebrow>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.22]">
-            Leading enterprises rely on CYGNUSA for resilient, mission-critical infrastructure.
-          </h2>
-        </div>
+        <div className="relative rounded-3xl bg-gradient-to-br from-white via-cygnusa-ether/50 to-sky-50/70 border border-cygnusa-border/90 shadow-card px-4 sm:px-8 lg:px-10 py-12 sm:py-16 overflow-hidden">
+          {/* Soft ambient corner glow */}
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cygnusa-sky/10 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cygnusa-cosmic/10 blur-3xl"
+            aria-hidden="true"
+          />
 
-        {/* Balanced 6-Column Normalized Logo Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 max-w-6xl mx-auto">
-          {CLIENT_LOGOS.map((brand) => (
-            <div
-              key={brand.id}
-              title={`${brand.name} — ${brand.category}`}
-              className="group bg-white rounded-xl border border-cygnusa-border h-20 px-4 flex items-center justify-center shadow-subtle hover:shadow-card hover:-translate-y-0.5 hover:border-cygnusa-sky/50 transition-all duration-200"
-            >
-              <img
-                src={brand.image}
-                alt={brand.name}
-                loading="lazy"
-                className="max-h-9 max-w-[115px] w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105 select-none"
-              />
+          {/* Centered Headline */}
+          <div className="relative z-10 max-w-3xl mx-auto text-center mb-12 space-y-3">
+            <SectionEyebrow>Trust isn&apos;t given, it&apos;s earned</SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.22]">
+              Leading enterprises rely on CYGNUSA for resilient, mission-critical infrastructure.
+            </h2>
+            <p className="text-xs sm:text-sm text-cygnusa-mist font-sans max-w-2xl mx-auto leading-relaxed">
+              Trusted by automotive leaders, global IT consultancies, aviation infrastructure operators, and fast-scaling digital enterprises.
+            </p>
+          </div>
+
+          {/* Desktop Honeycomb Hexagon Layout (Left Cluster + Center CYGNUSA Hex + Right Cluster) */}
+          <div className="relative z-10 hidden lg:flex items-center justify-center gap-6 xl:gap-10 px-6">
+            {/* Left Honeycomb Cluster (radiates outward from center) */}
+            <div className="flex flex-col items-center">
+              {leftRows.map((row, rIdx) => (
+                <div
+                  key={`left-row-${rIdx}`}
+                  className={`flex items-center gap-3 xl:gap-3.5 ${
+                    rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
+                  } ${rIdx % 2 === 1 ? '-translate-x-[60px] xl:-translate-x-[68px]' : ''}`}
+                >
+                  {row.map((brand, bIdx) => {
+                    const colDist = 2 - bIdx;
+                    const rowDist = Math.abs(rIdx - 1.5) * 0.35;
+                    const delay = 0.12 + colDist * 0.1 + rowDist * 0.08;
+                    return <HexTile key={brand.id} brand={brand} delay={delay} fromX={24} />;
+                  })}
+                </div>
+              ))}
             </div>
-          ))}
+
+            {/* Center Dark CYGNUSA Brand Hexagon with Moving Gradient Border */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.72 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative shrink-0 w-[196px] h-[226px] xl:w-[224px] xl:h-[258px] flex items-center justify-center drop-shadow-2xl cursor-pointer"
+            >
+              {/* Outer Clipped Hexagon containing the rotating conic-gradient border */}
+              <div
+                style={{ clipPath: HEX_CLIP }}
+                className="relative w-full h-full overflow-hidden flex items-center justify-center"
+              >
+                <motion.div
+                  aria-hidden="true"
+                  animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, #0EA5E9, #1E3A8A, #F59E0B, #06B6D4, #0EA5E9)',
+                  }}
+                  className="absolute w-[170%] h-[170%]"
+                />
+
+                {/* Inner Dark Hexagon with Smooth Hover Background Color Change */}
+                <div
+                  style={{ clipPath: HEX_CLIP }}
+                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-cosmic flex flex-col items-center justify-center p-6 overflow-hidden"
+                >
+                  {/* Hover Background Color Layer (Refined Deep Obsidian-Gold Glow) */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-br from-[#04091A] via-cygnusa-void to-[#172554] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.16),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(14,165,233,0.28),transparent_60%),radial-gradient(circle_at_75%_80%,rgba(245,158,11,0.22),transparent_55%)]"
+                    aria-hidden="true"
+                  />
+                  <img
+                    src="/logos/cygnusa-emblem.png"
+                    alt="CYGNUSA Technologies"
+                    className="relative z-10 w-28 h-28 xl:w-32 xl:h-32 object-contain drop-shadow-md select-none"
+                  />
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Honeycomb Cluster (mirrors left, radiates outward from center) */}
+            <div className="flex flex-col items-center">
+              {rightRows.map((row, rIdx) => (
+                <div
+                  key={`right-row-${rIdx}`}
+                  className={`flex items-center gap-3 xl:gap-3.5 ${
+                    rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
+                  } ${rIdx % 2 === 1 ? 'translate-x-[60px] xl:translate-x-[68px]' : ''}`}
+                >
+                  {row.map((brand, bIdx) => {
+                    const colDist = bIdx;
+                    const rowDist = Math.abs(rIdx - 1.5) * 0.35;
+                    const delay = 0.12 + colDist * 0.1 + rowDist * 0.08;
+                    return <HexTile key={brand.id} brand={brand} delay={delay} fromX={-24} />;
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile & Tablet Responsive Hex Grid (< lg) */}
+          <div className="relative z-10 lg:hidden space-y-8">
+            <div className="flex justify-center">
+              <div
+                style={{ clipPath: HEX_CLIP }}
+                className="w-36 h-40 bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-cosmic flex items-center justify-center p-4 shadow-xl"
+              >
+                <img
+                  src="/logos/cygnusa-emblem.png"
+                  alt="CYGNUSA Technologies"
+                  className="w-20 h-20 object-contain select-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {CLIENT_LOGOS.map((brand, idx) => (
+                <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.35)} />
+              ))}
+            </div>
+          </div>
         </div>
       </Container>
     </section>

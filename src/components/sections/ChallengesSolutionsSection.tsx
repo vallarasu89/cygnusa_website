@@ -1,300 +1,233 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
+import { Button } from '@/components/common/Button';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Reveal } from '@/components/common/Reveal';
+import { ArrowRight, Quote } from 'lucide-react';
 
 interface SolutionItem {
   id: string;
+  number: string;
   title: string;
   description: string;
-  ctaText: string;
   ctaHref: string;
-  webinarTitle: string;
   webinarLink: string;
   quote: string;
   quoteAuthor: string;
   imageUrl: string;
 }
 
+const SOLUTIONS: SolutionItem[] = [
+  {
+    id: 'storage-platforms',
+    number: '01',
+    title: 'Storage Platforms',
+    description:
+      'Deliver data faster with a more predictable user experience and guaranteed availability.',
+    ctaHref: '/services/managed-it-cloud',
+    webinarLink: 'Watch Webinar',
+    quote:
+      "In healthcare, we can't compromise on reliability and performance — downtime directly impacts patient care.",
+    quoteAuthor: 'Mauro Guzelotto, VP Cloud Services, T-Systems',
+    imageUrl:
+      'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'data-management',
+    number: '02',
+    title: 'Data Management',
+    description:
+      'Unify disparate silos, automate governance, and unlock enterprise intelligence with zero-friction pipelines.',
+    ctaHref: '/services/ai-automation',
+    webinarLink: 'Explore Architecture',
+    quote:
+      'Consolidating our distributed telemetry into a unified data architecture reduced analysis cycle times from weeks to hours.',
+    quoteAuthor: 'Siddharth N., Chief Data Officer, Coforge',
+    imageUrl:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'hybrid-cloud',
+    number: '03',
+    title: 'Hybrid Cloud Infrastructure',
+    description:
+      'Bridge on-premise resilience with multi-cloud agility across AWS, Azure, and private compute clusters.',
+    ctaHref: '/services/managed-it-cloud',
+    webinarLink: 'Watch Briefing',
+    quote:
+      'CYGNUSA engineered our multi-region hybrid cloud mesh, eliminating failover downtime while slashing monthly waste by 32%.',
+    quoteAuthor: 'Rajeswaran M., VP of Cloud Infrastructure',
+    imageUrl:
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'iaas',
+    number: '04',
+    title: 'Infrastructure as a Service',
+    description:
+      'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical workloads.',
+    ctaHref: '/solutions',
+    webinarLink: 'View Blueprint',
+    quote:
+      'Having dedicated, SLA-backed compute nodes allowed our product engineering sprint teams to scale real-time processing seamlessly.',
+    quoteAuthor: 'Elena Rostova, Head of Infrastructure',
+    imageUrl:
+      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'ai-analytics',
+    number: '05',
+    title: 'AI & Analytics',
+    description:
+      'Operationalize private, self-hosted LLMs, automated document extraction, and high-precision RAG pipelines.',
+    ctaHref: '/services/ai-automation',
+    webinarLink: 'Watch AI Briefing',
+    quote:
+      'CYGNUSA built private, self-hosted enterprise AI models keeping our proprietary IP 100% secure while automating 70% of validation.',
+    quoteAuthor: 'Karthik Sundaram, VP Digital Transformation',
+    imageUrl:
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'cyber-resilience',
+    number: '06',
+    title: 'Data Protection & Resilience',
+    description:
+      'Immutable air-gapped backups, Zero-Trust access, and rapid automated disaster recovery against ransomware.',
+    ctaHref: '/services/security-compliance',
+    webinarLink: 'Access Framework',
+    quote:
+      'Their Zero-Trust architecture and automated failover passed rigorous ISO 27001 audits without a single defect.',
+    quoteAuthor: 'David Chen, CISO',
+    imageUrl:
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'customer-guarantees',
+    number: '07',
+    title: 'Customer Guarantees & SLAs',
+    description:
+      'Backed by 99.9% uptime commitments, sub-15-minute critical incident response, and SLA-enforced velocity.',
+    ctaHref: '/about',
+    webinarLink: 'Review SLAs',
+    quote:
+      "CYGNUSA doesn't just promise availability; their contractual SLAs give our executive board complete peace of mind.",
+    quoteAuthor: 'Anand V., Director of Operations, TVS Group',
+    imageUrl:
+      'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80',
+  },
+  {
+    id: 'flexible-consumption',
+    number: '08',
+    title: 'Flexible Consumption & FinOps',
+    description:
+      'Predictable OpEx models, transparent fractional Virtual CTO engagements, and rightsized cloud cost governance.',
+    ctaHref: '/services/virtual-cto',
+    webinarLink: 'Explore FinOps',
+    quote:
+      'Fractional Virtual CTO advisory helped us avoid a $250k executive salary while steering our architecture towards 35% higher margins.',
+    quoteAuthor: 'Marcus Thorne, Chief Financial Officer',
+    imageUrl:
+      'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
+  },
+];
+
 export const ChallengesSolutionsSection: React.FC = () => {
-  const solutions: SolutionItem[] = [
-    {
-      id: 'storage-platforms',
-      title: 'Storage Platforms',
-      description:
-        'Deliver data faster with a more predictable user experience and guaranteed availability.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/managed-it-cloud',
-      webinarTitle: 'Modernization: Expert Insights with Scott Sinclair',
-      webinarLink: 'Watch the Webinar →',
-      quote:
-        "In healthcare, we can't compromise on reliability and performance — downtime directly impacts patient care and can be life-threatening. Our infrastructure needs to guarantee continuous availability for critical medical systems. That's why we trust CYGNUSA.",
-      quoteAuthor: 'Mauro Guzelotto, VP of Cloud Services North America, T-Systems',
-      imageUrl:
-        'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'data-management',
-      title: 'Data Management',
-      description:
-        'Unify disparate silos, automate governance, and unlock enterprise intelligence with zero-friction data pipelines.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/ai-automation',
-      webinarTitle: 'Unified Data Fabric: Breaking Silos at Enterprise Scale',
-      webinarLink: 'Explore Solution Architecture →',
-      quote:
-        'Consolidating our distributed telemetry into a unified data architecture reduced analysis cycle times from weeks to hours without losing compliance auditability.',
-      quoteAuthor: 'Siddharth N., Chief Data Officer, Coforge Global Accounts',
-      imageUrl:
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'hybrid-cloud',
-      title: 'Hybrid Cloud Infrastructure',
-      description:
-        'Bridge on-premise resilience with multi-cloud agility across AWS, Azure, and private compute clusters.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/managed-it-cloud',
-      webinarTitle: 'Multi-Cloud Without Sprawl: Architecture Masterclass',
-      webinarLink: 'Watch the Briefing →',
-      quote:
-        'CYGNUSA engineered our multi-region hybrid cloud mesh, eliminating failover downtime while slashing monthly hyperscaler waste by 32%.',
-      quoteAuthor: 'Rajeswaran M., VP of Cloud Infrastructure & Operations',
-      imageUrl:
-        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'iaas',
-      title: 'Infrastructure as a Service',
-      description:
-        'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical production workloads.',
-      ctaText: 'Learn more',
-      ctaHref: '/solutions',
-      webinarTitle: 'Next-Gen IaaS: High-Performance Compute on Demand',
-      webinarLink: 'Download Technical Blueprint →',
-      quote:
-        'Having dedicated, SLA-backed compute nodes allowed our product engineering sprint teams to scale real-time processing seamlessly.',
-      quoteAuthor: 'Elena Rostova, Head of Infrastructure Engineering',
-      imageUrl:
-        'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'ai-analytics',
-      title: 'AI & Analytics',
-      description:
-        'Operationalize private, self-hosted LLMs, automated document extraction, and high-precision RAG pipelines.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/ai-automation',
-      webinarTitle: 'Enterprise AI: From Model Sandbox to Production ROI',
-      webinarLink: 'Watch the AI Briefing →',
-      quote:
-        'CYGNUSA built private, self-hosted enterprise AI models keeping our proprietary IP 100% secure while automating 70% of document validation.',
-      quoteAuthor: 'Karthik Sundaram, VP of Digital Transformation',
-      imageUrl:
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'cyber-resilience',
-      title: 'Data Protection & Cyber Resilience',
-      description:
-        'Immutable air-gapped backups, Zero-Trust access, and rapid automated disaster recovery guaranteed against ransomware.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/security-compliance',
-      webinarTitle: 'Zero-Trust Defense: Bulletproof Cyber Resilience in 2026',
-      webinarLink: 'Access Security Framework →',
-      quote:
-        'Their Zero-Trust architecture and automated failover passed rigorous ISO 27001 audits without a single defect, unlocking key enterprise tier deals.',
-      quoteAuthor: 'David Chen, Chief Information Security Officer (CISO)',
-      imageUrl:
-        'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'customer-guarantees',
-      title: 'Customer Guarantees & SLAs',
-      description:
-        'Backed by 99.9% uptime commitments, sub-15-minute critical incident response, and SLA-enforced engineering velocity.',
-      ctaText: 'Learn more',
-      ctaHref: '/about',
-      webinarTitle: 'SLA-Driven IT: Measuring What Matters in Operations',
-      webinarLink: 'Review Our SLA Guarantees →',
-      quote:
-        "CYGNUSA doesn't just promise availability; their contractual SLAs give our executive board complete peace of mind around business continuity.",
-      quoteAuthor: 'Anand V., Director of Operations, TVS Group',
-      imageUrl:
-        'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
-    },
-    {
-      id: 'flexible-consumption',
-      title: 'Flexible Consumption and Financing',
-      description:
-        'Predictable OpEx models, transparent fractional Virtual CTO engagements, and rightsized cloud cost governance.',
-      ctaText: 'Learn more',
-      ctaHref: '/services/virtual-cto',
-      webinarTitle: 'FinOps Mastery: Maximizing Software Gross Margins',
-      webinarLink: 'Explore Consumption Models →',
-      quote:
-        'Fractional Virtual CTO advisory helped us avoid a $250k executive salary while steering our architecture towards 35% higher gross margins.',
-      quoteAuthor: 'Marcus Thorne, Chief Financial Officer',
-      imageUrl:
-        'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80',
-    },
-  ];
-
-  const [activeId, setActiveId] = useState<string>('storage-platforms');
-  const activeSolution = solutions.find((s) => s.id === activeId) || solutions[0];
-
   return (
-    <section id="solutions" className="bg-white py-20 md:py-28 border-b border-cygnusa-border scroll-mt-24 relative">
+    <section
+      id="solutions"
+      className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-cygnusa-border scroll-mt-24 relative"
+    >
       <div id="section-solutions" className="scroll-mt-24" />
-      <Container>
-        {/* ============================================================ */}
-        {/* SECTION HEADER (Hitachi Vantara Reference Style)             */}
-        {/* ============================================================ */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <SectionEyebrow className="mb-2">We build customer-first</SectionEyebrow>
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
-            Your challenges drive our solutions
-          </h2>
-        </div>
-
-        {/* ============================================================ */}
-        {/* MAIN SPLIT CARD CONTAINER                                     */}
-        {/* ============================================================ */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-card border border-cygnusa-border max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* ======================================================== */}
-            {/* LEFT COLUMN: Visual Media Card + Overlaid Cards          */}
-            {/* ======================================================== */}
-            <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
-              {/* Top Media Showcase with Overlapping White Webinar Card */}
-              <div className="relative rounded-2xl overflow-hidden shadow-sm border border-cygnusa-border bg-slate-900 group">
-                <div className="aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden bg-slate-950 relative">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={activeSolution.id}
-                      src={activeSolution.imageUrl}
-                      alt={activeSolution.title}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full h-full object-cover object-center select-none"
-                      loading="lazy"
-                    />
-                  </AnimatePresence>
-
-                  {/* Gentle gradient overlay for enhanced readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 pointer-events-none" />
-                </div>
-
-                {/* Overlapping White Info Card (Bottom-Left Corner) */}
-                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 right-8 sm:right-12 bg-white rounded-xl p-3.5 sm:p-4 shadow-lg border border-cygnusa-border z-10">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeSolution.id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <h4 className="text-xs font-bold text-cygnusa-void leading-snug mb-1.5 font-heading">
-                        {activeSolution.webinarTitle}
-                      </h4>
-                      <a
-                        href={activeSolution.ctaHref}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-sky transition-colors"
-                      >
-                        <span>{activeSolution.webinarLink}</span>
-                      </a>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* Bottom Card: Deep Cosmic Enterprise Testimonial (CYGNUSA Brand Palette) */}
-              <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-cosmic-navy text-white shadow-md border border-blue-900/40 relative overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSolution.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25 }}
-                    className="space-y-2.5"
-                  >
-                    <p className="text-xs sm:text-[13px] font-normal text-slate-100 leading-relaxed font-sans">
-                      "{activeSolution.quote}"
-                    </p>
-                    <p className="text-[11px] sm:text-xs font-semibold text-sky-300 pt-1 font-heading">
-                      {activeSolution.quoteAuthor}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* ======================================================== */}
-            {/* RIGHT COLUMN: Permanent-Order Accordion List (Zero-Jump) */}
-            {/* ======================================================== */}
-            <div className="lg:col-span-7 flex flex-col justify-start divide-y divide-cygnusa-border">
-              {solutions.map((item) => {
-                const isActive = item.id === activeId;
-
-                return (
-                  <div key={item.id} className="py-1">
-                    {/* Item Click Target Row */}
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(item.id)}
-                      className="w-full py-3.5 sm:py-4 flex items-center justify-between text-left group transition-colors px-1 rounded-lg"
-                    >
-                      <span
-                        className={
-                          isActive
-                            ? 'text-xl sm:text-2xl font-bold font-heading text-cygnusa-sky tracking-tight'
-                            : 'text-sm sm:text-base font-semibold font-heading text-slate-800 group-hover:text-cygnusa-sky transition-colors'
-                        }
-                      >
-                        {item.title}
-                      </span>
-                      {!isActive && (
-                        <span className="text-xl font-light text-cygnusa-sky ml-4 transition-transform duration-200 group-hover:scale-125">
-                          +
-                        </span>
-                      )}
-                    </button>
-
-                    {/* Smooth In-Place Expansion for Active Item */}
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <motion.div
-                          key={`accordion-${item.id}`}
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden px-1 pb-3"
-                        >
-                          <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed max-w-xl mb-4">
-                            {item.description}
-                          </p>
-                          <a
-                            href={item.ctaHref}
-                            className="inline-flex items-center gap-2 px-5 py-2 rounded-[5px] border-2 border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white font-semibold text-xs sm:text-[13px] transition-all duration-150 group shadow-sm"
-                          >
-                            <span>{item.ctaText}</span>
-                            <span className="transition-transform duration-150 group-hover:translate-x-1">
-                              →
-                            </span>
-                          </a>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
+      <Container className="space-y-10">
+        {/* Top Header */}
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-2.5">
+            <SectionEyebrow align="left">We build customer-first</SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              Your challenges drive our solutions
+            </h2>
+            <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
+              Explore how CYGNUSA solves mission-critical enterprise challenges across cloud, data, AI, and security.
+            </p>
           </div>
+
+          <Button
+            href="/solutions"
+            variant="navy"
+            size="md"
+            withArrow
+            className="shrink-0 self-start md:self-auto"
+          >
+            All Solutions
+          </Button>
+        </Reveal>
+
+        {/* Responsive 3-Column Overlapping Cards Grid (No Horizontal Scroll) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {SOLUTIONS.map((item, idx) => (
+            <Reveal key={item.id} delay={Math.min(idx * 0.06, 0.3)} className="flex">
+            <div
+              className="group flex flex-col w-full"
+            >
+              {/* Top Rounded Image with Floating Category Pill */}
+              <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-950 border border-cygnusa-border">
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white text-cygnusa-cosmic text-[11px] font-semibold font-heading shadow-xs border border-cygnusa-border/60">
+                  {item.number} · {item.title}
+                </span>
+              </div>
+
+              {/* Overlapping White Card */}
+              <div className="relative z-10 -mt-10 mx-3 sm:mx-4 flex-1 bg-white rounded-2xl border border-cygnusa-border p-5 sm:p-6 shadow-lg group-hover:-translate-y-1 group-hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between space-y-4">
+                <div className="space-y-2.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
+                    {item.quoteAuthor}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-3">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {/* Soft Ether Quote/Outcome Pill */}
+                  <div className="px-3 py-2 rounded-xl bg-cygnusa-ether border border-cygnusa-border/80 flex items-start gap-2 text-xs text-cygnusa-void font-medium">
+                    <Quote className="w-3.5 h-3.5 text-cygnusa-sky shrink-0 mt-0.5" />
+                    <span className="line-clamp-2 italic text-[11px] leading-relaxed">
+                      &ldquo;{item.quote}&rdquo;
+                    </span>
+                  </div>
+
+                  {/* Footer Action Row */}
+                  <div className="pt-3 border-t border-cygnusa-border/70 flex items-center justify-between">
+                    <Link
+                      to={item.ctaHref}
+                      className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors"
+                    >
+                      {item.webinarLink}
+                    </Link>
+                    <Link
+                      to={item.ctaHref}
+                      aria-label={`Explore ${item.title}`}
+                      className="w-8 h-8 rounded-full border border-cygnusa-border flex items-center justify-center text-cygnusa-cosmic group-hover:bg-cygnusa-cosmic group-hover:text-white group-hover:border-cygnusa-cosmic transition-all duration-150 shrink-0"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>

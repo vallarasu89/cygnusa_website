@@ -13,7 +13,7 @@
   }
 
   body {
-    background-color: #FFFFFF;
+    background-color: var(--color-surface-white);
     overflow-x: clip;
   }
 

@@ -2,14 +2,19 @@ import React from 'react';
 import { SEO } from '@/seo/SEO';
 import { getOrganizationSchema, getWebsiteSchema } from '@/seo/schema';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { CertificationsStripSection } from '@/components/sections/CertificationsStripSection';
+import { PlatformCapabilitiesSection } from '@/components/sections/PlatformCapabilitiesSection';
 import { TrustSection } from '@/components/sections/TrustSection';
+import { CapabilitiesShowcaseSection } from '@/components/sections/CapabilitiesShowcaseSection';
 import { ChallengesSolutionsSection } from '@/components/sections/ChallengesSolutionsSection';
 import { FeaturedReportSection } from '@/components/sections/FeaturedReportSection';
+import { DeliveryProcessSection } from '@/components/sections/DeliveryProcessSection';
 import { InsightsSection } from '@/components/sections/InsightsSection';
 import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
 import { InteractiveGlobeSection } from '@/components/sections/InteractiveGlobe3D';
 import { LogoRevealSection } from '@/components/sections/LogoRevealSection';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import { Reveal } from '@/components/common/Reveal';
 
 export const Home: React.FC = () => {
   const homeStructuredData = {
@@ -25,31 +30,55 @@ export const Home: React.FC = () => {
         structuredData={homeStructuredData}
       />
 
-      {/* 1. Hero with Floating Overlapping White Card (Hitachi Vantara Reference) */}
+      {/* 1. Full-Bleed Enterprise Hero Banner */}
       <HeroSection />
 
-      {/* 2. Customer Trust & Social Proof Statement */}
-      <TrustSection />
+      {/* 2. Accredited ISO Certification Badges Strip */}
+      <CertificationsStripSection />
 
-      {/* 3. "Your challenges drive our solutions" Interactive Accordion */}
-      <ChallengesSolutionsSection />
+      {/* 3. Platform Capabilities (2x2 Full-Bleed Overlay Showcase) */}
+      <PlatformCapabilitiesSection />
 
-      {/* 4. Dark High-Impact Featured Report Banner */}
-      <FeaturedReportSection />
+      {/* 3. Customer Trust & Honeycomb Logo Grid */}
+      <Reveal>
+        <TrustSection />
+      </Reveal>
 
-      {/* 5. "This just in" Insights & News Grid */}
-      <InsightsSection />
+      {/* 4. Deep Navy Interactive Expanding Practice Pillars */}
+      <CapabilitiesShowcaseSection />
+
+      {/* 5. "Your challenges drive our solutions" Interactive Accordion */}
+      <Reveal>
+        <ChallengesSolutionsSection />
+      </Reveal>
 
       {/* 6. Customer Impact Story with Floating White Card */}
-      <CaseStudiesSection />
+      <Reveal>
+        <CaseStudiesSection />
+      </Reveal>
 
-      {/* 7. Interactive 3D Real-World Earth: Global Delivery Grid */}
-      <InteractiveGlobeSection />
+      {/* 7. 4-Step Delivery Methodology Timeline */}
+      <DeliveryProcessSection />
 
-      {/* 8. Scroll-Driven CYGNUSA Brand Logo Reveal */}
+      {/* 8. Dark High-Impact Featured Report Banner */}
+      <Reveal>
+        <FeaturedReportSection />
+      </Reveal>
+
+      {/* 9. "This just in" Insights & News Grid */}
+      <Reveal>
+        <InsightsSection />
+      </Reveal>
+
+      {/* 10. Interactive 3D Real-World Earth: Global Delivery Grid */}
+      <Reveal>
+        <InteractiveGlobeSection />
+      </Reveal>
+
+      {/* 11. Scroll-Driven CYGNUSA Brand Logo Reveal */}
       <LogoRevealSection />
 
-      {/* 9. Minimal Fluid Pre-Footer: "Ready to give it a try?" */}
+      {/* 12. Split Modern Pre-Footer CTA Form & Enterprise FAQ Accordion */}
       <ContactCTASection />
     </>
   );

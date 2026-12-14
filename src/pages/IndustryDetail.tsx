@@ -114,7 +114,7 @@ export const IndustryDetail: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-md"
+                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-md"
                 >
                   Schedule Industry Consultation
                 </Button>

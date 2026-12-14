@@ -64,7 +64,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
             <img
               src="/logos/cygnusa-logo.png"
               alt="CYGNUSA Technologies"
-              className="h-9 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
           </Link>
           <button

@@ -52,7 +52,7 @@ export const CaseStudies: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-md"
+                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-md"
                 >
                   Discuss Your Project
                 </Button>
@@ -200,7 +200,7 @@ export const CaseStudies: React.FC = () => {
                         variant="primary"
                         size="sm"
                         withArrow
-                        className="rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
+                        className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
                       >
                         Build a Similar Solution
                       </Button>

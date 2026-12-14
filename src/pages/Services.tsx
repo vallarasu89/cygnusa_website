@@ -48,38 +48,38 @@ export const Services: React.FC = () => {
     switch (accentType) {
       case 'violet': // Crown Violet: Premium & enterprise, used sparingly
         return {
-          pill: 'bg-purple-50 text-[#7C3AED] border-purple-200',
-          check: 'text-[#7C3AED]',
-          dot: 'bg-[#7C3AED]',
-          iconBg: 'bg-purple-50 text-[#7C3AED] border-purple-100',
+          pill: 'bg-purple-50 text-cygnusa-violet border-purple-200',
+          check: 'text-cygnusa-violet',
+          dot: 'bg-cygnusa-violet',
+          iconBg: 'bg-purple-50 text-cygnusa-violet border-purple-100',
         };
       case 'cyan': // Akasha Cyan: Data vis, telemetry, infographics
         return {
-          pill: 'bg-cyan-50 text-[#06B6D4] border-cyan-200',
-          check: 'text-[#06B6D4]',
-          dot: 'bg-[#06B6D4]',
-          iconBg: 'bg-cyan-50 text-[#06B6D4] border-cyan-100',
+          pill: 'bg-cyan-50 text-cygnusa-cyan border-cyan-200',
+          check: 'text-cygnusa-cyan',
+          dot: 'bg-cygnusa-cyan',
+          iconBg: 'bg-cyan-50 text-cygnusa-cyan border-cyan-100',
         };
       case 'green': // Abundance Green on Ether White: Success states
         return {
-          pill: 'bg-emerald-50 text-[#10B981] border-emerald-200',
-          check: 'text-[#10B981]',
-          dot: 'bg-[#10B981]',
-          iconBg: 'bg-emerald-50 text-[#10B981] border-emerald-100',
+          pill: 'bg-emerald-50 text-cygnusa-green border-emerald-200',
+          check: 'text-cygnusa-green',
+          dot: 'bg-cygnusa-green',
+          iconBg: 'bg-emerald-50 text-cygnusa-green border-emerald-100',
         };
       case 'gold': // Solar Gold: Highlights, partner awards
         return {
-          pill: 'bg-amber-50 text-[#F59E0B] border-amber-200',
-          check: 'text-[#F59E0B]',
-          dot: 'bg-[#F59E0B]',
-          iconBg: 'bg-amber-50 text-[#F59E0B] border-amber-100',
+          pill: 'bg-amber-50 text-cygnusa-gold border-amber-200',
+          check: 'text-cygnusa-gold',
+          dot: 'bg-cygnusa-gold',
+          iconBg: 'bg-amber-50 text-cygnusa-gold border-amber-100',
         };
       default: // Cygnusa Sky: Primary brand identity
         return {
-          pill: 'bg-sky-50 text-[#0EA5E9] border-sky-100',
-          check: 'text-[#0EA5E9]',
-          dot: 'bg-[#0EA5E9]',
-          iconBg: 'bg-sky-50 text-[#0EA5E9] border-sky-100',
+          pill: 'bg-sky-50 text-cygnusa-sky border-sky-100',
+          check: 'text-cygnusa-sky',
+          dot: 'bg-cygnusa-sky',
+          iconBg: 'bg-sky-50 text-cygnusa-sky border-sky-100',
         };
     }
   };
@@ -308,7 +308,7 @@ export const Services: React.FC = () => {
       </section>
 
       {/* Enterprise Delivery Lifecycle Section (Cosmic Navy 30% structure rule) */}
-      <section className="bg-gradient-to-br from-[#0A1E4A] via-[#0F172A] to-[#1E3A8A] py-20 md:py-28 text-white relative overflow-hidden border-b border-slate-800">
+      <section className="bg-gradient-to-br from-cygnusa-cosmic-navy via-cygnusa-void to-cygnusa-cosmic py-20 md:py-28 text-white relative overflow-hidden border-b border-slate-800">
         <div
           className="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-cygnusa-sky/15 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
