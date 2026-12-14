@@ -63,19 +63,27 @@ export const Contact: React.FC = () => {
             {/* Left: Contact Details & Office Addresses (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Direct Communication Channels */}
-              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-xl shadow-subtle space-y-5">
-                <div className="pb-3 border-b border-cygnusa-border/70">
-                  <SectionEyebrow align="left" className="mb-1">
+              <div className="group relative overflow-hidden bg-white p-6 sm:p-8 border border-cygnusa-border rounded-2xl shadow-subtle transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card hover:border-cygnusa-sky/45 space-y-5">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out origin-left"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-cygnusa-sky/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <div className="relative pb-3 border-b border-cygnusa-border/70 text-center">
+                  <SectionEyebrow align="center" className="mb-1">
                     Direct Inquiries
                   </SectionEyebrow>
-                  <h2 className="text-lg font-bold font-heading text-cygnusa-void">
+                  <h2 className="text-lg font-bold font-heading text-cygnusa-void transition-colors duration-300 group-hover:text-cygnusa-cosmic">
                     Advisory &amp; Enterprise Sales
                   </h2>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                <div className="space-y-3">
+                  <div className="group/item flex items-start gap-3.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover/item:bg-cygnusa-sky group-hover/item:scale-110 group-hover/item:-rotate-3">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div>
@@ -91,8 +99,8 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="group/item flex items-start gap-3.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover/item:bg-cygnusa-sky group-hover/item:scale-110 group-hover/item:-rotate-3">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
@@ -111,8 +119,8 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="group/item flex items-start gap-3.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <div className="w-9 h-9 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover/item:bg-cygnusa-sky group-hover/item:scale-110 group-hover/item:-rotate-3">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
@@ -131,21 +139,29 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Office Locations */}
-              <div className="bg-white p-6 sm:p-8 border border-cygnusa-border rounded-xl shadow-subtle space-y-5">
-                <div className="pb-3 border-b border-cygnusa-border/70">
-                  <SectionEyebrow align="left" className="mb-1">
+              <div className="group relative overflow-hidden bg-white p-6 sm:p-8 border border-cygnusa-border rounded-2xl shadow-subtle transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card hover:border-cygnusa-sky/45 space-y-5">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out origin-left"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-cygnusa-sky/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <div className="relative pb-3 border-b border-cygnusa-border/70 text-center">
+                  <SectionEyebrow align="center" className="mb-1">
                     Global Footprint
                   </SectionEyebrow>
-                  <h2 className="text-lg font-bold font-heading text-cygnusa-void">
+                  <h2 className="text-lg font-bold font-heading text-cygnusa-void transition-colors duration-300 group-hover:text-cygnusa-cosmic">
                     Office Locations
                   </h2>
                 </div>
 
-                <div className="space-y-4 text-xs">
-                  <div className="space-y-1 flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-cygnusa-gold shrink-0 mt-0.5" />
+                <div className="space-y-3 text-xs">
+                  <div className="group/item space-y-1 flex items-start gap-2.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <MapPin className="w-4 h-4 text-cygnusa-gold shrink-0 mt-0.5 transition-transform duration-300 group-hover/item:scale-125 group-hover/item:-translate-y-0.5" />
                     <div>
-                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading transition-colors duration-300 group-hover/item:text-cygnusa-sky">
                         Corporate &amp; Consulting Facility
                       </span>
                       <p className="text-cygnusa-mist leading-relaxed mt-0.5">
@@ -154,10 +170,10 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                  <div className="group/item space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5 transition-transform duration-300 group-hover/item:scale-125 group-hover/item:-translate-y-0.5" />
                     <div>
-                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading transition-colors duration-300 group-hover/item:text-cygnusa-sky">
                         Registered Headquarters
                       </span>
                       <p className="text-cygnusa-mist leading-relaxed mt-0.5">
@@ -166,10 +182,10 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                  <div className="group/item space-y-1 pt-3 border-t border-cygnusa-border/60 flex items-start gap-2.5 rounded-lg p-2 -mx-2 transition-all duration-300 hover:bg-cygnusa-ether/70 hover:translate-x-1">
+                    <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5 transition-transform duration-300 group-hover/item:scale-125 group-hover/item:-translate-y-0.5" />
                     <div>
-                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading">
+                      <span className="font-bold text-cygnusa-cosmic uppercase tracking-wider block font-heading transition-colors duration-300 group-hover/item:text-cygnusa-sky">
                         R&amp;D &amp; Academic Center
                       </span>
                       <p className="text-cygnusa-mist leading-relaxed mt-0.5">

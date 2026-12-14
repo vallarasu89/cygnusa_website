@@ -119,7 +119,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setActiveMenuId(null)}
             >
               <img
-                src="/logos/cygnusa-logo.png"
+                src="/logos/cygnusa-logo.jpg"
                 alt="CYGNUSA Technologies"
                 className={cn(
                   'w-auto object-contain transition-all duration-200',

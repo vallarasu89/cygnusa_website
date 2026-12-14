@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
               href="https://www.linkedin.com/company/cygnusa-technologies"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white hover:-translate-y-0.5 transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               href="https://twitter.com/cygnusatech"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:bg-[#1DA1F2] hover:border-[#1DA1F2] hover:text-white hover:-translate-y-0.5 transition-all duration-200"
               aria-label="Twitter / X"
             >
               <Twitter className="w-4 h-4" />
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
               href="https://www.instagram.com/cygnusatech"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic transition-colors"
+              className="w-9 h-9 rounded-[5px] border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-[#DD2A7B] hover:text-white hover:-translate-y-0.5 transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="w-4 h-4" />

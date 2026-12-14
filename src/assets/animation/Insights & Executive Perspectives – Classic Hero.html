@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insights &amp; Executive Perspectives – Classic Hero</title>
+<meta name="claude:search" content="A classic navy and gold hero section for a Virtual CTO consulting website's insights page. Centered serif heading, animated drifting gold lines background, and a featured research card with an illustrated dashboard. Also known as a landing page hero or banner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1530;--bg2:#101d40;--gold:#c9a24b;--gold2:#e6c878;--ivory:#f6f1e6;--muted:#b8c0d4;--ink:#14213d;--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1530}}
+:root[data-theme="dark"]{--bg:#0b1530}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);font-family:var(--sans);color:var(--ivory)}
+.hero{position:relative;overflow:hidden;min-height:100vh;padding:84px 24px 96px;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%)}
+/* animated background */
+.lines{position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 70px,rgba(201,162,75,.07) 70px 71px);animation:drift 40s linear infinite}
+.lines.b{background:repeating-linear-gradient(65deg,transparent 0 110px,rgba(230,200,120,.05) 110px 111px);animation-duration:60s;animation-direction:reverse}
+@keyframes drift{to{transform:translate3d(142px,0,0)}}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.28;background:var(--gold);animation:float 14s ease-in-out infinite}
+.glow.g1{top:-160px;left:-120px}
+.glow.g2{bottom:-200px;right:-120px;background:#3a5fb0;animation-delay:-7s}
+@keyframes float{50%{transform:translate(60px,40px) scale(1.12)}}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold2);font-size:13px;letter-spacing:.32em;font-weight:600;text-transform:uppercase}
+.eyebrow::before,.eyebrow::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{transform:scaleX(-1)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6vw,68px);line-height:1.12;margin:22px 0 0;letter-spacing:.2px}
+h1 em{font-style:italic;color:var(--gold2);font-weight:600}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0}
+.orn i{width:90px;height:1px;background:var(--gold);opacity:.7}
+.orn b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.lead{max-width:760px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.75}
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px}
+.btn{font:600 15px var(--sans);padding:15px 30px;border-radius:4px;text-decoration:none;letter-spacing:.04em;transition:.25s}
+.btn.p{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,162,75,.35)}
+.btn.s{border:1px solid var(--gold);color:var(--gold2)}
+.btn.s:hover{background:rgba(201,162,75,.12)}
+/* featured card */
+.card{margin:72px auto 0;display:grid;grid-template-columns:1fr 1.1fr;max-width:980px;background:var(--ivory);color:var(--ink);border-radius:6px;overflow:hidden;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.45);border-top:3px solid var(--gold)}
+.art{position:relative;background:linear-gradient(160deg,#142654,#0b1530);min-height:300px}
+.art svg{display:block;width:100%;height:100%}
+.tag{position:absolute;top:16px;left:16px;background:var(--gold);color:#1a1405;font-size:11px;font-weight:700;letter-spacing:.14em;padding:6px 12px;border-radius:2px}
+.body{padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+.meta{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;font-weight:600;color:#7a6528;text-transform:uppercase}
+.meta span:last-child{color:#5b6580;letter-spacing:.04em;text-transform:none;font-weight:500;font-size:13px}
+.body h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,29px);line-height:1.3;margin:16px 0 22px}
+.body a{color:#8a6a14;font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);align-self:flex-start;padding-bottom:3px}
+.body a:hover{color:var(--ink)}
+@media (max-width:760px){.card{grid-template-columns:1fr}.body{padding:28px 24px}}
+@media (prefers-reduced-motion:reduce){.lines,.glow{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="lines"></div><div class="lines b"></div>
+  <div class="wrap">
+    <span class="eyebrow">Knowledge &amp; Strategy</span>
+    <h1>Insights &amp; <em>Executive</em> Perspectives</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <p class="lead">In-depth analyses, technology frameworks, and strategic guidance on Virtual CTO leadership, enterprise cybersecurity, cloud FinOps governance, and practical AI adoption.</p>
+    <div class="cta">
+      <a class="btn p" href="#consult">Book a Free Consultation &rarr;</a>
+      <a class="btn s" href="#cases">Explore Case Studies</a>
+    </div>
+
+    <article class="card">
+      <div class="art">
+        <span class="tag">FEATURED RESEARCH</span>
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-label="Illustration of a strategy dashboard with a rising growth chart and shield">
+          <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c878"/><stop offset="1" stop-color="#c9a24b"/></linearGradient></defs>
+          <g stroke="#c9a24b" stroke-opacity=".18"><path d="M0 80h400M0 160h400M0 240h400M100 0v320M200 0v320M300 0v320"/></g>
+          <rect x="70" y="70" width="260" height="170" rx="8" fill="#0e1b3d" stroke="url(#gl)" stroke-width="2"/>
+          <rect x="84" y="84" width="232" height="142" rx="4" fill="#142654"/>
+          <g fill="url(#gl)"><rect x="104" y="170" width="26" height="40"/><rect x="144" y="150" width="26" height="60"/><rect x="184" y="130" width="26" height="80"/><rect x="224" y="108" width="26" height="102"/></g>
+          <polyline points="104,160 144,138 184,118 224,96 288,100" fill="none" stroke="#f6f1e6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#f6f1e6"><circle cx="104" cy="160" r="4"/><circle cx="144" cy="138" r="4"/><circle cx="184" cy="118" r="4"/><circle cx="224" cy="96" r="4"/></g>
+          <path d="M40 250h320l-24 22H64z" fill="#0e1b3d" stroke="url(#gl)" stroke-width="1.5"/>
+          <g transform="translate(272 96)"><path d="M30 0l32 12v26c0 22-14 36-32 44C12 74-2 60-2 38V12z" fill="#0b1530" stroke="url(#gl)" stroke-width="2.5"/><path d="M16 38l10 10 20-22" fill="none" stroke="#e6c878" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(34 40)" fill="none" stroke="#e6c878" stroke-width="2"><path d="M18 30a12 12 0 0 1 2-23 16 16 0 0 1 30 4 10 10 0 0 1-2 19z"/></g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="meta"><span>Article</span><span>6 min read</span></div>
+        <h2>Why Growing SMBs Need a Virtual CTO in 2026: Balancing Innovation with Capital Efficiency</h2>
+        <a href="#report">Read Full Report &rarr;</a>
+      </div>
+    </article>
+  </div>
+</section>
+</body>
+</html>

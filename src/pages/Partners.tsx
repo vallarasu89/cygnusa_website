@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
@@ -20,6 +21,7 @@ import { cn } from '@/lib/utils';
 
 export const Partners: React.FC = () => {
   const [resourceFilter, setResourceFilter] = useState<'all' | 'cloud' | 'security'>('all');
+  const prefersReducedMotion = useReducedMotion();
 
   const benefits = [
     {
@@ -131,14 +133,14 @@ export const Partners: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
-              <SectionEyebrow align="left">
+            <div className="lg:col-span-6 text-center space-y-5 px-2 sm:px-6">
+              <SectionEyebrow align="center">
                 Technology Ecosystem
               </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.14]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.3]">
                 Two Strengths. One Solution.
               </h1>
-              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
                 CYGNUSA partners with global cloud, cybersecurity, and enterprise hardware leaders to deliver certified architectures, volume pricing, and single-point accountability.
               </p>
               <div className="pt-2">
@@ -158,35 +160,51 @@ export const Partners: React.FC = () => {
       </section>
 
       {/* ===================================================================== */}
-      {/* 2. CENTERED ECOSYSTEM STATEMENT + BULLETS (Pure White)                */}
+      {/* 2. ECOSYSTEM STATEMENT + 4-PILLAR CARDS (Pure White)                  */}
       {/* ===================================================================== */}
       <section className="bg-white py-16 md:py-20 border-b border-cygnusa-border">
         <Container>
-          <div className="max-w-3xl mx-auto space-y-6">
+          <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight leading-snug">
               CYGNUSA + Global Cloud, Security &amp; Hardware Leaders deliver resilient performance and scale.
             </h2>
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
               Instead of juggling fragmented vendor contracts and reseller markups, growing enterprises rely on CYGNUSA as their unified technology partner—combining vendor-neutral architecture with authorized Tier-1 procurement.
             </p>
-            <ul className="space-y-2.5 pt-1 text-sm text-cygnusa-void font-sans">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
-                <span>Certified multi-cloud delivery across AWS, Microsoft Azure, and Google Cloud</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
-                <span>Authorized cybersecurity alliances with CrowdStrike, SentinelOne, Sophos, and Fortinet</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
-                <span>Direct hardware channels for Dell Technologies, Lenovo, HP, and Cisco</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
-                <span>Consolidated single-invoice billing and automated license lifecycle tracking</span>
-              </li>
-            </ul>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+            {[
+              {
+                num: '01',
+                text: 'Certified multi-cloud delivery across AWS, Microsoft Azure, and Google Cloud',
+              },
+              {
+                num: '02',
+                text: 'Authorized cybersecurity alliances with CrowdStrike, SentinelOne, Sophos, and Fortinet',
+              },
+              {
+                num: '03',
+                text: 'Direct hardware channels for Dell Technologies, Lenovo, HP, and Cisco',
+              },
+              {
+                num: '04',
+                text: 'Consolidated single-invoice billing and automated license lifecycle tracking',
+              },
+            ].map((pillar) => (
+              <div
+                key={pillar.num}
+                className="group relative bg-cygnusa-ether/50 border border-cygnusa-border rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-card hover:border-cygnusa-sky/50 flex items-center gap-4"
+              >
+                <div className="shrink-0 w-10 h-10 rounded-lg bg-cygnusa-void text-cygnusa-gold font-heading font-bold text-xs flex items-center justify-center shadow-sm group-hover:bg-cygnusa-sky group-hover:text-white transition-colors duration-300">
+                  {pillar.num}
+                </div>
+                <p className="text-sm text-cygnusa-void font-sans leading-relaxed flex-1">
+                  {pillar.text}
+                </p>
+                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0" />
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -196,36 +214,56 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       <section className="bg-cygnusa-ether/70 py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
+          {/* Centered Section Heading */}
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <SectionEyebrow align="center">Ecosystem Value</SectionEyebrow>
+            <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              Clear, tangible benefits of our joint solutions
+            </h2>
+            <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
+              Reduce licensing overhead, accelerate deployment timelines, and eliminate multi-vendor finger-pointing.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Top-Left Heading Cell */}
-            <div className="flex flex-col justify-center space-y-3 pr-4 py-2">
-              <SectionEyebrow align="left">Ecosystem Value</SectionEyebrow>
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
-                Clear, tangible benefits of our joint solutions
-              </h2>
-              <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
-                Reduce licensing overhead, accelerate deployment timelines, and eliminate multi-vendor finger-pointing.
-              </p>
-            </div>
 
             {/* 5 Benefit Cards */}
             {benefits.map((b, idx) => {
               const Icon = b.icon;
               return (
-                <div
+                <motion.article
                   key={idx}
-                  className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card transition-all space-y-3"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{
+                    duration: 0.62,
+                    delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                  className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col"
                 >
-                  <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0 left-[-60%] w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                  />
+                  <div className="relative flex flex-1 flex-col space-y-3">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base font-bold font-heading text-cygnusa-void transition-colors duration-300 group-hover:text-cygnusa-cosmic">
+                      {b.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                      {b.description}
+                    </p>
                   </div>
-                  <h3 className="text-base font-bold font-heading text-cygnusa-void">
-                    {b.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
-                    {b.description}
-                  </p>
-                </div>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                  />
+                </motion.article>
               );
             })}
           </div>
@@ -246,11 +284,24 @@ export const Partners: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {jointSolutions.map((sol, idx) => (
-              <article
+              <motion.article
                 key={idx}
-                className="bg-white rounded-xl border border-cygnusa-border overflow-hidden shadow-subtle hover:shadow-card transition-all flex flex-col justify-between group"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.62,
+                  delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
               >
-                <div>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
+                <div className="relative">
                   <div className="aspect-[16/10] bg-cygnusa-void overflow-hidden">
                     <img
                       src={sol.image}
@@ -260,7 +311,7 @@ export const Partners: React.FC = () => {
                     />
                   </div>
                   <div className="p-6 space-y-2.5">
-                    <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                    <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">
                       {sol.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
@@ -269,22 +320,26 @@ export const Partners: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2">
+                <div className="relative px-6 pb-6 pt-2">
                   <Link
                     to={sol.href}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline"
                   >
                     <span>{sol.linkText}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </article>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                />
+              </motion.article>
             ))}
           </div>
 
           {/* Centered Dark Callout Banner (Matching Reference Image) */}
-          <div className="max-w-4xl mx-auto bg-cygnusa-void text-white rounded-2xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
-            <div className="space-y-2 text-center md:text-left">
+          <div className="max-w-4xl mx-auto bg-cygnusa-void text-white rounded-2xl p-8 sm:p-10 shadow-xl flex flex-col items-center text-center gap-6 border border-slate-800">
+            <div className="space-y-2 max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cygnusa-gold font-heading block">
                 Tier-1 Procurement Advantage
               </span>
@@ -316,7 +371,7 @@ export const Partners: React.FC = () => {
               Partner Frameworks &amp; Insights
             </h2>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-2">
               {[
                 { id: 'all', label: 'All Resources' },
                 { id: 'cloud', label: 'Cloud & FinOps' },
@@ -327,7 +382,7 @@ export const Partners: React.FC = () => {
                   type="button"
                   onClick={() => setResourceFilter(tab.id as typeof resourceFilter)}
                   className={cn(
-                    'px-4 py-1.5 rounded-[5px] text-xs font-semibold transition-colors cursor-pointer',
+                    'px-3 sm:px-4 py-1.5 rounded-[5px] text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer',
                     resourceFilter === tab.id
                       ? 'bg-cygnusa-gold text-cygnusa-void'
                       : 'bg-white/10 text-slate-200 hover:bg-white/20'
@@ -341,11 +396,24 @@ export const Partners: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {filteredResources.map((item, idx) => (
-              <article
+              <motion.article
                 key={item.id}
-                className="bg-white text-cygnusa-void rounded-xl overflow-hidden shadow-lg flex flex-col justify-between group"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.62,
+                  delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                className="group relative overflow-hidden bg-white text-cygnusa-void rounded-2xl border border-cygnusa-border shadow-lg hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
               >
-                <div>
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
+                <div className="relative">
                   <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
                     <img
                       src={resourceImages[idx % resourceImages.length]}
@@ -358,7 +426,7 @@ export const Partners: React.FC = () => {
                     <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
                       {item.category}
                     </span>
-                    <h3 className="text-base font-bold font-heading text-cygnusa-void line-clamp-2 leading-snug">
+                    <h3 className="text-base font-bold font-heading text-cygnusa-void line-clamp-2 leading-snug transition-colors duration-300 group-hover:text-cygnusa-cosmic">
                       {item.title}
                     </h3>
                     <p className="text-xs text-cygnusa-mist font-sans line-clamp-3 leading-relaxed">
@@ -367,16 +435,20 @@ export const Partners: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2">
+                <div className="relative px-6 pb-6 pt-2">
                   <Link
                     to={`/insights/${item.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline"
                   >
                     <span>Read more</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </article>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                />
+              </motion.article>
             ))}
           </div>
         </Container>

@@ -33,25 +33,36 @@ export const CertificationsStripSection: React.FC = () => {
     >
       <Container>
         <Reveal>
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
-            {/* Left Label */}
-            <div className="text-center lg:text-left space-y-1 shrink-0">
-              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cygnusa-cosmic font-heading">
-                <span className="w-5 h-[2px] bg-cygnusa-gold rounded-full hidden sm:inline-block" aria-hidden="true" />
-                <span>Accredited Global Standards</span>
-              </span>
-              <p className="text-xs sm:text-sm text-cygnusa-mist font-sans">
-                Internationally certified security, service &amp; quality governance
-              </p>
+          <div className="space-y-6">
+            {/* Top Header Row */}
+            <div className="flex flex-col items-center text-center gap-3">
+              <div className="space-y-1">
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cygnusa-cosmic font-heading">
+                  <span className="w-5 h-[2px] bg-cygnusa-gold rounded-full" aria-hidden="true" />
+                  <span>Accredited Global Standards</span>
+                  <span className="w-5 h-[2px] bg-cygnusa-gold rounded-full" aria-hidden="true" />
+                </span>
+                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans">
+                  Internationally certified security, service &amp; quality governance
+                </p>
+              </div>
+
+              <Link
+                to="/about#certifications"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-cygnusa-border bg-white text-xs font-bold text-cygnusa-cosmic hover:border-cygnusa-sky/50 hover:text-cygnusa-sky shadow-subtle transition-all shrink-0 group"
+              >
+                <span>Verify Credentials</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
 
-            {/* 3 Circular ISO Seal Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 w-full lg:w-auto">
+            {/* 3 ISO Certification Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
               {CERTIFICATIONS.map((cert) => (
                 <Link
                   key={cert.code}
                   to={cert.href}
-                  className="group flex items-center gap-3.5 rounded-2xl bg-white border border-cygnusa-border px-4 py-3 shadow-subtle hover:shadow-card hover:-translate-y-0.5 hover:border-cygnusa-sky/50 transition-all duration-200"
+                  className="group relative overflow-hidden flex items-center gap-4 rounded-2xl bg-white border border-cygnusa-border p-4 sm:p-5 shadow-subtle hover:shadow-card hover:-translate-y-0.5 hover:border-cygnusa-sky/50 transition-all duration-200"
                 >
                   <img
                     src={cert.badge}
@@ -59,26 +70,21 @@ export const CertificationsStripSection: React.FC = () => {
                     className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 select-none"
                     loading="eager"
                   />
-                  <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors truncate">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
                       {cert.code}
                     </div>
-                    <div className="text-[11px] text-cygnusa-mist font-sans truncate">
+                    <div className="text-xs text-cygnusa-mist font-sans leading-snug">
                       {cert.label}
                     </div>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-300 group-hover:w-full"
+                  />
                 </Link>
               ))}
             </div>
-
-            {/* Right Quick Link */}
-            <Link
-              to="/about#certifications"
-              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors shrink-0 group"
-            >
-              <span>Verify Credentials</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
           </div>
         </Reveal>
       </Container>

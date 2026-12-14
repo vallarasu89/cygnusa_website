@@ -28,7 +28,7 @@ const INDUSTRY_IMAGES: Record<string, string> = {
   aviation:
     'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=80',
   'retail-distribution':
-    'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1000&q=80',
+    'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80',
   'professional-services':
     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
   'smb-enterprises':
@@ -90,12 +90,12 @@ export const IndustryDetail: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center gap-3">
+            <div className="lg:col-span-7 space-y-5 text-center">
+              <div className="flex items-center justify-center gap-3">
                 <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
-                <SectionEyebrow align="left" variant="dark">
+                <SectionEyebrow align="center" variant="dark">
                   Industry Focus
                 </SectionEyebrow>
               </div>
@@ -104,11 +104,11 @@ export const IndustryDetail: React.FC = () => {
                 {industry.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
                 {industry.heroSummary}
               </p>
 
-              <div className="pt-2 flex flex-wrap gap-4">
+              <div className="pt-2 flex flex-wrap justify-center gap-4">
                 <Button
                   href="/contact"
                   variant="primary"
@@ -142,9 +142,9 @@ export const IndustryDetail: React.FC = () => {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Solutions List (7 cols) */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 border border-cygnusa-border rounded-xl shadow-subtle space-y-6">
-              <div className="pb-4 border-b border-cygnusa-border/70">
-                <SectionEyebrow align="left" className="mb-1">
+            <div className="lg:col-span-7 bg-white p-6 sm:p-8 border border-cygnusa-border rounded-2xl shadow-card space-y-6">
+              <div className="pb-5 border-b border-cygnusa-border/70 text-center space-y-2">
+                <SectionEyebrow align="center">
                   Domain Architecture
                 </SectionEyebrow>
                 <h2 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void">
@@ -152,17 +152,22 @@ export const IndustryDetail: React.FC = () => {
                 </h2>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {industry.keySolutions.map((sol, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-slate-50/80 border border-cygnusa-border/80 flex items-start gap-3.5"
+                    className="group p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-cygnusa-border/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-4"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-cygnusa-green shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="text-sm font-bold font-heading text-cygnusa-void">
-                        {sol}
-                      </h3>
+                    <div className="w-9 h-9 rounded-lg bg-cygnusa-cosmic/10 text-cygnusa-cosmic group-hover:bg-cygnusa-cosmic group-hover:text-white flex items-center justify-center text-xs font-bold font-heading shrink-0 transition-colors duration-200">
+                      0{idx + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                          {sol}
+                        </h3>
+                        <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0" />
+                      </div>
                       <p className="text-xs text-cygnusa-mist mt-1 leading-relaxed font-sans">
                         Engineered to meet specific industry benchmarks, regulatory compliance, and operational efficiency.
                       </p>
@@ -174,8 +179,8 @@ export const IndustryDetail: React.FC = () => {
 
             {/* Verified Performance Metrics & Case Study (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-cygnusa-void text-white p-6 sm:p-7 rounded-xl border border-slate-800 shadow-card space-y-5">
-                <div>
+              <div className="bg-cygnusa-void text-white p-6 sm:p-7 rounded-2xl border border-slate-800 shadow-card space-y-5">
+                <div className="text-center">
                   <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cygnusa-gold font-heading block mb-1">
                     Proven Impact
                   </span>
@@ -202,23 +207,29 @@ export const IndustryDetail: React.FC = () => {
               </div>
 
               {relatedCases.length > 0 && (
-                <div className="bg-white p-6 border border-cygnusa-border rounded-xl shadow-subtle space-y-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
+                <div className="group relative overflow-hidden bg-white p-6 sm:p-7 border border-cygnusa-border rounded-2xl shadow-card hover:border-cygnusa-sky/50 hover:-translate-y-1 transition-all duration-300 space-y-3.5 text-center">
+                  <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-md bg-cygnusa-cosmic/10 text-[10px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading">
                     Featured Case Study
                   </span>
-                  <h4 className="text-base font-bold font-heading text-cygnusa-void leading-snug">
+                  <h4 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-snug">
                     {relatedCases[0].title}
                   </h4>
                   <p className="text-xs text-cygnusa-mist font-sans line-clamp-3 leading-relaxed">
                     {relatedCases[0].challenge}
                   </p>
-                  <Link
-                    to="/case-studies"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline pt-1"
-                  >
-                    <span>Read Full Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="pt-2 border-t border-cygnusa-border/60 flex justify-center">
+                    <Link
+                      to="/case-studies"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic transition-colors"
+                    >
+                      <span>Read Full Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                  />
                 </div>
               )}
             </div>

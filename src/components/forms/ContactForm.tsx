@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { contactFormSchema, ContactFormData } from '@/lib/validation';
 import { SERVICES } from '@/data/services';
 import { Button } from '@/components/common/Button';
+import { SearchableDropdown } from '@/components/common/SearchableDropdown';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 export const ContactForm: React.FC = () => {
@@ -14,6 +15,8 @@ export const ContactForm: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
@@ -26,6 +29,14 @@ export const ContactForm: React.FC = () => {
       message: '',
     },
   });
+
+  const serviceOptions = [
+    ...SERVICES.map((s) => ({ value: s.title, label: s.title })),
+    {
+      value: 'General Strategic IT Inquiry',
+      label: 'General Strategic IT Consulting',
+    },
+  ];
 
   const onSubmit = async (data: ContactFormData) => {
     setServerError(null);
@@ -72,7 +83,7 @@ export const ContactForm: React.FC = () => {
       className="bg-white border border-cygnusa-border rounded-xl p-6 sm:p-8 shadow-card space-y-5"
       noValidate
     >
-      <div className="border-b border-cygnusa-border/70 pb-4 mb-2">
+      <div className="border-b border-cygnusa-border/70 pb-4 mb-2 text-center">
         <h3 className="text-xl font-bold font-heading text-cygnusa-void">
           Schedule a Technology Consultation
         </h3>
@@ -82,7 +93,7 @@ export const ContactForm: React.FC = () => {
       </div>
 
       {serverError && (
-        <div className="p-3 bg-red-50 border border-cygnusa-error/40 text-cygnusa-error text-xs rounded-[5px] flex items-center gap-2">
+        <div className="p-3 bg-red-50 border border-cygnusa-error/40 text-red-500 text-xs rounded-[5px] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{serverError}</span>
         </div>
@@ -95,7 +106,7 @@ export const ContactForm: React.FC = () => {
             htmlFor="fullName"
             className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Full Name <span className="text-cygnusa-error">*</span>
+            Full Name <span className="text-red-500">*</span>
           </label>
           <input
             id="fullName"
@@ -108,7 +119,7 @@ export const ContactForm: React.FC = () => {
             }`}
           />
           {errors.fullName && (
-            <span className="text-xs text-cygnusa-error mt-1 block">
+            <span className="text-xs text-red-500 mt-1 block">
               {errors.fullName.message}
             </span>
           )}
@@ -119,7 +130,7 @@ export const ContactForm: React.FC = () => {
             htmlFor="email"
             className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Business Email <span className="text-cygnusa-error">*</span>
+            Business Email <span className="text-red-500">*</span>
           </label>
           <input
             id="email"
@@ -132,7 +143,7 @@ export const ContactForm: React.FC = () => {
             }`}
           />
           {errors.email && (
-            <span className="text-xs text-cygnusa-error mt-1 block">
+            <span className="text-xs text-red-500 mt-1 block">
               {errors.email.message}
             </span>
           )}
@@ -146,7 +157,7 @@ export const ContactForm: React.FC = () => {
             htmlFor="phone"
             className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Phone Number <span className="text-cygnusa-error">*</span>
+            Phone Number <span className="text-red-500">*</span>
           </label>
           <input
             id="phone"
@@ -159,7 +170,7 @@ export const ContactForm: React.FC = () => {
             }`}
           />
           {errors.phone && (
-            <span className="text-xs text-cygnusa-error mt-1 block">
+            <span className="text-xs text-red-500 mt-1 block">
               {errors.phone.message}
             </span>
           )}
@@ -170,7 +181,7 @@ export const ContactForm: React.FC = () => {
             htmlFor="company"
             className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Company Name <span className="text-cygnusa-error">*</span>
+            Company Name <span className="text-red-500">*</span>
           </label>
           <input
             id="company"
@@ -183,7 +194,7 @@ export const ContactForm: React.FC = () => {
             }`}
           />
           {errors.company && (
-            <span className="text-xs text-cygnusa-error mt-1 block">
+            <span className="text-xs text-red-500 mt-1 block">
               {errors.company.message}
             </span>
           )}
@@ -196,28 +207,19 @@ export const ContactForm: React.FC = () => {
           htmlFor="service"
           className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
         >
-          Service of Interest <span className="text-cygnusa-error">*</span>
+          Service of Interest <span className="text-red-500">*</span>
         </label>
-        <select
+        <SearchableDropdown
           id="service"
-          {...register('service')}
-          aria-invalid={Boolean(errors.service)}
-          className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all text-cygnusa-void ${
-            errors.service ? 'border-cygnusa-error' : 'border-cygnusa-border'
-          }`}
-        >
-          <option value="">Select a capability...</option>
-          {SERVICES.map((s) => (
-            <option key={s.id} value={s.title}>
-              {s.title}
-            </option>
-          ))}
-          <option value="General Strategic IT Inquiry">
-            General Strategic IT Consulting
-          </option>
-        </select>
+          value={watch('service')}
+          onChange={(val) => setValue('service', val, { shouldValidate: true })}
+          options={serviceOptions}
+          placeholder="Select options"
+          searchPlaceholder="Search input"
+          error={Boolean(errors.service)}
+        />
         {errors.service && (
-          <span className="text-xs text-cygnusa-error mt-1 block">
+          <span className="text-xs text-red-500 mt-1 block">
             {errors.service.message}
           </span>
         )}
@@ -229,7 +231,7 @@ export const ContactForm: React.FC = () => {
           htmlFor="message"
           className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
         >
-          Project Details / Challenges <span className="text-cygnusa-error">*</span>
+          Project Details / Challenges <span className="text-red-500">*</span>
         </label>
         <textarea
           id="message"
@@ -242,7 +244,7 @@ export const ContactForm: React.FC = () => {
           }`}
         ></textarea>
         {errors.message && (
-          <span className="text-xs text-cygnusa-error mt-1 block">
+          <span className="text-xs text-red-500 mt-1 block">
             {errors.message.message}
           </span>
         )}

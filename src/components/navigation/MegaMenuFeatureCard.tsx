@@ -21,11 +21,11 @@ export const MegaMenuFeatureCard: React.FC<MegaMenuFeatureCardProps> = ({
     <div className="w-full h-full bg-slate-50/70 p-6 lg:p-7 flex flex-col justify-start">
       <div className="bg-white border border-cygnusa-border rounded-[8px] overflow-hidden shadow-subtle hover:shadow-card transition-shadow duration-200 flex flex-col h-full">
         {/* Feature Image Banner */}
-        <div className="aspect-[16/9] w-full relative overflow-hidden bg-cygnusa-void border-b border-cygnusa-border group">
+        <div className="aspect-[16/9] w-full relative overflow-hidden bg-white border-b border-cygnusa-border group p-4 flex items-center justify-center">
           <img
             src={card.image}
             alt={card.title}
-            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            className="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
           />
         </div>

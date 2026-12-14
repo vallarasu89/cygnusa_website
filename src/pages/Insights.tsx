@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
@@ -8,7 +9,7 @@ import { Button } from '@/components/common/Button';
 import { INSIGHTS } from '@/data/insights';
 import { Clock, ArrowRight, Search, FileText } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import { cn } from '@/lib/utils';
+import GooeyNav from '@/components/common/GooeyNav';
 
 const ARTICLE_IMAGES = [
   'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80',
@@ -21,6 +22,7 @@ const ARTICLE_IMAGES = [
 
 export const Insights: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const prefersReducedMotion = useReducedMotion();
   const initialCategory = searchParams.get('category') || 'All';
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -75,18 +77,18 @@ export const Insights: React.FC = () => {
       <section className="bg-cygnusa-void text-white py-14 md:py-20 border-b border-slate-800">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <SectionEyebrow align="left" variant="dark">
+            <div className="lg:col-span-7 space-y-5 text-center">
+              <SectionEyebrow align="center" variant="dark">
                 Knowledge &amp; Strategy
               </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.25] ">
                 Insights &amp; Executive Perspectives
               </h1>
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
                 In-depth analyses, technology frameworks, and strategic guidance on Virtual CTO leadership, enterprise cybersecurity, cloud FinOps governance, and practical AI adoption.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
                 <Button
                   href="/contact"
                   variant="primary"
@@ -157,23 +159,16 @@ export const Insights: React.FC = () => {
         <Container>
           {/* Category Filters + Search */}
           <div className="bg-white p-4 sm:p-5 rounded-xl border border-cygnusa-border shadow-subtle mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => handleSelectCategory(cat)}
-                  className={cn(
-                    'px-4 py-2 rounded-[5px] text-xs font-semibold font-heading transition-colors cursor-pointer',
-                    selectedCategory === cat
-                      ? 'bg-cygnusa-cosmic text-white shadow-xs'
-                      : 'bg-cygnusa-ether/70 border border-cygnusa-border text-cygnusa-void hover:border-cygnusa-cosmic/50'
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+            <GooeyNav
+              items={categories.map((cat) => ({ label: cat }))}
+              activeIndex={Math.max(0, categories.indexOf(selectedCategory))}
+              onChange={(_, item) => handleSelectCategory(item.label)}
+              theme="light"
+              color="#1E3A8A"
+              activeTextColor="#ffffff"
+              size="sm"
+              frame={true}
+            />
 
             <div className="relative w-full lg:w-72">
               <Search className="w-4 h-4 text-cygnusa-mist absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -192,10 +187,23 @@ export const Insights: React.FC = () => {
           {filteredInsights.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {filteredInsights.map((item, idx) => (
-                <article
+                <motion.article
                   key={item.id}
-                  className="bg-white border border-cygnusa-border rounded-xl overflow-hidden shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between group"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.62,
+                    delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                  className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
                 >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                  />
                   <div>
                     {/* Top Photography Banner */}
                     <div className="aspect-[16/10] w-full relative overflow-hidden bg-cygnusa-void">
@@ -217,7 +225,7 @@ export const Insights: React.FC = () => {
                     </div>
 
                     {/* Body */}
-                    <div className="p-6 space-y-3">
+                    <div className="p-6 space-y-3 text-center">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
                         {item.tags[0] || 'Strategic IT'}
                       </span>
@@ -241,10 +249,14 @@ export const Insights: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline"
                     >
                       <span>Read Article</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                   </div>
-                </article>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                  />
+                </motion.article>
               ))}
             </div>
           ) : (
