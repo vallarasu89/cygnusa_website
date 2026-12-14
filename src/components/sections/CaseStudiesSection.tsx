@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { CASE_STUDIES } from '@/data/caseStudies';
+import { CASE_STUDIES, CaseStudyItem } from '@/data/caseStudies';
 import { Reveal } from '@/components/common/Reveal';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ProjectDetailModal } from './ProjectDetailModal';
 
 const CASE_STUDY_IMAGES: Record<string, string> = {
   'cs-1': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
@@ -25,6 +26,9 @@ const FILTER_OPTIONS = [
 ];
 
 export const CaseStudiesSection: React.FC = () => {
+  const [selectedProject, setSelectedProject] = React.useState<CaseStudyItem | null>(null);
+  const getImage = (cs: CaseStudyItem) =>
+    CASE_STUDY_IMAGES[cs.id] || cs.imageUrl || CASE_STUDY_IMAGES['cs-1'];
   const featuredCases = CASE_STUDIES.filter((cs) => cs.featured).slice(0, 3);
   const primaryCase = featuredCases[0];
   const secondaryCases = featuredCases.slice(1, 3);

@@ -1,28 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import { MainLayout } from '@/components/layout/MainLayout';
-
-// Pages
-import { Home } from '@/pages/Home';
-import { About } from '@/pages/About';
-import { Services } from '@/pages/Services';
-import { ServiceDetail } from '@/pages/ServiceDetail';
-import { Solutions } from '@/pages/Solutions';
-import { Industries } from '@/pages/Industries';
-import { IndustryDetail } from '@/pages/IndustryDetail';
-import { CaseStudies } from '@/pages/CaseStudies';
-import { Insights } from '@/pages/Insights';
-import { InsightDetail } from '@/pages/InsightDetail';
-import { Partners } from '@/pages/Partners';
-import { Products } from '@/pages/Products';
-import { ProductDetail } from '@/pages/ProductDetail';
-import { Careers } from '@/pages/Careers';
-import { Contact } from '@/pages/Contact';
-import { PrivacyPolicy } from '@/pages/PrivacyPolicy';
-import { Terms } from '@/pages/Terms';
-import { NotFound } from '@/pages/NotFound';
 
 import { scrollToTargetElement } from '@/lib/scrollUtils';
 
@@ -50,10 +30,13 @@ const CaseStudies = lazyNamed(() => import('@/pages/CaseStudies'), 'CaseStudies'
 const Insights = lazyNamed(() => import('@/pages/Insights'), 'Insights');
 const InsightDetail = lazyNamed(() => import('@/pages/InsightDetail'), 'InsightDetail');
 const Partners = lazyNamed(() => import('@/pages/Partners'), 'Partners');
+const Products = lazyNamed(() => import('@/pages/Products'), 'Products');
+const ProductDetail = lazyNamed(() => import('@/pages/ProductDetail'), 'ProductDetail');
 const Careers = lazyNamed(() => import('@/pages/Careers'), 'Careers');
 const ProjectEstimator = lazyNamed(() => import('@/pages/ProjectEstimator'), 'ProjectEstimator');
 const Contact = lazyNamed(() => import('@/pages/Contact'), 'Contact');
 const PrivacyPolicy = lazyNamed(() => import('@/pages/PrivacyPolicy'), 'PrivacyPolicy');
+const Terms = lazyNamed(() => import('@/pages/Terms'), 'Terms');
 const NotFound = lazyNamed(() => import('@/pages/NotFound'), 'NotFound');
 
 // Automatically scroll to top or target hash section on route change
