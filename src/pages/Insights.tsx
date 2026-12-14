@@ -6,7 +6,8 @@ import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
-import { INSIGHTS } from '@/data/insights';
+import { INSIGHTS, InsightItem } from '@/data/insights';
+import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import { Clock, ArrowRight, Search, FileText } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import GooeyNav from '@/components/common/GooeyNav';
@@ -26,14 +27,34 @@ export const Insights: React.FC = () => {
   const initialCategory = searchParams.get('category') || 'All';
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const categories = ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study'];
+  const [allInsights, setAllInsights] = useState<InsightItem[]>(INSIGHTS);
+  const [apiCategories, setApiCategories] = useState<ApiInsightCategory[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    void fetchDynamicInsightsData().then(({ categories: fetchedCats, insights }) => {
+      if (!active) return;
+      if (fetchedCats.length > 0) setApiCategories(fetchedCats);
+      if (insights.length > 0) setAllInsights(insights);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const categories = useMemo(() => {
+    if (apiCategories.length > 0) {
+      return ['All', ...apiCategories.map((c) => c.name)];
+    }
+    return ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study', 'Company News'];
+  }, [apiCategories]);
 
   useEffect(() => {
     const cat = searchParams.get('category');
     if (cat && categories.includes(cat)) {
       setSelectedCategory(cat);
     }
-  }, [searchParams]);
+  }, [searchParams, categories]);
 
   const handleSelectCategory = (cat: string) => {
     setSelectedCategory(cat);
@@ -45,21 +66,24 @@ export const Insights: React.FC = () => {
     }
   };
 
-  const featuredInsight = INSIGHTS[0];
+  const featuredInsight = allInsights.find((i) => i.isFeatured) || allInsights[0];
 
   const filteredInsights = useMemo(() => {
-    return INSIGHTS.filter((item) => {
+    return allInsights.filter((item) => {
       const matchesCategory =
-        selectedCategory === 'All' || item.category === selectedCategory;
+        selectedCategory === 'All' ||
+        item.category === selectedCategory ||
+        (selectedCategory === 'Latest Articles' && item.category === 'Article');
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
+        (item.menuTitle || '').toLowerCase().includes(q) ||
         item.excerpt.toLowerCase().includes(q) ||
         item.tags.some((t) => t.toLowerCase().includes(q));
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [allInsights, selectedCategory, searchQuery]);
 
   return (
     <>
@@ -115,7 +139,7 @@ export const Insights: React.FC = () => {
                 <div className="bg-white text-cygnusa-void rounded-xl overflow-hidden border border-white/15 shadow-xl">
                   <div className="aspect-[16/9] bg-slate-900 relative overflow-hidden">
                     <img
-                      src={ARTICLE_IMAGES[0]}
+                      src={featuredInsight.imageUrl || ARTICLE_IMAGES[0]}
                       alt={featuredInsight.title}
                       className="w-full h-full object-cover"
                     />
@@ -208,7 +232,7 @@ export const Insights: React.FC = () => {
                     {/* Top Photography Banner */}
                     <div className="aspect-[16/10] w-full relative overflow-hidden bg-cygnusa-void">
                       <img
-                        src={ARTICLE_IMAGES[idx % ARTICLE_IMAGES.length]}
+                        src={item.imageUrl || ARTICLE_IMAGES[idx % ARTICLE_IMAGES.length]}
                         alt={item.title}
                         loading="lazy"
                         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"

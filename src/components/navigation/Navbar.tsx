@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_DATA, NavItem } from '@/data/navigation';
+import {
+  buildDynamicInsightsMegaMenuCategories,
+  fetchDynamicInsightsData,
+} from '@/lib/insightsApi';
 import { MegaMenu } from './MegaMenu';
 import { MobileNavigation } from './MobileNavigation';
 import { Search, Menu, ArrowRight, ChevronDown } from 'lucide-react';
@@ -14,8 +18,25 @@ export const Navbar: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hideForSubNav, setHideForSubNav] = useState(false);
+  const [navData, setNavData] = useState<NavItem[]>(NAVIGATION_DATA);
   const location = useLocation();
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchDynamicInsightsData().then(({ categories, insights }) => {
+      if (!active || categories.length === 0) return;
+      const dynamicInsightCategories = buildDynamicInsightsMegaMenuCategories(categories, insights);
+      setNavData(
+        NAVIGATION_DATA.map((item) =>
+          item.id === 'insights' ? { ...item, categories: dynamicInsightCategories } : item,
+        ),
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Page Scroll Progress Bar (Hitachi Vantara Reference)
   const { scrollYProgress } = useScroll();
@@ -25,7 +46,7 @@ export const Navbar: React.FC = () => {
     restDelta: 0.001,
   });
 
-  const activeNavItem = NAVIGATION_DATA.find((item) => item.id === activeMenuId);
+  const activeNavItem = navData.find((item) => item.id === activeMenuId);
 
   // Close submenu and reset sub-nav override on route change
   useEffect(() => {
@@ -78,7 +99,7 @@ export const Navbar: React.FC = () => {
       }
       if (item.id === 'why-cygnusa') {
         e.preventDefault();
-        scrollToTargetElement('trust-section', true);
+        scrollToTargetElement('trust', true);
         return;
       }
       if (item.id === 'insights') {
@@ -91,16 +112,24 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
+      {/* Global Page Scroll Progress Bar (CYGNUSA Brand Theme) */}
+      <div className="fixed top-0 left-0 right-0 h-[3px] bg-slate-200/40 pointer-events-none z-50 overflow-hidden">
+        <motion.div
+          style={{ scaleX }}
+          className="h-full w-full bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cyan-400 origin-left shadow-[0_0_8px_rgba(14,165,233,0.5)]"
+        />
+      </div>
+
       <header
         onMouseLeave={handleMouseLeave}
         className={cn(
-          'z-40 w-full transition-all duration-200',
+          'z-40 w-full transition-all duration-200 bg-white border-b border-cygnusa-border',
           location.pathname === '/'
             ? cn(
                 'fixed top-0 left-0 right-0',
-                isScrolled ? 'bg-white/90 backdrop-blur-md border-b border-cygnusa-border/70 shadow-sm' : 'bg-transparent border-b border-transparent'
+                isScrolled ? 'shadow-sm' : 'shadow-subtle'
               )
-            : 'sticky top-0 bg-white/95 backdrop-blur-md border-b border-cygnusa-border shadow-subtle',
+            : 'sticky top-0 shadow-subtle',
           hideForSubNav && '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
@@ -129,7 +158,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             {/* Centre: Desktop Menu with Clean Enterprise Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 h-full" aria-label="Main Navigation">
+            <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 h-full" aria-label="Main Navigation">
               {NAVIGATION_DATA.map((item) => {
                 const isOpen = activeMenuId === item.id;
                 const isCurrentPath = location.pathname.startsWith(item.href) && item.href !== '/';
@@ -153,14 +182,10 @@ export const Navbar: React.FC = () => {
                       aria-haspopup={hasSubNav}
                       aria-controls={hasSubNav ? `mega-menu-${item.id}` : undefined}
                       className={cn(
-                        'group flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-[5px] bg-transparent',
-                        !isScrolled && location.pathname === '/'
-                          ? isActive
-                            ? 'text-cygnusa-sky font-bold'
-                            : 'text-white hover:text-cygnusa-sky'
-                          : isActive
-                            ? 'text-cygnusa-cosmic font-bold'
-                            : 'text-cygnusa-void hover:text-cygnusa-cosmic'
+                        'group flex items-center gap-1 px-2.5 xl:px-3 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-full bg-transparent',
+                        isActive
+                          ? 'text-cygnusa-cosmic font-bold'
+                          : 'text-cygnusa-void hover:text-cygnusa-cosmic'
                       )}
                     >
                       <span>{item.label}</span>
@@ -192,10 +217,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(!searchOpen)}
-                className={cn(
-                  'p-2.5 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
-                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
-                )}
+                className="p-2.5 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
                 aria-label="Search website"
                 title="Search website"
               >
@@ -206,9 +228,9 @@ export const Navbar: React.FC = () => {
               <div className="hidden sm:block">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide shadow-sm transition-all duration-200 active:scale-[0.98]"
+                  className="group inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 active:scale-[0.98]"
                 >
-                  <span>Contact Sales</span>
+                  <span>Talk to Us</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -284,14 +306,6 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
         )}
-
-        {/* Global Page Scroll Progress Bar (CYGNUSA Brand Theme) */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-slate-200/40 pointer-events-none z-50 overflow-hidden">
-          <motion.div
-            style={{ scaleX }}
-            className="h-full w-full bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cyan-400 origin-left shadow-[0_0_8px_rgba(14,165,233,0.5)]"
-          />
-        </div>
       </header>
 
       {/* Mobile Drawer */}

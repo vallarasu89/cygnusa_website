@@ -1,14 +1,28 @@
+export interface InsightKeyAreaItem {
+  subHeading: string;
+  content: string;
+}
+
 export interface InsightItem {
   id: string;
   slug: string;
+  menuTitle?: string | null;
   title: string;
-  category: 'Article' | 'Case Study' | 'Technology Update' | 'Company News' | 'Tools & Templates';
+  subHeading?: string | null;
+  bannerEyebrow?: string | null;
+  category: string;
+  categorySlug?: string;
   readTime: string;
   publishedDate: string;
+  imageUrl?: string | null;
   excerpt: string;
   content: string;
+  bodyParagraphs?: string[];
+  keyAreasHeading?: string | null;
+  keyAreasItems?: InsightKeyAreaItem[];
   author: string;
   tags: string[];
+  isFeatured?: boolean;
 }
 
 export const INSIGHTS: InsightItem[] = [

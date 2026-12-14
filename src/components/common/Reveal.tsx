@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { CYGNUSA_EASE, CYGNUSA_DURATION, CYGNUSA_VIEWPORT } from '@/lib/animations';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -24,8 +25,8 @@ export const Reveal: React.FC<RevealProps> = ({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={CYGNUSA_VIEWPORT}
+      transition={{ duration: CYGNUSA_DURATION.reveal, delay, ease: CYGNUSA_EASE }}
       className={className}
     >
       {children}

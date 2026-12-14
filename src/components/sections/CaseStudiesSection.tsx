@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { CASE_STUDIES } from '@/data/caseStudies';
+import { CASE_STUDIES, CaseStudyItem } from '@/data/caseStudies';
 import { Reveal } from '@/components/common/Reveal';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ProjectDetailModal } from './ProjectDetailModal';
 
 const CASE_STUDY_IMAGES: Record<string, string> = {
   'cs-1': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
@@ -16,7 +17,18 @@ const CASE_STUDY_IMAGES: Record<string, string> = {
   'cs-6': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80',
 };
 
+const FILTER_OPTIONS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'manufacturing', label: 'Automotive & Parts' },
+  { id: 'energy-utilities', label: 'Energy & FuelTech' },
+  { id: 'aviation', label: 'Aviation' },
+  { id: 'professional-services', label: 'Enterprise HR & Ops' },
+];
+
 export const CaseStudiesSection: React.FC = () => {
+  const [selectedProject, setSelectedProject] = React.useState<CaseStudyItem | null>(null);
+  const getImage = (cs: CaseStudyItem) =>
+    CASE_STUDY_IMAGES[cs.id] || cs.imageUrl || CASE_STUDY_IMAGES['cs-1'];
   const featuredCases = CASE_STUDIES.filter((cs) => cs.featured).slice(0, 3);
   const primaryCase = featuredCases[0];
   const secondaryCases = featuredCases.slice(1, 3);
@@ -29,10 +41,10 @@ export const CaseStudiesSection: React.FC = () => {
       <div id="section-case-studies" className="scroll-mt-24" />
       <Container>
         {/* Top Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl space-y-2.5">
             <SectionEyebrow align="left">
-              Proven Project Impact
+              Interactive Project Showcase
             </SectionEyebrow>
             <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
               Case Studies &amp; Delivery Highlights
@@ -43,13 +55,13 @@ export const CaseStudiesSection: React.FC = () => {
           </div>
 
           <Button
-            href="/contact"
+            href="/estimate"
             variant="outline"
             size="md"
             withArrow
             className="rounded-full bg-white border-cygnusa-border text-cygnusa-void hover:border-cygnusa-cosmic hover:text-cygnusa-cosmic shrink-0"
           >
-            Discuss Your Project
+            Scope Your Project
           </Button>
         </div>
 
@@ -156,6 +168,12 @@ export const CaseStudiesSection: React.FC = () => {
           </div>
         )}
       </Container>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        imageUrl={selectedProject ? getImage(selectedProject) : ''}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };
