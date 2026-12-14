@@ -1,13 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
-import { INSIGHTS } from '@/data/insights';
+import { INSIGHTS, InsightItem } from '@/data/insights';
+import { fetchDynamicInsightsData } from '@/lib/insightsApi';
 import { ArrowRight } from 'lucide-react';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 
 export const InsightsSection: React.FC = () => {
+  const [insights, setInsights] = useState<InsightItem[]>(INSIGHTS);
+
+  useEffect(() => {
+    let active = true;
+    void fetchDynamicInsightsData().then(({ insights: fetched }) => {
+      if (active && fetched.length > 0) {
+        setInsights(fetched);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Filter for high-impact enterprise advisory and infrastructure insights (no AI hype)
-  const enterpriseInsights = INSIGHTS.filter(
+  const enterpriseInsights = insights.filter(
     (item) => !item.tags.includes('AI Integration')
   ).slice(0, 3);
 
@@ -41,7 +56,7 @@ export const InsightsSection: React.FC = () => {
                   {/* Top Real Photography Banner */}
                   <div className="aspect-[16/10] w-full relative overflow-hidden bg-cygnusa-void">
                     <img
-                      src={realImages[idx % realImages.length]}
+                      src={item.imageUrl || realImages[idx % realImages.length]}
                       alt={item.title}
                       className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"

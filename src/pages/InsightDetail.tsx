@@ -1,11 +1,12 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
-import { INSIGHTS } from '@/data/insights';
+import { INSIGHTS, InsightItem } from '@/data/insights';
+import { fetchDynamicInsightBySlug, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import {
   Clock,
   Calendar,
@@ -27,15 +28,55 @@ const ARTICLE_IMAGES = [
 
 export const InsightDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const articleIndex = INSIGHTS.findIndex((i) => i.slug === slug);
-  const article = articleIndex >= 0 ? INSIGHTS[articleIndex] : undefined;
+  const staticMatch = INSIGHTS.find((i) => i.slug === slug);
+  const [article, setArticle] = useState<InsightItem | undefined>(staticMatch);
+  const [allInsights, setAllInsights] = useState<InsightItem[]>(INSIGHTS);
+  const [loading, setLoading] = useState<boolean>(!staticMatch);
+
+  useEffect(() => {
+    if (!slug) return;
+    let active = true;
+    setLoading(!INSIGHTS.some((i) => i.slug === slug));
+
+    void Promise.all([fetchDynamicInsightBySlug(slug), fetchDynamicInsightsData()]).then(
+      ([fetchedArticle, listData]) => {
+        if (!active) return;
+        setArticle(fetchedArticle);
+        if (listData.insights.length > 0) {
+          setAllInsights(listData.insights);
+        }
+        setLoading(false);
+      },
+    );
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-white">
+        <div className="text-sm font-medium text-cygnusa-mist">Loading insight...</div>
+      </div>
+    );
+  }
 
   if (!article) {
     return <Navigate to="/insights" replace />;
   }
 
-  const heroImage = ARTICLE_IMAGES[articleIndex % ARTICLE_IMAGES.length];
-  const relatedArticles = INSIGHTS.filter((i) => i.slug !== article.slug).slice(0, 3);
+  const articleIndex = Math.max(
+    0,
+    allInsights.findIndex((i) => i.slug === article.slug),
+  );
+  const heroImage =
+    article.imageUrl || ARTICLE_IMAGES[articleIndex % ARTICLE_IMAGES.length];
+  const relatedArticles = allInsights.filter((i) => i.slug !== article.slug).slice(0, 3);
+  const structuredParagraphs =
+    article.bodyParagraphs && article.bodyParagraphs.length > 0 ? article.bodyParagraphs : null;
+  const structuredKeyAreas =
+    article.keyAreasItems && article.keyAreasItems.length > 0 ? article.keyAreasItems : null;
   const contentBlocks = article.content.split('\n\n').filter(Boolean);
 
   return (
@@ -71,7 +112,7 @@ export const InsightDetail: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SectionEyebrow align="left" variant="dark">
-                {article.category}
+                {article.bannerEyebrow || article.category}
               </SectionEyebrow>
 
               <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-bold font-heading text-white tracking-tight leading-[1.16]">
@@ -127,70 +168,114 @@ export const InsightDetail: React.FC = () => {
               </div>
 
               {/* Structured Body Content */}
-              <div className="space-y-5 pt-2 font-sans text-sm sm:text-base text-cygnusa-void/90 leading-relaxed">
-                {contentBlocks.map((block, idx) => {
-                  const lines = block.split('\n').filter(Boolean);
-                  const isListBlock =
-                    lines.length > 1 &&
-                    lines.some((l) => /^(\d+\.|-)\s/.test(l.trim()));
+              {structuredParagraphs || structuredKeyAreas ? (
+                <div className="space-y-5 pt-2 font-sans text-sm sm:text-base text-cygnusa-void/90 leading-relaxed">
+                  {(structuredParagraphs || []).map((para, idx) => (
+                    <p key={idx} className="text-cygnusa-mist leading-[1.7]">
+                      {para}
+                    </p>
+                  ))}
 
-                  if (isListBlock) {
-                    const introLine = !/^(\d+\.|-)\s/.test(lines[0].trim())
-                      ? lines[0]
-                      : null;
-                    const listItems = introLine ? lines.slice(1) : lines;
+                  {structuredKeyAreas && structuredKeyAreas.length > 0 && (
+                    <div className="bg-slate-50/80 border border-cygnusa-border rounded-xl p-5 sm:p-6 space-y-3">
+                      {article.keyAreasHeading && (
+                        <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-cosmic">
+                          {article.keyAreasHeading}
+                        </h2>
+                      )}
+                      <ul className="space-y-3">
+                        {structuredKeyAreas.map((area, lIdx) => (
+                          <li
+                            key={lIdx}
+                            className="flex items-start gap-3 text-sm text-cygnusa-void"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                            <span>
+                              {area.subHeading ? (
+                                <>
+                                  <strong className="font-semibold text-cygnusa-void">
+                                    {area.subHeading.endsWith(':')
+                                      ? area.subHeading
+                                      : `${area.subHeading}:`}
+                                  </strong>{' '}
+                                  {area.content}
+                                </>
+                              ) : (
+                                area.content
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-5 pt-2 font-sans text-sm sm:text-base text-cygnusa-void/90 leading-relaxed">
+                  {contentBlocks.map((block, idx) => {
+                    const lines = block.split('\n').filter(Boolean);
+                    const isListBlock =
+                      lines.length > 1 &&
+                      lines.some((l) => /^(\d+\.|-)\s/.test(l.trim()));
+
+                    if (isListBlock) {
+                      const introLine = !/^(\d+\.|-)\s/.test(lines[0].trim())
+                        ? lines[0]
+                        : null;
+                      const listItems = introLine ? lines.slice(1) : lines;
+
+                      return (
+                        <div
+                          key={idx}
+                          className="bg-slate-50/80 border border-cygnusa-border rounded-xl p-5 sm:p-6 space-y-3"
+                        >
+                          {introLine && (
+                            <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-cosmic">
+                              {introLine}
+                            </h2>
+                          )}
+                          <ul className="space-y-3">
+                            {listItems.map((rawLine, lIdx) => {
+                              const cleaned = rawLine
+                                .trim()
+                                .replace(/^(\d+\.|-)\s*/, '');
+                              const colonIdx = cleaned.indexOf(':');
+                              const hasLead = colonIdx > 0 && colonIdx < 65;
+
+                              return (
+                                <li
+                                  key={lIdx}
+                                  className="flex items-start gap-3 text-sm text-cygnusa-void"
+                                >
+                                  <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
+                                  <span>
+                                    {hasLead ? (
+                                      <>
+                                        <strong className="font-semibold text-cygnusa-void">
+                                          {cleaned.slice(0, colonIdx + 1)}
+                                        </strong>
+                                        {cleaned.slice(colonIdx + 1)}
+                                      </>
+                                    ) : (
+                                      cleaned
+                                    )}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      );
+                    }
 
                     return (
-                      <div
-                        key={idx}
-                        className="bg-slate-50/80 border border-cygnusa-border rounded-xl p-5 sm:p-6 space-y-3"
-                      >
-                        {introLine && (
-                          <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-cosmic">
-                            {introLine}
-                          </h2>
-                        )}
-                        <ul className="space-y-3">
-                          {listItems.map((rawLine, lIdx) => {
-                            const cleaned = rawLine
-                              .trim()
-                              .replace(/^(\d+\.|-)\s*/, '');
-                            const colonIdx = cleaned.indexOf(':');
-                            const hasLead = colonIdx > 0 && colonIdx < 65;
-
-                            return (
-                              <li
-                                key={lIdx}
-                                className="flex items-start gap-3 text-sm text-cygnusa-void"
-                              >
-                                <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-1" />
-                                <span>
-                                  {hasLead ? (
-                                    <>
-                                      <strong className="font-semibold text-cygnusa-void">
-                                        {cleaned.slice(0, colonIdx + 1)}
-                                      </strong>
-                                      {cleaned.slice(colonIdx + 1)}
-                                    </>
-                                  ) : (
-                                    cleaned
-                                  )}
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
+                      <p key={idx} className="text-cygnusa-mist leading-[1.7]">
+                        {block}
+                      </p>
                     );
-                  }
-
-                  return (
-                    <p key={idx} className="text-cygnusa-mist leading-[1.7]">
-                      {block}
-                    </p>
-                  );
-                })}
-              </div>
+                  })}
+                </div>
+              )}
 
               {/* Topics Strip */}
               <div className="pt-8 border-t border-cygnusa-border flex flex-wrap items-center gap-2">
