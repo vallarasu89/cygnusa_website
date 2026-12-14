@@ -28,6 +28,8 @@
   /* Secondary Semantic */
   --color-abundance-green: #10B981;
   /* Success states, verification, uptime SLAs */
+  --color-error: #EF4444;
+  /* Semantic validation & error states */
 
   /* Complementary Palette (10% Single Accent per composition - Brand Guidelines Page 7) */
   --color-solar-gold: #F59E0B;

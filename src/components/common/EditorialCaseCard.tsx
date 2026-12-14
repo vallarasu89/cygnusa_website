@@ -6,16 +6,18 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 interface EditorialCaseCardProps {
   cs: CaseStudyItem;
   imageUrl: string;
+  onQuickView?: (cs: CaseStudyItem) => void;
 }
 
 /**
  * Overlapping editorial case study card:
  * Top 16:10 photography with floating domain tag, overlapped by a clean white
- * content card with client kicker, title, summary, verified metric pill, and action row.
+ * content card with client kicker, title, summary, tech tags, verified metric pill, and action row.
  */
 export const EditorialCaseCard: React.FC<EditorialCaseCardProps> = ({
   cs,
   imageUrl,
+  onQuickView,
 }) => {
   const topMetric = cs.metrics[0];
   const highlightText = topMetric
@@ -54,6 +56,20 @@ export const EditorialCaseCard: React.FC<EditorialCaseCardProps> = ({
         </div>
 
         <div className="space-y-4">
+          {/* Technology Stack Tags */}
+          {cs.technologiesUsed.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {cs.technologiesUsed.slice(0, 3).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2 py-0.5 rounded-[4px] bg-slate-100 border border-cygnusa-border/70 text-[10px] font-medium text-cygnusa-void"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* Verified Outcome Highlight Pill */}
           <div className="px-3 py-2 rounded-[5px] bg-cygnusa-ether border border-cygnusa-border/80 flex items-center gap-2 text-xs text-cygnusa-void font-medium">
             <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-green shrink-0" />
@@ -61,13 +77,23 @@ export const EditorialCaseCard: React.FC<EditorialCaseCardProps> = ({
           </div>
 
           {/* Bottom Action Row */}
-          <div className="pt-3 border-t border-cygnusa-border/70 flex items-center justify-between">
-            <Link
-              to={`/case-studies#${cs.slug}`}
-              className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors"
-            >
-              Read Case Study
-            </Link>
+          <div className="pt-3 border-t border-cygnusa-border/70 flex items-center justify-between gap-2">
+            {onQuickView ? (
+              <button
+                type="button"
+                onClick={() => onQuickView(cs)}
+                className="text-xs font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors"
+              >
+                Inspect Project
+              </button>
+            ) : (
+              <Link
+                to={`/case-studies#${cs.slug}`}
+                className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors"
+              >
+                Read Case Study
+              </Link>
+            )}
             <Link
               to={`/case-studies#${cs.slug}`}
               aria-label={`Read ${cs.title}`}

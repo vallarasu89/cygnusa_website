@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ChevronRight, Home } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 
@@ -12,9 +13,35 @@ interface BreadcrumbsProps {
   items: BreadcrumbItem[];
 }
 
+const BASE_URL = 'https://www.cygnusa.in';
+
 export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${BASE_URL}/`,
+      },
+      ...items.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: item.label,
+        ...(item.href ? { item: `${BASE_URL}${item.href}` } : {}),
+      })),
+    ],
+  };
+
   return (
     <div className="bg-slate-50 border-b border-cygnusa-border/60 py-2.5 text-xs text-cygnusa-mist">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
+        </script>
+      </Helmet>
       <Container>
         <nav aria-label="Breadcrumb" className="flex items-center space-x-2">
           <Link

@@ -28,6 +28,7 @@ const config: Config = {
 
           // Secondary Semantic
           green: '#10B981',        // Abundance Green: success states, verification, SLAs
+          error: '#EF4444',        // Semantic validation & error states
 
           // Complementary Palette (10% Single Accent per composition - Brand Guidelines Page 7)
           gold: '#F59E0B',         // Solar Gold: Important highlights, awards, alt CTAs

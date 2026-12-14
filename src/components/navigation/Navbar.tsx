@@ -99,7 +99,7 @@ export const Navbar: React.FC = () => {
       }
       if (item.id === 'why-cygnusa') {
         e.preventDefault();
-        scrollToTargetElement('trust-section', true);
+        scrollToTargetElement('trust', true);
         return;
       }
       if (item.id === 'insights') {
@@ -140,7 +140,7 @@ export const Navbar: React.FC = () => {
                 alt="CYGNUSA Technologies"
                 className={cn(
                   'w-auto object-contain transition-all duration-200',
-                  isScrolled ? 'h-9 md:h-11' : 'h-10 md:h-12'
+                  isScrolled ? 'h-11 sm:h-12 md:h-14' : 'h-12 sm:h-14 md:h-16'
                 )}
               />
             </Link>

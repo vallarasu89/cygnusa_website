@@ -20,7 +20,9 @@ export const SEO: React.FC<SEOProps> = ({
   structuredData,
 }) => {
   const metaTitle = title
-    ? `${title} | ${DEFAULT_SEO.siteName}`
+    ? title.includes('CYGNUSA')
+      ? title
+      : `${title} | ${DEFAULT_SEO.siteName}`
     : DEFAULT_SEO.title;
   const metaDescription = description || DEFAULT_SEO.description;
   const metaCanonical = canonical || DEFAULT_SEO.canonicalUrl;

@@ -44,7 +44,7 @@ export const Insights: React.FC = () => {
     if (apiCategories.length > 0) {
       return ['All', ...apiCategories.map((c) => c.name)];
     }
-    return ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study'];
+    return ['All', 'Tools & Templates', 'Article', 'Technology Update', 'Case Study', 'Company News'];
   }, [apiCategories]);
 
   useEffect(() => {

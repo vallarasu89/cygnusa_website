@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cygnusa.in/sitemap.xml
+Sitemap: https://www.cygnusa.in/sitemap.xml
 

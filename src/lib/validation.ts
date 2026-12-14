@@ -18,6 +18,7 @@ export const contactFormSchema = z.object({
   service: z
     .string()
     .min(1, { message: 'Please select a service of interest.' }),
+  budgetRange: z.string().optional(),
   message: z
     .string()
     .min(10, { message: 'Message must be at least 10 characters.' })
