@@ -338,7 +338,7 @@ export const ServiceDetail: React.FC = () => {
                   className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-white p-5 sm:p-6 shadow-subtle hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3 text-center sm:text-left"
                 >
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-                  <div className="w-10 h-10 rounded-2xl bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-sm shadow-cygnusa-sky/25">
                     <PillarIcon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold font-heading text-cygnusa-cosmic leading-snug">
@@ -387,7 +387,7 @@ export const ServiceDetail: React.FC = () => {
                         className={cn(
                           'w-9 h-9 rounded-full text-xs font-bold font-heading flex items-center justify-center shrink-0 transition-colors',
                           isActive
-                            ? 'bg-cygnusa-sky text-white'
+                            ? 'bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white shadow-sm shadow-cygnusa-sky/25'
                             : 'bg-cygnusa-ether text-cygnusa-cosmic border border-cygnusa-border'
                         )}
                       >

@@ -72,40 +72,34 @@ export const IndustryDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. TAILORED SOLUTIONS & VERIFIED METRICS (Ether White)                */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-28 border-b border-cygnusa-sky/15">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Solutions List (7 cols) */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 border border-cygnusa-border rounded-2xl shadow-card space-y-6">
-              <div className="pb-5 border-b border-cygnusa-border/70 text-center space-y-2">
-                <SectionEyebrow align="center">
+            <div className="lg:col-span-7 bg-white p-6 sm:p-8 border border-slate-200 rounded-2xl shadow-card space-y-6">
+              <div className="pb-5 border-b border-slate-200/80 space-y-3">
+                <SectionEyebrow align="left">
                   Domain Architecture
                 </SectionEyebrow>
                 <h2 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void">
-                  Tailored Solutions for {industry.title}
+                  Tailored Solutions for <span className="text-cygnusa-sky">{industry.title}</span>
                 </h2>
+                <div className="w-12 h-[3px] rounded-full bg-cygnusa-sky" aria-hidden="true" />
               </div>
 
               <div className="space-y-3.5">
                 {industry.keySolutions.map((sol, idx) => (
                   <div
                     key={idx}
-                    className="group p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-cygnusa-border/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-4"
+                    className="group p-4 sm:p-5 rounded-2xl bg-cygnusa-ether-slate border border-slate-200/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-4"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-cygnusa-cosmic/10 text-cygnusa-cosmic group-hover:bg-cygnusa-cosmic group-hover:text-white flex items-center justify-center text-xs font-bold font-heading shrink-0 transition-colors duration-200">
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center text-xs font-bold font-heading shrink-0 shadow-sm">
                       0{idx + 1}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
-                          {sol}
-                        </h3>
-                        <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0" />
-                      </div>
-                      <p className="text-xs text-cygnusa-mist mt-1 leading-relaxed font-sans">
-                        Engineered to meet specific industry benchmarks, regulatory compliance, and operational efficiency.
-                      </p>
-                    </div>
+                    <h3 className="flex-1 min-w-0 text-sm sm:text-base font-semibold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                      {sol}
+                    </h3>
+                    <CheckCircle2 className="w-4 h-4 text-cygnusa-sky shrink-0" />
                   </div>
                 ))}
               </div>
