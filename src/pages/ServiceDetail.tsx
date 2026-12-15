@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { getServiceSchema } from '@/seo/schema';
@@ -14,6 +14,8 @@ import {
   Layers,
   Award,
   Check,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
@@ -326,14 +328,14 @@ export const ServiceDetail: React.FC = () => {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {fourPillars.map((pillar, idx) => {
               const PillarIcon = pillar.Icon;
               return (
                 <Reveal
                   key={idx}
                   delay={idx * 0.08}
-                  className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-white p-6 shadow-subtle hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3"
+                  className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-white p-5 sm:p-6 shadow-subtle hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3 text-center sm:text-left"
                 >
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                   <div className="w-10 h-10 rounded-2xl bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
@@ -420,7 +422,7 @@ export const ServiceDetail: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
+                <div className="p-5 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-4">
                     <h3 className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug">
                       {platformTabs[activeTab].fullTitle}
@@ -439,13 +441,13 @@ export const ServiceDetail: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex justify-center sm:justify-start">
                     <Button
                       href="/contact"
                       variant="primary"
                       size="md"
                       withArrow
-                      className="bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white"
+                      className="w-full sm:w-auto justify-center bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white"
                     >
                       Schedule a technical walkthrough
                     </Button>
@@ -528,41 +530,74 @@ export const ServiceDetail: React.FC = () => {
                   </ul>
                 </div>
 
-                <Button
-                  href="/contact"
-                  variant={tier.highlight ? 'primary' : 'outline'}
-                  size="md"
-                  className={cn(
-                    'w-full',
-                    tier.highlight
-                      ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
-                      : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
-                  )}
-                >
-                  Request Scope &amp; Pricing
-                </Button>
+                <div className="flex justify-center">
+                  <Button
+                    href="/contact"
+                    variant={tier.highlight ? 'primary' : 'outline'}
+                    size="md"
+                    className={cn(
+                      'w-auto px-6',
+                      tier.highlight
+                        ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
+                        : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
+                    )}
+                  >
+                    Request Scope &amp; Pricing
+                  </Button>
+                </div>
               </Reveal>
             ))}
           </div>
 
           {/* Tech Stack & Standards Row */}
-          {service.techStack.length > 0 && (
-            <div className="mt-12 pt-8 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-mist font-heading">
-                Supported Platforms &amp; Standards
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {service.techStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3.5 py-1 bg-cygnusa-ether border border-cygnusa-border text-xs rounded-full text-cygnusa-void font-sans font-medium"
+          {service.techStack.length > 0 && (() => {
+            const scrollRef = useRef<HTMLDivElement>(null);
+            const scrollTech = (dir: 'left' | 'right') => {
+              if (!scrollRef.current) return;
+              scrollRef.current.scrollBy({
+                left: dir === 'left' ? -180 : 180,
+                behavior: 'smooth',
+              });
+            };
+            return (
+              <div className="mt-12 pt-8 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-mist font-heading shrink-0">
+                  Supported Platforms &amp; Standards
+                </span>
+                <div className="flex items-center gap-2 min-w-0 max-w-full sm:max-w-[65%]">
+                  <button
+                    type="button"
+                    onClick={() => scrollTech('left')}
+                    aria-label="Scroll platforms left"
+                    className="sm:hidden inline-flex items-center justify-center w-7 h-7 rounded-full border border-cygnusa-border bg-white text-cygnusa-mist hover:text-cygnusa-cosmic hover:border-cygnusa-sky/60 transition-colors shrink-0 cursor-pointer"
                   >
-                    {tech}
-                  </span>
-                ))}
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <div
+                    ref={scrollRef}
+                    className="flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap whitespace-nowrap sm:whitespace-normal [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                  >
+                    {service.techStack.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3.5 py-1 bg-cygnusa-ether border border-cygnusa-border hover:bg-cygnusa-sky hover:border-cygnusa-sky hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-cygnusa-sky/20 text-xs rounded-full text-cygnusa-void font-sans font-medium transition-all duration-200 shrink-0 cursor-default"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => scrollTech('right')}
+                    aria-label="Scroll platforms right"
+                    className="sm:hidden inline-flex items-center justify-center w-7 h-7 rounded-full border border-cygnusa-border bg-white text-cygnusa-mist hover:text-cygnusa-cosmic hover:border-cygnusa-sky/60 transition-colors shrink-0 cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </Container>
       </section>
 

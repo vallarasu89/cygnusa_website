@@ -115,9 +115,13 @@ export const Services: React.FC = () => {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">ISO 27001 Certified</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">ISO 27001 Certified</span>
                 <span className="text-xs text-cygnusa-mist">Audit-Ready Controls</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -125,9 +129,13 @@ export const Services: React.FC = () => {
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">99.9% Uptime SLA</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">99.9% Uptime SLA</span>
                 <span className="text-xs text-cygnusa-mist">24/7/365 NOC Guard</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -135,9 +143,13 @@ export const Services: React.FC = () => {
                 <Server className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">Multi-Cloud Ready</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">Multi-Cloud Ready</span>
                 <span className="text-xs text-cygnusa-mist">AWS • Azure • GCP</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-cosmic to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -145,9 +157,13 @@ export const Services: React.FC = () => {
                 <Layers className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">100% IP Ownership</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">100% IP Ownership</span>
                 <span className="text-xs text-cygnusa-mist">Full Code Custody</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-violet via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
           </div>
         </Container>
@@ -291,6 +307,10 @@ export const Services: React.FC = () => {
                       </div>
                     </div>
                   </div>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                  />
                 </div>
               );
             })}
@@ -340,6 +360,10 @@ export const Services: React.FC = () => {
                   <span>Vendor Cost Rationalization</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             {/* Step 2 */}
@@ -363,6 +387,10 @@ export const Services: React.FC = () => {
                   <span>DevSecOps &amp; Security Scans</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             {/* Step 3 */}
@@ -386,6 +414,10 @@ export const Services: React.FC = () => {
                   <span>Continuous FinOps Optimization</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
           </div>
         </Container>

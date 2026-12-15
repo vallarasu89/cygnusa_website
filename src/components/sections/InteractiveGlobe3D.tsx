@@ -630,11 +630,18 @@ export const InteractiveGlobe3D: React.FC = () => {
           </h2>
         </div>
 
-        <div className="max-w-xl space-y-4">
-          <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans">
-            Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5">
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-tight leading-[1.14]">
+          Engineering from Chennai.{' '}
+          <span className="text-cygnusa-sky block sm:inline">
+            Operating worldwide.
+          </span>
+        </h2>
+
+        <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
+          Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             {[
               { value: '3 Continents', label: 'Active Delivery' },
               { value: '24/7', label: 'NOC & SOC' },
@@ -649,7 +656,6 @@ export const InteractiveGlobe3D: React.FC = () => {
               </span>
             ))}
           </div>
-        </div>
       </div>
 
       {/* Main White Command Stage: Globe Left + Spotlight & 2-Col Hub Grid Right */}

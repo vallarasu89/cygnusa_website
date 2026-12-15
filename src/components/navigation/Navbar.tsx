@@ -231,10 +231,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className={cn(
-                  'lg:hidden p-2 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
-                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
-                )}
+                className="lg:hidden p-2 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
                 aria-label="Open mobile menu"
               >
                 <Menu className="w-6 h-6" />

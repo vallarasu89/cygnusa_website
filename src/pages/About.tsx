@@ -172,8 +172,8 @@ export const About: React.FC = () => {
             </div>
 
             {/* Right Narrative (6 cols) */}
-            <div className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
-              <SectionEyebrow align="left">
+            <div className="lg:col-span-6 text-center space-y-5 px-2 sm:px-6">
+              <SectionEyebrow>
                 About CYGNUSA Technologies
               </SectionEyebrow>
 
@@ -182,11 +182,11 @@ export const About: React.FC = () => {
                 <span className="text-cygnusa-sky">Not Just a Vendor.</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
                 We help growing businesses build, modernise, secure and scale their technology ecosystem through strategic IT consulting, cloud infrastructure, and enterprise software engineering.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
                 <Button
                   href="/contact"
                   variant="primary"
@@ -244,8 +244,8 @@ export const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <SectionEyebrow align="left">
+            <div className="lg:col-span-6 text-center space-y-5">
+              <SectionEyebrow>
                 Founding Vision &amp; Purpose
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
@@ -254,7 +254,7 @@ export const About: React.FC = () => {
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
                 Founded in 2020 by veteran enterprise technologists, CYGNUSA Technologies was created to eliminate the common disconnect in IT outsourcing: consulting firms that deliver static slide decks without execution, or software shops that write code without understanding business goals.
               </p>
-              <ul className="space-y-2.5 pt-1">
+              <ul className="flex flex-col items-center space-y-2.5 pt-1">
                 <li className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-void font-sans">
                   <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-0.5" />
                   <span>Incorporated 2020 · CIN: U72900TN2020PTC135633</span>
@@ -269,8 +269,8 @@ export const About: React.FC = () => {
 
           {/* Row 2: Text Left, Image Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
-              <SectionEyebrow align="left">
+            <div className="lg:col-span-6 text-center space-y-5 order-2 lg:order-1">
+              <SectionEyebrow>
                 Global Delivery Footprint
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
@@ -279,7 +279,7 @@ export const About: React.FC = () => {
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
                 We embed senior technology leadership directly into executive teams. From our global engineering headquarters in Chennai and academic R&amp;D center in IIT Guwahati, we support high-growth SMBs and established enterprises across North America, Europe, the Middle East, and Asia-Pacific.
               </p>
-              <ul className="space-y-2.5 pt-1">
+              <ul className="flex flex-col items-center space-y-2.5 pt-1">
                 <li className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-void font-sans">
                   <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-0.5" />
                   <span>24/7/365 NOC observability &amp; multi-timezone engineering pods</span>
@@ -334,8 +334,12 @@ export const About: React.FC = () => {
             {operatingPhases.map((phase, idx) => (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl bg-white/[0.04] border border-white/15 hover:border-cygnusa-sky/50 hover:bg-white/[0.07] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden shadow-lg"
+                className="group relative flex flex-col justify-between rounded-2xl bg-white/[0.04] border border-white/15 hover:border-cygnusa-sky/50 hover:bg-white/[0.07] hover:-translate-y-2 hover:shadow-xl hover:shadow-cygnusa-sky/10 transition-all duration-300 ease-out overflow-hidden shadow-lg"
               >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
                 <div>
                   {/* Top Step Node + Image */}
                   <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
@@ -346,7 +350,7 @@ export const About: React.FC = () => {
                       className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/30 to-transparent" />
-                    <span className="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-cygnusa-gold text-cygnusa-void text-xs font-bold font-heading flex items-center justify-center shadow-md">
+                    <span className="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-cygnusa-gold text-cygnusa-void group-hover:bg-cygnusa-sky group-hover:text-white group-hover:scale-110 transition-all duration-300 text-xs font-bold font-heading flex items-center justify-center shadow-md">
                       0{idx + 1}
                     </span>
                     <span className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-full bg-cygnusa-void/85 backdrop-blur-sm border border-white/15 text-[10px] font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
@@ -372,9 +376,13 @@ export const About: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-cygnusa-gold hover:text-amber-300 transition-colors"
                   >
                     <span>{phase.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                />
               </div>
             ))}
           </div>
@@ -417,7 +425,7 @@ export const About: React.FC = () => {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -8 }}
-                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col"
+                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
                 <span
                   aria-hidden
@@ -465,16 +473,16 @@ export const About: React.FC = () => {
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 Innovating with Technology, Delivering with Strategy
               </h2>
-              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
+              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
                 From strategic architecture blueprints to 24/7 managed operations, our team is accountable for measurable commercial outcomes.
               </p>
-              <div className="pt-1">
+              <div className="pt-1 flex justify-center">
                 <Button
                   href="/services"
                   variant="outline"
                   size="md"
                   withArrow
-                  className="border-cygnusa-border text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky"
+                  className="rounded-full border-cygnusa-border text-cygnusa-void hover:border-cygnusa-sky hover:text-cygnusa-sky hover:bg-cygnusa-ether/50 px-6"
                 >
                   Explore our services
                 </Button>
@@ -482,12 +490,16 @@ export const About: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl bg-cygnusa-void border border-cygnusa-cosmic p-8 sm:p-10 text-white shadow-lg relative overflow-hidden">
-                <Quote className="w-8 h-8 text-cygnusa-gold mb-4" />
-                <blockquote className="text-base sm:text-lg font-medium font-sans leading-relaxed">
+              <div className="group rounded-2xl bg-cygnusa-void border border-cygnusa-cosmic hover:border-cygnusa-sky/50 p-8 sm:p-10 text-white shadow-lg hover:shadow-2xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                <div
+                  className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-cygnusa-sky/10 blur-3xl group-hover:bg-cygnusa-sky/20 transition-colors duration-500"
+                  aria-hidden="true"
+                />
+                <Quote className="relative z-10 w-8 h-8 text-cygnusa-gold group-hover:text-cygnusa-sky group-hover:scale-110 transition-all duration-300 mb-4" />
+                <blockquote className="relative z-10 text-base sm:text-lg font-medium font-sans leading-relaxed">
                   "Every architecture recommendation we present is backed by our in-house engineering sprint pods ready to build and run it with 99.9% SLA accountability."
                 </blockquote>
-                <div className="mt-6 pt-4 border-t border-white/15 text-xs sm:text-sm font-sans text-slate-300">
+                <div className="relative z-10 mt-6 pt-4 border-t border-white/15 text-xs sm:text-sm font-sans text-slate-300">
                   <span className="font-semibold text-cygnusa-gold">CYGNUSA Executive Leadership</span> · Chennai &amp; IIT Guwahati
                 </div>
               </div>
@@ -503,12 +515,12 @@ export const About: React.FC = () => {
                 <span className="block text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
                   {stat.value}
                 </span>
-                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans mt-2">
+                <p className="relative z-10 text-xs sm:text-sm text-cygnusa-mist font-sans mt-2">
                   {stat.label}
                 </p>
                 <div
                   className={cn(
-                    'absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r',
+                    'absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full transition-all duration-500 bg-gradient-to-r',
                     idx % 2 === 0
                       ? 'from-cygnusa-cosmic to-cygnusa-sky'
                       : 'from-cygnusa-sky to-cygnusa-green'
@@ -546,14 +558,18 @@ export const About: React.FC = () => {
                 key={idx}
                 className="bg-white text-cygnusa-void rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-4"
               >
-                <div>
-                  <div className="w-10 h-10 rounded-[5px] bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green mb-4">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
+                <div className="relative z-10">
+                  <div className="w-10 h-10 rounded-[5px] bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green group-hover:bg-cygnusa-green group-hover:text-white group-hover:scale-110 transition-all duration-300 mb-4">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-green block mb-1.5 font-heading">
                     {cert.code}
                   </span>
-                  <h3 className="text-base font-bold font-heading text-cygnusa-void mb-2 leading-snug">
+                  <h3 className="text-base font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300 mb-2 leading-snug">
                     {cert.title}
                   </h3>
                   <p className="text-xs text-cygnusa-mist leading-relaxed font-sans">
@@ -561,10 +577,14 @@ export const About: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-semibold text-cygnusa-green">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <div className="relative z-10 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-semibold text-cygnusa-green">
+                  <CheckCircle2 className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" />
                   <span>Audited &amp; Verified</span>
                 </div>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                />
               </div>
             ))}
           </div>

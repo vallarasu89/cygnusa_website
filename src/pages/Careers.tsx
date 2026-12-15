@@ -46,14 +46,18 @@ export const Careers: React.FC = () => {
             {CULTURE_VALUES.map((val, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-cygnusa-border bg-cygnusa-ether/50 p-5 text-sm font-semibold font-heading text-cygnusa-void"
+                className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-cygnusa-ether/50 p-5 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 text-center"
               >
-                {val}
+                <span className="relative z-10">{val}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-300 group-hover:w-full"
+                />
               </div>
             ))}
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-cygnusa-border bg-white p-8 sm:p-10 shadow-subtle space-y-4">
+          <Reveal className="rounded-2xl border border-cygnusa-border bg-white p-8 sm:p-10 shadow-subtle space-y-4 text-center">
             <h2 className="text-2xl font-bold font-heading text-cygnusa-void">
               Open Positions
             </h2>

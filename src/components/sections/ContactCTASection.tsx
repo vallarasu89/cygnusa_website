@@ -129,10 +129,10 @@ export const ContactCTASection: React.FC = () => {
                   ].map((point) => (
                     <li
                       key={point}
-                      className="flex items-center gap-3 text-xs sm:text-sm text-slate-100 bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm"
+                      className="group flex items-center gap-3 text-xs sm:text-sm text-slate-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-cygnusa-sky/50 rounded-xl px-4 py-3 backdrop-blur-sm transition-all duration-300 ease-out hover:translate-x-1.5 hover:shadow-lg hover:shadow-cygnusa-sky/10 cursor-default"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-cygnusa-gold shrink-0" />
-                      <span>{point}</span>
+                      <CheckCircle2 className="w-4 h-4 text-cygnusa-gold group-hover:text-cygnusa-sky group-hover:scale-110 transition-all duration-300 shrink-0" />
+                      <span className="transition-colors duration-300 group-hover:text-white">{point}</span>
                     </li>
                   ))}
                 </ul>

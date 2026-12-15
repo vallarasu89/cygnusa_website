@@ -50,11 +50,11 @@ export const DeliveryProcessSection: React.FC = () => {
 
           {PROCESS_STEPS.map((item, idx) => (
             <Reveal key={item.step} delay={idx * 0.08}>
-              <div className="relative bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300 h-full">
-                <div className="w-11 h-11 rounded-full bg-cygnusa-void text-cygnusa-gold font-heading font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cygnusa-ether-slate relative z-10">
+              <div className="group relative bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-2 hover:border-cygnusa-sky/60 transition-all duration-300 ease-out h-full cursor-default">
+                <div className="w-11 h-11 rounded-full bg-cygnusa-void text-cygnusa-gold group-hover:bg-cygnusa-sky group-hover:text-white group-hover:scale-110 group-hover:ring-cygnusa-sky/20 font-heading font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cygnusa-ether-slate relative z-10 transition-all duration-300">
                   {item.step}
                 </div>
-                <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void mb-2">
+                <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300 mb-2">
                   {item.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">

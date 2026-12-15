@@ -137,7 +137,11 @@ export const Solutions: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                  </Reveal>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 z-20 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
+                  </div>
                 </div>
 
                 {/* Friction vs Outcomes + Action Bar (7 cols) */}
@@ -163,6 +167,10 @@ export const Solutions: React.FC = () => {
                           </li>
                         ))}
                       </ul>
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-amber-400 to-cygnusa-sky transition-all duration-500 group-hover/card:w-full"
+                      />
                     </div>
 
                     <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-green/50 transition-all duration-300 space-y-2.5">
@@ -178,6 +186,10 @@ export const Solutions: React.FC = () => {
                           </li>
                         ))}
                       </ul>
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover/card:w-full"
+                      />
                     </div>
                   </div>
 
@@ -194,7 +206,7 @@ export const Solutions: React.FC = () => {
                     </Button>
 
                     {relatedServices.length > 0 && (
-                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1.5 text-xs">
+                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
                         <span className="text-cygnusa-mist font-medium">
                           Related Services:
                         </span>
