@@ -97,52 +97,52 @@ export const InsightDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. DARK EDITORIAL HEADER (Void Black + Solar Gold Metadata)           */}
       {/* ===================================================================== */}
-      <header className="bg-cygnusa-void text-white py-12 md:py-16 border-b border-slate-800">
+      <header className="bg-white border-b border-cygnusa-border py-10 md:py-14">
         <Container>
           <div className="mb-6">
             <Link
               to="/insights"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to all insights</span>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <SectionEyebrow align="left" variant="dark">
-                {article.bannerEyebrow || article.category}
-              </SectionEyebrow>
-
-              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-bold font-heading text-white tracking-normal leading-[1.16]">
-                {article.title}
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-5 text-xs text-slate-300 pt-2 border-t border-white/15">
-                <span className="flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-cygnusa-gold" />
-                  {article.author}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-cygnusa-gold" />
-                  {article.publishedDate}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-cygnusa-gold" />
-                  {article.readTime}
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10] bg-slate-900">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl overflow-hidden border border-cygnusa-border shadow-card aspect-[16/10] bg-cygnusa-ether">
                 <img
                   src={heroImage}
                   alt={article.title}
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-5">
+              <SectionEyebrow align="left">
+                {article.bannerEyebrow || article.category}
+              </SectionEyebrow>
+
+              <h1 className="text-2xl sm:text-4xl lg:text-[38px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.35]">
+                {article.title}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-5 text-xs text-cygnusa-mist pt-3 border-t border-cygnusa-border">
+                <span className="flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-cygnusa-sky" />
+                  {article.author}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-cygnusa-sky" />
+                  {article.publishedDate}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-cygnusa-sky" />
+                  {article.readTime}
+                </span>
               </div>
             </div>
           </div>

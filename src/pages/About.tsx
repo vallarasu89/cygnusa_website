@@ -425,7 +425,7 @@ export const About: React.FC = () => {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -8 }}
-                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+                className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col w-full"
               >
                 <span
                   aria-hidden

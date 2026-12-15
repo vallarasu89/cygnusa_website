@@ -29,11 +29,11 @@ export const CertificationsStripSection: React.FC = () => {
   return (
     <section
       aria-label="Accredited ISO Certifications"
-      className="bg-cygnusa-ether-slate py-7 sm:py-9 border-b border-slate-100"
+      className="relative z-20 -mt-8 pb-8 sm:pb-12"
     >
       <Container>
         <Reveal>
-          <div className="space-y-6">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xl p-6 sm:p-8 space-y-6">
             {/* Top Header Row */}
             <div className="flex flex-col items-center text-center gap-3">
               <div className="space-y-1">

@@ -123,13 +123,13 @@ export const Navbar: React.FC = () => {
       <header
         onMouseLeave={handleMouseLeave}
         className={cn(
-          'z-40 w-full transition-all duration-200 bg-white border-b border-cygnusa-border',
+          'z-40 w-full transition-all duration-200',
           location.pathname === '/'
             ? cn(
               'fixed top-0 left-0 right-0',
-              isScrolled ? 'shadow-sm' : 'shadow-subtle'
+              isScrolled ? 'bg-white border-b border-cygnusa-border shadow-sm' : 'bg-transparent border-b border-transparent'
             )
-            : 'sticky top-0 shadow-subtle',
+            : 'sticky top-0 bg-white border-b border-cygnusa-border shadow-subtle',
           hideForSubNav && '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
@@ -148,7 +148,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setActiveMenuId(null)}
             >
               <img
-                src="/logos/cygnusa-logo.jpg"
+                src={!isScrolled && location.pathname === '/' ? '/logos/cygnusa-logo-white.png' : '/logos/cygnusa-logo.jpg'}
                 alt="CYGNUSA Technologies"
                 className={cn(
                   'w-auto object-contain transition-all duration-200',
@@ -183,9 +183,13 @@ export const Navbar: React.FC = () => {
                       aria-controls={hasSubNav ? `mega-menu-${item.id}` : undefined}
                       className={cn(
                         'group flex items-center gap-1 px-2.5 xl:px-3 py-2 text-xs md:text-sm font-semibold font-sans tracking-normal whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-full bg-transparent',
-                        isActive
-                          ? 'text-cygnusa-cosmic font-semibold'
-                          : 'text-cygnusa-void hover:text-cygnusa-cosmic'
+                        !isScrolled && location.pathname === '/'
+                          ? isActive
+                            ? 'text-cygnusa-sky font-semibold'
+                            : 'text-white hover:text-cygnusa-sky'
+                          : isActive
+                            ? 'text-cygnusa-cosmic font-semibold'
+                            : 'text-cygnusa-void hover:text-cygnusa-cosmic'
                       )}
                     >
                       <span>{item.label}</span>
@@ -209,7 +213,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2.5 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
+                className={cn(
+                  'p-2.5 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
+                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
+                )}
                 aria-label="Search website"
                 title="Search website"
               >
@@ -253,7 +260,7 @@ export const Navbar: React.FC = () => {
                 transition={{ duration: 0.16 }}
                 onClick={() => setActiveMenuId(null)}
                 className={cn(
-                  'fixed inset-0 bg-cygnusa-void/20 z-40',
+                  'fixed inset-0 bg-transparent z-40',
                   isScrolled ? 'top-[76px]' : 'top-[84px]'
                 )}
               />

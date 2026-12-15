@@ -622,7 +622,7 @@ export const InteractiveGlobe3D: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-normal leading-[1.14]">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-normal leading-[1.35]">
             Engineering from Chennai.{' '}
             <span className="text-cygnusa-sky block sm:inline">
               Operating worldwide.
@@ -630,32 +630,9 @@ export const InteractiveGlobe3D: React.FC = () => {
           </h2>
         </div>
 
-        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-tight leading-[1.14]">
-          Engineering from Chennai.{' '}
-          <span className="text-cygnusa-sky block sm:inline">
-            Operating worldwide.
-          </span>
-        </h2>
-
         <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
           Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
         </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-            {[
-              { value: '3 Continents', label: 'Active Delivery' },
-              { value: '24/7', label: 'NOC & SOC' },
-              { value: '99.9%', label: 'Uptime SLA' },
-            ].map((stat) => (
-              <span
-                key={stat.label}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-cygnusa-border text-xs font-sans shadow-subtle"
-              >
-                <strong className="font-heading text-cygnusa-cosmic">{stat.value}</strong>
-                <span className="text-cygnusa-mist">{stat.label}</span>
-              </span>
-            ))}
-          </div>
       </div>
 
       {/* Main White Command Stage: Globe Left + Spotlight & 2-Col Hub Grid Right */}
@@ -769,7 +746,7 @@ export const InteractiveGlobe3D: React.FC = () => {
 
 export const InteractiveGlobeSection: React.FC = () => {
   return (
-    <section id="global-presence" className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-slate-100 overflow-hidden scroll-mt-24 relative">
+    <section id="global-presence" className="bg-cygnusa-ether-slate py-20 md:py-28 overflow-hidden scroll-mt-24 relative">
       <div id="section-global" className="scroll-mt-24" />
       <div id="global" className="scroll-mt-24" />
       <Container>

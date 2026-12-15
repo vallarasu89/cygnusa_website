@@ -9,8 +9,8 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ProjectDetailModal } from './ProjectDetailModal';
 
 const CASE_STUDY_IMAGES: Record<string, string> = {
-  'cs-1': 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
-  'cs-2': 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+  'cs-1': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+  'cs-2': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
   'cs-3': 'https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1000&q=80',
   'cs-4': 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80',
   'cs-5': 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
@@ -36,7 +36,7 @@ export const CaseStudiesSection: React.FC = () => {
   return (
     <section
       id="case-studies"
-      className="bg-white py-16 md:py-24 border-b border-slate-100 scroll-mt-24 relative"
+      className="bg-white py-16 md:py-24 scroll-mt-24 relative"
     >
       <div id="section-case-studies" className="scroll-mt-24" />
       <Container>

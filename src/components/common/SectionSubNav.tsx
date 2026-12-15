@@ -27,11 +27,26 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
   const scrollRef = useRef<HTMLDivElement>(null);
   const isClickScrollingRef = useRef(false);
   const [activeId, setActiveId] = useState<string>(items[0]?.id || '');
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollButtons = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 2);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [items]);
 
   const scrollNav = (direction: 'left' | 'right') => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollBy({
-      left: direction === 'left' ? -200 : 200,
+      left: direction === 'left' ? -260 : 260,
       behavior: 'smooth',
     });
   };
@@ -40,6 +55,7 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
     e.preventDefault();
     isClickScrollingRef.current = true;
     setActiveId(id);
+    e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -89,18 +105,21 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
       >
         <Container>
           <div className="flex items-center justify-between gap-3 py-3">
-            <button
-              type="button"
-              onClick={() => scrollNav('left')}
-              aria-label="Scroll navigation left"
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-cygnusa-border bg-white text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky transition-colors shrink-0"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => scrollNav('left')}
+                aria-label="Scroll navigation left"
+                className="relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-full border border-cygnusa-border bg-white text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky transition-colors shrink-0 cursor-pointer shadow-xs"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            )}
 
             <div
               ref={scrollRef}
-              className="flex-1 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-sm font-semibold font-sans [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+              onScroll={updateScrollButtons}
+              className="min-w-0 flex-1 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs xl:text-sm font-semibold font-sans [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             >
               {items.map((item) => {
                 const isActive = activeId === item.id;
@@ -110,7 +129,7 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
                     href={`#${item.id}`}
                     onClick={(e) => handleItemClick(e, item.id)}
                     className={cn(
-                      'relative px-4 py-2 rounded-full transition-colors shrink-0',
+                      'relative px-3.5 py-1.5 rounded-full transition-colors shrink-0',
                       isActive
                         ? 'text-white'
                         : 'text-cygnusa-void hover:bg-slate-100'
@@ -129,14 +148,16 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => scrollNav('right')}
-              aria-label="Scroll navigation right"
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-cygnusa-border bg-white text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky transition-colors shrink-0"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => scrollNav('right')}
+                aria-label="Scroll navigation right"
+                className="relative z-10 inline-flex items-center justify-center w-8 h-8 rounded-full border border-cygnusa-border bg-white text-cygnusa-void hover:text-cygnusa-sky hover:border-cygnusa-sky transition-colors shrink-0 cursor-pointer shadow-xs"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            )}
 
             <Link
               to={ctaHref}

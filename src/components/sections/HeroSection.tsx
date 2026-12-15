@@ -3,35 +3,36 @@ import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
-import heroBannerBg from '@/assets/images/Iinformation-technology.jpg';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export const HeroSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <section className="relative bg-cygnusa-void text-white pt-28 pb-16 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32 border-b border-slate-800 overflow-hidden">
-      {/* Full-Bleed Background Photography + Enterprise Gradient Scrim */}
-      <div className="absolute inset-0 z-0 bg-slate-950">
+    <section className="relative bg-cygnusa-void text-white pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 overflow-hidden">
+      {/* Full-Bleed Software Team Background + Dark Cosmic Scrim */}
+      <div className="absolute inset-0 z-0">
         <img
-          src={heroBannerBg}
-          alt="CYGNUSA Information Technology Banner"
-          className="w-full h-full object-cover object-center brightness-[0.55] contrast-105 opacity-80"
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
+          alt="CYGNUSA Software Engineering Workstation"
+          className="w-full h-full object-cover object-center opacity-45"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-cygnusa-void/85 via-cygnusa-void/75 to-cygnusa-cosmic-navy/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-cygnusa-void/80 via-cygnusa-cosmic/45 to-cygnusa-void/90" />
       </div>
 
       <Container className="relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl mx-auto text-center space-y-6"
+          className="max-w-3xl mx-auto text-center space-y-6"
         >
-          <SectionEyebrow variant="dark">
+          <SectionEyebrow align="center" variant="dark">
             Enterprise Technology &amp; Cloud Infrastructure
           </SectionEyebrow>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-bold font-heading tracking-normal leading-[1.65] text-white">
+          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold font-heading tracking-normal leading-[1.3] text-white">
             Building the foundation for{' '}
             <span className="text-cygnusa-sky">what&apos;s next</span>
           </h1>
@@ -41,7 +42,7 @@ export const HeroSection: React.FC = () => {
           </p>
 
           {/* Trust Highlights */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-200">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-cygnusa-sky shrink-0" />
               <span>ISO 27001 Ready</span>
@@ -63,7 +64,7 @@ export const HeroSection: React.FC = () => {
               variant="primary"
               size="lg"
               withArrow
-              className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-8 py-3.5 text-sm font-bold transition-all shadow-lg"
+              className="rounded-full bg-white text-cygnusa-void hover:bg-cygnusa-sky hover:text-white px-8 py-3.5 text-sm font-bold transition-all shadow-lg"
             >
               Book a Consultation
             </Button>
@@ -71,39 +72,10 @@ export const HeroSection: React.FC = () => {
               href="/services"
               variant="outline"
               size="lg"
-              className="rounded-full border-white/30 text-white bg-white/5 hover:bg-white hover:text-cygnusa-void px-8 py-3.5 text-sm font-semibold transition-all"
+              className="rounded-full border-white/35 text-white bg-white/10 hover:bg-white hover:text-cygnusa-void px-8 py-3.5 text-sm font-semibold transition-all backdrop-blur-sm"
             >
               Explore the platform
             </Button>
-          </div>
-
-          {/* Integrated Bottom KPI Row */}
-          <div className="pt-8 mt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            {[
-              { value: '99.9%', label: 'Uptime SLA' },
-              { value: 'Up to 60%', label: 'Cloud OpEx Savings' },
-              { value: 'ISO 27001', label: 'Zero-Trust Controls' },
-              { value: '24/7', label: 'Managed Operations' },
-            ].map((kpi, idx) => (
-              <motion.div
-                key={kpi.label}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.2 + idx * 0.07,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="px-3 py-2.5 rounded-lg bg-white/5 border border-white/10"
-              >
-                <div className="text-lg sm:text-xl font-bold font-heading text-white">
-                  {kpi.value}
-                </div>
-                <div className="text-[11px] sm:text-xs text-sky-200/90 font-sans">
-                  {kpi.label}
-                </div>
-              </motion.div>
-            ))}
           </div>
         </motion.div>
       </Container>

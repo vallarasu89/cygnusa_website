@@ -76,7 +76,7 @@ export const ContactCTASection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="bg-cygnusa-ether py-16 md:py-24 border-b border-slate-100 relative overflow-hidden scroll-mt-24"
+      className="bg-cygnusa-ether py-16 md:py-24 relative overflow-hidden scroll-mt-24"
     >
       <div id="section-contact" className="scroll-mt-24" />
 

@@ -276,6 +276,11 @@ export const NAVIGATION_DATA: NavItem[] = [
             description: 'Deploying enterprise telemetry (CrowdStrike / SentinelOne) to halt ransomware threats.',
             href: '/services/security-compliance',
           },
+          {
+            title: 'DPDP Act Compliance & Data Privacy',
+            description: 'Digital Personal Data Protection Act readiness, consent governance, and regulatory privacy audits.',
+            href: '/services/security-compliance',
+          },
         ],
         featureCard: {
           title: 'Enterprise Cyber Resilience',
@@ -1003,12 +1008,6 @@ export const NAVIGATION_DATA: NavItem[] = [
         },
       },
     ],
-  },
-  {
-    id: 'products',
-    label: 'Products',
-    href: '/products',
-    hasMegaMenu: false,
   },
   {
     id: 'careers',

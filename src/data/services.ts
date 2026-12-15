@@ -140,7 +140,7 @@ export const SERVICES: ServiceItem[] = [
       'Protection against costly ransomware extortion and reputation-destroying breaches.',
       'Comprehensive employee security awareness and anti-phishing simulations.',
     ],
-    techStack: ['CrowdStrike', 'SentinelOne', 'Fortinet', 'Sophos', 'Wazuh', 'Burp Suite', 'Tenable Nessus'],
+    techStack: ['CrowdStrike', 'SentinelOne', 'Fortinet', 'Sophos', 'Wazuh', 'Burp Suite', 'Tenable Nessus', 'DPDP Act'],
     relatedCaseStudySlugs: ['sop-management-system', 'apac-dice-app'],
   },
   {

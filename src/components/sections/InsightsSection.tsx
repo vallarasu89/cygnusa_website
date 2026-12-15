@@ -27,7 +27,7 @@ export const InsightsSection: React.FC = () => {
   ).slice(0, 3);
 
   return (
-    <section id="insights" className="bg-white py-20 md:py-28 border-b border-slate-100 scroll-mt-24 relative">
+    <section id="insights" className="bg-white py-20 md:py-28 scroll-mt-24 relative">
       <div id="section-insights" className="scroll-mt-24" />
       <Container>
         {/* Centered Heading: "This just in" */}
@@ -50,7 +50,7 @@ export const InsightsSection: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className="relative bg-white border border-cygnusa-border rounded-[10px] overflow-hidden shadow-card hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-2 hover:border-cygnusa-sky/45 transition-all duration-300 ease-out flex flex-col justify-between group"
+                className={`relative bg-white border border-cygnusa-border rounded-2xl overflow-hidden shadow-card hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-2 hover:border-cygnusa-sky/45 transition-all duration-300 ease-out flex flex-col justify-between group ${idx === 1 ? 'md:-translate-y-4' : ''}`}
               >
                 <span
                   aria-hidden

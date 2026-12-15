@@ -201,10 +201,10 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       {/* 1. SEPARATE OWNER / FOUNDER DEDICATED SECTION ("owner thani section")     */}
       {/* ========================================================================= */}
-      <section id="leadership" className="py-12 md:py-16 bg-white border-b border-slate-100 overflow-hidden scroll-mt-28">
+      <section id="leadership" className="py-12 md:py-16 bg-white overflow-hidden scroll-mt-28">
         <Container>
           {/* Split Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-slate-100/70">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5/70">
             <div className="max-w-2xl space-y-3">
               <SectionEyebrow align="left">
                 Office of the Founder &amp; Managing Director
@@ -329,7 +329,7 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       {/* 2. TEAM MEMBERS SECTION: 3D Hanging Lanyard Coverflow Gallery              */}
       {/* ========================================================================= */}
-      <section id="team" className="pt-24 pb-20 md:pt-32 md:pb-28 bg-slate-50 border-b border-slate-100 overflow-hidden scroll-mt-24">
+      <section id="team" className="pt-24 pb-20 md:pt-32 md:pb-28 bg-slate-50 overflow-hidden scroll-mt-24">
         <Container>
           {/* Centered Header */}
           <div className="max-w-3xl mx-auto text-center space-y-5 mb-12 sm:mb-14">

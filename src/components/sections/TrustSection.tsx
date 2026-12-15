@@ -127,7 +127,7 @@ export const TrustSection: React.FC = () => {
   return (
     <section
       id="trust"
-      className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-slate-100 relative overflow-hidden"
+      className="bg-cygnusa-ether-slate py-16 md:py-24 relative overflow-hidden"
     >
       <div id="section-trust" className="scroll-mt-24" />
       <Container>

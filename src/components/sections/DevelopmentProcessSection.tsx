@@ -125,7 +125,7 @@ export const DevelopmentProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className="bg-cygnusa-ether/50 py-16 md:py-24 border-b border-slate-100 scroll-mt-24"
+      className="bg-cygnusa-ether/50 py-16 md:py-24 scroll-mt-24"
     >
       <Container>
         <div className="max-w-3xl mb-12 space-y-2.5">

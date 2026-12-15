@@ -117,7 +117,7 @@ export const TechStackSection: React.FC = () => {
   return (
     <section
       id="tech-stack"
-      className="bg-white py-16 md:py-24 border-b border-slate-100 scroll-mt-24"
+      className="bg-white py-16 md:py-24 scroll-mt-24"
     >
       <Container>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">

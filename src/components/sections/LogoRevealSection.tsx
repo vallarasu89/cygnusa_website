@@ -46,7 +46,7 @@ export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
 
   if (prefersReducedMotion) {
     return (
-      <section className="bg-white py-20 text-center border-b border-slate-100">
+      <section className="bg-white py-20 text-center">
         <div className="mx-auto max-w-2xl px-4 space-y-4">
           <img
             src="/logos/cygnusa-logo.png"
@@ -69,7 +69,7 @@ export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
     <section
       ref={containerRef}
       aria-label="CYGNUSA Brand Reveal"
-      className="relative h-[220vh] w-full bg-white border-b border-slate-100"
+      className="relative h-[220vh] w-full bg-white"
     >
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white">
         {/* Background Enterprise Photography */}

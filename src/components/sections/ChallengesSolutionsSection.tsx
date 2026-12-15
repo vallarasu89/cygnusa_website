@@ -31,7 +31,7 @@ const SOLUTIONS: SolutionItem[] = [
       "In healthcare, we can't compromise on reliability and performance — downtime directly impacts patient care.",
     quoteAuthor: 'Mauro Guzelotto, VP Cloud Services, T-Systems',
     imageUrl:
-      'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
   },
   {
     id: 'data-management',
@@ -137,7 +137,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
   return (
     <section
       id="solutions"
-      className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-slate-100 scroll-mt-24 relative"
+      className="bg-cygnusa-ether-slate py-20 md:py-28 scroll-mt-24 relative"
     >
       <div id="section-solutions" className="scroll-mt-24" />
       <Container className="space-y-10">
@@ -169,23 +169,25 @@ export const ChallengesSolutionsSection: React.FC = () => {
           {SOLUTIONS.map((item, idx) => (
             <Reveal key={item.id} delay={Math.min(idx * 0.06, 0.3)} className="flex">
             <div
-              className="group flex flex-col w-full"
+              className={`group relative flex flex-col w-full bg-white rounded-2xl border border-slate-200/80 shadow-subtle hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden ${idx === 1 ? 'md:-translate-y-4' : ''}`}
             >
+              <div className="absolute top-0 inset-x-0 z-20 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-sky/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+
               {/* Top Rounded Image with Floating Category Pill */}
-              <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-slate-950 border border-cygnusa-border">
+              <div className="relative aspect-[16/9] bg-slate-950 overflow-hidden">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white text-cygnusa-cosmic text-[11px] font-semibold font-heading shadow-xs border border-cygnusa-border/60">
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-cygnusa-cosmic text-[11px] font-semibold font-heading shadow-xs border border-cygnusa-border/60">
                   {item.number} · {item.title}
                 </span>
               </div>
 
-              {/* Overlapping White Card */}
-              <div className="relative z-10 -mt-10 mx-3 sm:mx-4 flex-1 bg-white rounded-2xl border border-cygnusa-border p-5 sm:p-6 shadow-lg group-hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between space-y-4">
+              {/* Clean Card Body */}
+              <div className="relative z-10 flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4">
                 <div className="space-y-2.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
                     {item.quoteAuthor}
@@ -199,16 +201,8 @@ export const ChallengesSolutionsSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-4">
-                  {/* Soft Ether Quote/Outcome Pill */}
-                  <div className="px-3 py-2 rounded-xl bg-cygnusa-ether border border-cygnusa-border/80 flex items-start gap-2 text-xs text-cygnusa-void font-medium">
-                    <Quote className="w-3.5 h-3.5 text-cygnusa-sky shrink-0 mt-0.5" />
-                    <span className="line-clamp-2 italic text-[11px] leading-relaxed">
-                      &ldquo;{item.quote}&rdquo;
-                    </span>
-                  </div>
-
                   {/* Footer Action Row */}
-                  <div className="pt-3 border-t border-cygnusa-border/70 flex items-center justify-between">
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                     <Link
                       to={item.ctaHref}
                       className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors"
@@ -218,7 +212,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
                     <Link
                       to={item.ctaHref}
                       aria-label={`Explore ${item.title}`}
-                      className="w-8 h-8 rounded-full border border-cygnusa-border flex items-center justify-center text-cygnusa-cosmic group-hover:bg-cygnusa-cosmic group-hover:text-white group-hover:border-cygnusa-cosmic transition-all duration-150 shrink-0"
+                      className="w-8 h-8 rounded-full bg-cygnusa-void text-white flex items-center justify-center group-hover:bg-cygnusa-sky transition-all duration-150 shrink-0 shadow-xs"
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>

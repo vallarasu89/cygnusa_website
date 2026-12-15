@@ -82,19 +82,19 @@ const CAPABILITIES = [
 
 export const PlatformCapabilitiesSection: React.FC = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-slate-100">
+    <section className="bg-cygnusa-void text-white py-16 md:py-24">
       <Container>
         {/* Split Header */}
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-2.5">
-            <SectionEyebrow align="left">Platform Capabilities</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
+            <SectionEyebrow align="left" variant="dark">Platform Capabilities</SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-normal leading-[1.4]">
               One unified partner for cloud, security, engineering &amp; advisory
             </h2>
           </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors shrink-0 group"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-cygnusa-sky hover:text-white transition-colors shrink-0 group"
           >
             <span>View all enterprise services</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -109,56 +109,58 @@ export const PlatformCapabilitiesSection: React.FC = () => {
               <Reveal key={item.id} delay={idx * 0.08}>
                 <Link
                   to={item.ctaHref}
-                  className="group relative block rounded-2xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 min-h-[340px] sm:min-h-[420px] flex flex-col justify-between p-5 sm:p-8"
+                  className="group relative block rounded-2xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full"
                 >
-                  {/* Full-Bleed Background Photography */}
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {/* Top Image Header */}
+                  <div className="relative h-44 sm:h-48 overflow-hidden bg-slate-900">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/20 to-transparent" />
 
-                  {/* High-Contrast Dark Navy Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/80 to-cygnusa-void/35 group-hover:via-cygnusa-cosmic-navy/75 transition-colors duration-300" />
-
-                  {/* Top Overlay Row */}
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[6px] bg-cygnusa-void/80 backdrop-blur-sm border border-white/15 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-300 font-heading">
-                      <Icon className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
-                      <span>
-                        {item.number} · {item.tag}
+                    {/* Top Overlay Row */}
+                    <div className="absolute top-4 inset-x-4 flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cygnusa-void/85 backdrop-blur-sm border border-white/15 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-300 font-heading">
+                        <Icon className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
+                        <span>
+                          {item.number} · {item.tag}
+                        </span>
                       </span>
-                    </span>
-                    <span className="px-2.5 sm:px-3 py-1 rounded-[6px] bg-white/95 text-cygnusa-void text-[10px] sm:text-[11px] font-bold font-heading shadow-sm shrink-0">
-                      {item.metric}
-                    </span>
+                      <span className="px-3 py-1 rounded-full bg-white/95 text-cygnusa-void text-[10px] sm:text-[11px] font-bold font-heading shadow-sm shrink-0">
+                        {item.metric}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Bottom Content Overlaid on Image */}
-                  <div className="relative z-10 mt-auto pt-14 space-y-3.5">
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.65]">
-                      {item.title}
-                    </h3>
+                  {/* Solid Dark Navy Card Body */}
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <h3 className="text-xl sm:text-2xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.45]">
+                        {item.title}
+                      </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-200 font-sans leading-relaxed max-w-xl">
-                      {item.description}
-                    </p>
+                      <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed max-w-xl">
+                        {item.description}
+                      </p>
 
-                    <ul className="space-y-1.5 pt-1">
-                      {item.bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="flex items-center gap-2 text-xs text-slate-100 font-medium"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
+                      <ul className="space-y-1.5 pt-1">
+                        {item.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-center gap-2 text-xs text-slate-200 font-medium"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                    <div className="pt-3 border-t border-white/15 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-cygnusa-gold group-hover:text-amber-300 transition-colors">
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-cygnusa-sky group-hover:text-sky-300 transition-colors">
                         <span>{item.ctaText}</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </span>

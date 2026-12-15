@@ -29,7 +29,7 @@ export const SectionEyebrow: React.FC<SectionEyebrowProps> = ({
       <span className="w-6 sm:w-8 h-[2px] bg-cygnusa-gold shrink-0 rounded-full" aria-hidden="true" />
       <span
         className={cn(
-          'text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] font-heading',
+          'text-[11px] sm:text-xs font-normal uppercase tracking-[0.2em] font-heading',
           variant === 'dark' ? 'text-white' : 'text-cygnusa-cosmic'
         )}
       >

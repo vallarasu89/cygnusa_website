@@ -141,95 +141,95 @@ export const Solutions: React.FC = () => {
                       aria-hidden
                       className="absolute bottom-0 left-0 z-20 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
                     />
+                </Reveal>
+              </div>
+
+              {/* Friction vs Outcomes + Action Bar (7 cols) */}
+              <div
+                className={cn(
+                  'lg:col-span-7 flex flex-col justify-between space-y-6',
+                  isEven ? 'lg:order-2' : 'lg:order-1'
+                )}
+              >
+
+                {/* 2-Column Friction Points vs Business Outcomes */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-gold/50 transition-all duration-300 space-y-2.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-void flex items-center gap-1.5 font-heading">
+                      <AlertCircle className="w-4 h-4 text-cygnusa-gold shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
+                      Common Friction Points
+                    </span>
+                    <ul className="space-y-2 text-xs text-cygnusa-mist font-sans leading-relaxed">
+                      {sol.challenges.map((c, cIdx) => (
+                        <li key={cIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-cygnusa-gold mt-1.5 shrink-0" />
+                          <span>{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-amber-400 to-cygnusa-sky transition-all duration-500 group-hover/card:w-full"
+                    />
+                  </div>
+
+                  <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-green/50 transition-all duration-300 space-y-2.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic flex items-center gap-1.5 font-heading">
+                      <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
+                      Delivered Outcomes
+                    </span>
+                    <ul className="space-y-2 text-xs text-cygnusa-void font-sans leading-relaxed">
+                      {sol.keyOutcomes.map((o, oIdx) => (
+                        <li key={oIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-green mt-0.5 shrink-0" />
+                          <span>{o}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover/card:w-full"
+                    />
                   </div>
                 </div>
 
-                {/* Friction vs Outcomes + Action Bar (7 cols) */}
-                <div
-                  className={cn(
-                    'lg:col-span-7 flex flex-col justify-between space-y-6',
-                    isEven ? 'lg:order-2' : 'lg:order-1'
+                {/* Action & Related Services Bar */}
+                <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 border-t border-cygnusa-border/70">
+                  <Button
+                    href="/contact"
+                    variant="primary"
+                    size="md"
+                    withArrow
+                    className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
+                  >
+                    Discuss Your Architecture
+                  </Button>
+
+                  {relatedServices.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
+                      <span className="text-cygnusa-mist font-medium">
+                        Related Services:
+                      </span>
+                      {relatedServices.map((srv) => (
+                        <Link
+                          key={srv.id}
+                          to={`/services/${srv.slug}`}
+                          className="font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline transition-colors"
+                        >
+                          {srv.title} →
+                        </Link>
+                      ))}
+                    </div>
                   )}
-                >
-
-                  {/* 2-Column Friction Points vs Business Outcomes */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-gold/50 transition-all duration-300 space-y-2.5">
-                      <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-void flex items-center gap-1.5 font-heading">
-                        <AlertCircle className="w-4 h-4 text-cygnusa-gold shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
-                        Common Friction Points
-                      </span>
-                      <ul className="space-y-2 text-xs text-cygnusa-mist font-sans leading-relaxed">
-                        {sol.challenges.map((c, cIdx) => (
-                          <li key={cIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cygnusa-gold mt-1.5 shrink-0" />
-                            <span>{c}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <span
-                        aria-hidden
-                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-amber-400 to-cygnusa-sky transition-all duration-500 group-hover/card:w-full"
-                      />
-                    </div>
-
-                    <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-green/50 transition-all duration-300 space-y-2.5">
-                      <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic flex items-center gap-1.5 font-heading">
-                        <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
-                        Delivered Outcomes
-                      </span>
-                      <ul className="space-y-2 text-xs text-cygnusa-void font-sans leading-relaxed">
-                        {sol.keyOutcomes.map((o, oIdx) => (
-                          <li key={oIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-green mt-0.5 shrink-0" />
-                            <span>{o}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <span
-                        aria-hidden
-                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover/card:w-full"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Action & Related Services Bar */}
-                  <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 border-t border-cygnusa-border/70">
-                    <Button
-                      href="/contact"
-                      variant="primary"
-                      size="md"
-                      withArrow
-                      className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
-                    >
-                      Discuss Your Architecture
-                    </Button>
-
-                    {relatedServices.length > 0 && (
-                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
-                        <span className="text-cygnusa-mist font-medium">
-                          Related Services:
-                        </span>
-                        {relatedServices.map((srv) => (
-                          <Link
-                            key={srv.id}
-                            to={`/services/${srv.slug}`}
-                            className="font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline transition-colors"
-                          >
-                            {srv.title} →
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
                 </div>
               </div>
-            </Container>
-          </section>
+            </div>
+          </Container>
+          </section >
         );
       })}
 
-      <ContactCTASection />
+<ContactCTASection />
     </>
   );
 };
