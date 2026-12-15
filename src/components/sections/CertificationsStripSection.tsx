@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
-import { Reveal } from '@/components/common/Reveal';
 import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const CERTIFICATIONS = [
   {
@@ -25,68 +25,89 @@ const CERTIFICATIONS = [
   },
 ] as const;
 
+const MotionLink = motion.create(Link);
+
 export const CertificationsStripSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       aria-label="Accredited ISO Certifications"
-      className="relative z-20 -mt-8 pb-8 sm:pb-12"
+      className="relative z-20 bg-cygnusa-ether-slate border-b border-slate-200 py-14 sm:py-16"
     >
       <Container>
-        <Reveal>
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xl p-6 sm:p-8 space-y-6">
-            {/* Top Header Row */}
-            <div className="flex flex-col items-center text-center gap-3">
-              <div className="space-y-1">
-                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cygnusa-cosmic font-heading">
-                  <span className="w-5 h-[2px] bg-cygnusa-gold rounded-full" aria-hidden="true" />
-                  <span>Accredited Global Standards</span>
-                  <span className="w-5 h-[2px] bg-cygnusa-gold rounded-full" aria-hidden="true" />
-                </span>
-                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans">
-                  Internationally certified security, service &amp; quality governance
-                </p>
-              </div>
-
-              <Link
-                to="/about#certifications"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-cygnusa-border bg-white text-xs font-bold text-cygnusa-cosmic hover:border-cygnusa-sky/50 hover:text-cygnusa-sky shadow-subtle transition-all shrink-0 group"
-              >
-                <span>Verify Credentials</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-              </Link>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Column: Editorial Summary + Verify CTA */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 space-y-4"
+          >
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-6 h-[2px] bg-cygnusa-sky rounded-full" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cygnusa-cosmic font-heading">
+                Accredited Global Standards
+              </span>
             </div>
 
-            {/* 3 ISO Certification Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-              {CERTIFICATIONS.map((cert) => (
-                <Link
-                  key={cert.code}
-                  to={cert.href}
-                  className="group relative overflow-hidden flex items-center gap-4 rounded-2xl bg-white border border-cygnusa-border p-4 sm:p-5 shadow-subtle hover:shadow-card hover:-translate-y-0.5 hover:border-cygnusa-sky/50 transition-all duration-200"
-                >
+            <p className="text-base sm:text-lg font-semibold font-heading text-cygnusa-void leading-snug">
+              Internationally certified security, service &amp; quality governance
+            </p>
+
+            <div>
+              <Link
+                to="/about#certifications"
+                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-300 hover:border-cygnusa-sky text-xs font-semibold text-cygnusa-void hover:text-cygnusa-cosmic shadow-subtle transition-all duration-200"
+              >
+                <span>Verify Credentials</span>
+                <ArrowRight className="w-3.5 h-3.5 text-cygnusa-sky transition-transform duration-150 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right Column: 3 Elevated Credential Tiles */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {CERTIFICATIONS.map((cert, index) => (
+              <MotionLink
+                key={cert.code}
+                to={cert.href}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : 0.08 + index * 0.1,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group relative flex flex-col justify-between gap-4 rounded-xl bg-white border border-slate-200 hover:border-cygnusa-sky/50 p-5 shadow-subtle hover:shadow-card-hover transition-all duration-200"
+              >
+                <div className="flex items-start justify-between gap-3">
                   <img
                     src={cert.badge}
                     alt={`${cert.code} Certified`}
-                    className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 select-none"
+                    className="w-12 h-12 object-contain transition-transform duration-200 group-hover:scale-105 select-none"
                     loading="eager"
                   />
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
-                      {cert.code}
-                    </div>
-                    <div className="text-xs text-cygnusa-mist font-sans leading-[1.65]">
-                      {cert.label}
-                    </div>
+                  <span className="text-[11px] font-medium font-sans text-cygnusa-mist-light group-hover:text-cygnusa-sky transition-colors">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-sm font-semibold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                    {cert.code}
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-300 group-hover:w-full"
-                  />
-                </Link>
-              ))}
-            </div>
+                  <div className="text-xs text-cygnusa-mist font-sans leading-relaxed">
+                    {cert.label}
+                  </div>
+                </div>
+              </MotionLink>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

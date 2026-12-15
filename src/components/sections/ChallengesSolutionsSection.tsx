@@ -1,27 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/common/Button';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { Reveal } from '@/components/common/Reveal';
-import { ArrowRight, Quote } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Cloud,
+  Cpu,
+  Database,
+  HardDrive,
+  Server,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 
-interface SolutionItem {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  ctaHref: string;
-  webinarLink: string;
-  quote: string;
-  quoteAuthor: string;
-  imageUrl: string;
-}
-
-const SOLUTIONS: SolutionItem[] = [
+const SOLUTIONS = [
   {
     id: 'storage-platforms',
     number: '01',
+    icon: HardDrive,
     title: 'Storage Platforms',
     description:
       'Deliver data faster with a more predictable user experience and guaranteed availability.',
@@ -36,6 +37,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'data-management',
     number: '02',
+    icon: Database,
     title: 'Data Management',
     description:
       'Unify disparate silos, automate governance, and unlock enterprise intelligence with zero-friction pipelines.',
@@ -50,6 +52,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'hybrid-cloud',
     number: '03',
+    icon: Cloud,
     title: 'Hybrid Cloud Infrastructure',
     description:
       'Bridge on-premise resilience with multi-cloud agility across AWS, Azure, and private compute clusters.',
@@ -64,6 +67,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'iaas',
     number: '04',
+    icon: Server,
     title: 'Infrastructure as a Service',
     description:
       'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical workloads.',
@@ -78,6 +82,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'ai-analytics',
     number: '05',
+    icon: Cpu,
     title: 'AI & Analytics',
     description:
       'Operationalize private, self-hosted LLMs, automated document extraction, and high-precision RAG pipelines.',
@@ -92,6 +97,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'cyber-resilience',
     number: '06',
+    icon: ShieldCheck,
     title: 'Data Protection & Resilience',
     description:
       'Immutable air-gapped backups, Zero-Trust access, and rapid automated disaster recovery against ransomware.',
@@ -106,6 +112,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'customer-guarantees',
     number: '07',
+    icon: CheckCircle2,
     title: 'Customer Guarantees & SLAs',
     description:
       'Backed by 99.9% uptime commitments, sub-15-minute critical incident response, and SLA-enforced velocity.',
@@ -120,6 +127,7 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'flexible-consumption',
     number: '08',
+    icon: TrendingUp,
     title: 'Flexible Consumption & FinOps',
     description:
       'Predictable OpEx models, transparent fractional Virtual CTO engagements, and rightsized cloud cost governance.',
@@ -131,24 +139,38 @@ const SOLUTIONS: SolutionItem[] = [
     imageUrl:
       'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
   },
-];
+] as const;
+
+const MotionLink = motion.create(Link);
 
 export const ChallengesSolutionsSection: React.FC = () => {
+  const [showAll, setShowAll] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const visibleSolutions = showAll ? SOLUTIONS : SOLUTIONS.slice(0, 3);
+
   return (
     <section
       id="solutions"
-      className="bg-cygnusa-ether-slate py-20 md:py-28 scroll-mt-24 relative"
+      className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 scroll-mt-24 relative"
     >
       <div id="section-solutions" className="scroll-mt-24" />
-      <Container className="space-y-10">
+
+      <Container className="space-y-12 lg:space-y-14">
         {/* Top Header */}
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl space-y-2.5">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div className="max-w-2xl space-y-3">
             <SectionEyebrow align="left">We build customer-first</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.25]">
               Your challenges drive our solutions
             </h2>
-            <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
+            <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.7]">
               Explore how CYGNUSA solves mission-critical enterprise challenges across cloud, data, AI, and security.
             </p>
           </div>
@@ -162,66 +184,93 @@ export const ChallengesSolutionsSection: React.FC = () => {
           >
             All Solutions
           </Button>
-        </Reveal>
+        </motion.div>
 
-        {/* Responsive 3-Column Overlapping Cards Grid (No Horizontal Scroll) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {SOLUTIONS.map((item, idx) => (
-            <Reveal key={item.id} delay={Math.min(idx * 0.06, 0.3)} className="flex">
-            <div
-              className={`group relative flex flex-col w-full bg-white rounded-2xl border border-slate-200/80 shadow-subtle hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden ${idx === 1 ? 'md:-translate-y-4' : ''}`}
-            >
-              <div className="absolute top-0 inset-x-0 z-20 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-sky/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-
-              {/* Top Rounded Image with Floating Category Pill */}
-              <div className="relative aspect-[16/9] bg-slate-950 overflow-hidden">
-                <img
-                  src={item.imageUrl}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        {/* Rich Enterprise Solution Cards (3 Initially, Expands to All 8 on View All) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          {visibleSolutions.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <MotionLink
+                key={item.id}
+                to={item.ctaHref}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                transition={{
+                  duration: 0.38,
+                  delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.25),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group relative rounded-2xl bg-white border border-slate-200 hover:border-cygnusa-sky/50 overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_-10px_rgba(10,30,74,0.08)] hover:shadow-[0_24px_50px_-15px_rgba(14,165,233,0.2)] transition-all duration-300"
+              >
+                {/* Top Hover Accent Sweep */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 z-20 h-[3px] bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-cosmic scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
                 />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-cygnusa-cosmic text-[11px] font-semibold font-heading shadow-xs border border-cygnusa-border/60">
-                  {item.number} · {item.title}
-                </span>
-              </div>
 
-              {/* Clean Card Body */}
-              <div className="relative z-10 flex-1 p-6 sm:p-7 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
-                    {item.quoteAuthor}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-[1.65]">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-3">
-                    {item.description}
-                  </p>
+                {/* Clean Photo Header */}
+                <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/25 via-transparent to-transparent" />
                 </div>
 
-                <div className="space-y-4">
-                  {/* Footer Action Row */}
+                {/* Overlapping Gradient Icon Badge */}
+                <div className="relative z-10 px-7 -mt-6 flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-lg ring-4 ring-white group-hover:scale-105 transition-transform duration-200">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-cygnusa-ether border border-cygnusa-sky/20 text-[11px] font-semibold font-heading text-cygnusa-cosmic">
+                    {item.number}
+                  </span>
+                </div>
+
+                {/* Rich Card Body */}
+                <div className="p-7 pt-4 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-2.5">
+                    <h3 className="text-lg sm:text-xl font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-[1.65]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Footer CTA */}
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      to={item.ctaHref}
-                      className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors"
-                    >
+                    <span className="text-xs font-semibold text-cygnusa-cosmic group-hover:text-cygnusa-sky transition-colors">
                       {item.webinarLink}
-                    </Link>
-                    <Link
-                      to={item.ctaHref}
-                      aria-label={`Explore ${item.title}`}
-                      className="w-8 h-8 rounded-full bg-cygnusa-void text-white flex items-center justify-center group-hover:bg-cygnusa-sky transition-all duration-150 shrink-0 shadow-xs"
-                    >
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </span>
+                    <span className="w-8 h-8 rounded-full bg-cygnusa-ether text-cygnusa-cosmic flex items-center justify-center group-hover:bg-cygnusa-sky group-hover:text-white transition-all duration-200">
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
-              </div>
-            </div>
-            </Reveal>
-          ))}
+              </MotionLink>
+            );
+          })}
+        </div>
+
+        {/* View All / Show Less Toggle */}
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-300 hover:border-cygnusa-sky text-xs sm:text-sm font-semibold text-cygnusa-void hover:text-cygnusa-cosmic shadow-subtle transition-all duration-200"
+          >
+            <span>{showAll ? 'Show Less' : `View All (${SOLUTIONS.length})`}</span>
+            {showAll ? (
+              <ChevronUp className="w-4 h-4 text-cygnusa-sky transition-transform duration-150 group-hover:-translate-y-0.5" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-cygnusa-sky transition-transform duration-150 group-hover:translate-y-0.5" />
+            )}
+          </button>
         </div>
       </Container>
     </section>

@@ -68,7 +68,7 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
   const [activePillar, setActivePillar] = useState<string>('cloud');
 
   return (
-    <section className="bg-white text-cygnusa-void py-16 md:py-24 relative overflow-hidden">
+    <section className="bg-white text-cygnusa-void py-20 sm:py-24 lg:py-32 relative overflow-hidden">
       <Container>
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl space-y-2.5">
@@ -109,8 +109,8 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
                 className={cn(
                   'relative rounded-xl overflow-hidden cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] border border-white/15 bg-cygnusa-void text-white flex flex-col justify-end',
                   isActive
-                    ? 'lg:flex-[3.2] min-h-[280px] lg:min-h-0 border-cygnusa-sky/50 shadow-2xl'
-                    : 'lg:flex-[1] min-h-[110px] lg:min-h-0 hover:border-white/30'
+                    ? 'lg:flex-[2.6] min-h-[280px] lg:min-h-0 border-cygnusa-sky/50 shadow-2xl'
+                    : 'lg:flex-[1.15] min-h-[110px] lg:min-h-0 hover:border-white/30'
                 )}
               >
                 {/* Background Photo */}
@@ -133,7 +133,12 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
                 />
 
                 {/* Content */}
-                <div className="relative z-10 p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div
+                  className={cn(
+                    'relative z-10 flex flex-col justify-between h-full',
+                    isActive ? 'p-5 sm:p-7' : 'p-4 xl:p-5'
+                  )}
+                >
                   <div className="flex items-center justify-between">
                     <span
                       className={cn(
@@ -147,8 +152,13 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="mt-auto space-y-2">
-                    <h3 className="text-lg sm:text-xl font-bold font-heading text-white leading-[1.65]">
+                  <div className="mt-auto space-y-2 min-w-0">
+                    <h3
+                      className={cn(
+                        'font-bold font-heading text-white break-words transition-all duration-300',
+                        isActive ? 'text-xl sm:text-2xl leading-[1.35]' : 'text-sm xl:text-base leading-[1.4]'
+                      )}
+                    >
                       {pillar.title}
                     </h3>
 

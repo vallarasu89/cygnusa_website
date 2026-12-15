@@ -76,7 +76,7 @@ export const ContactCTASection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="bg-cygnusa-ether py-16 md:py-24 relative overflow-hidden scroll-mt-24"
+      className="bg-cygnusa-ether py-20 sm:py-24 lg:py-32 relative overflow-hidden scroll-mt-24"
     >
       <div id="section-contact" className="scroll-mt-24" />
 
@@ -85,43 +85,24 @@ export const ContactCTASection: React.FC = () => {
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* Left Dark Executive Card */}
-            <div className="group lg:col-span-6 bg-gradient-to-br from-cygnusa-void via-[#0f1f44] to-cygnusa-void text-white rounded-2xl p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden border border-slate-800 shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:border-cygnusa-gold/40 hover:shadow-[0_24px_60px_-15px_rgba(245,158,11,0.18)]">
-              {/* Hover Light Sweep */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-[-60%] z-20 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
-              />
-              {/* Subtle Dot-Matrix & Ambient Glow */}
+            <div className="group lg:col-span-6 bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-void text-white rounded-2xl p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden border border-cygnusa-sky/20 shadow-2xl transition-all duration-300">
               <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-[0.08] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1px)',
-                  backgroundSize: '22px 22px',
-                }}
-              />
-              <div
-                className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cygnusa-gold/15 blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-125"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-cygnusa-sky/15 blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-125"
+                className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cygnusa-sky/10 blur-3xl pointer-events-none"
                 aria-hidden="true"
               />
 
-              <div className="space-y-5 relative z-10 text-center">
-                <SectionEyebrow align="center" variant="dark">
+              <div className="space-y-6 relative z-10 text-left">
+                <SectionEyebrow align="left" variant="dark">
                   Start a conversation
                 </SectionEyebrow>
-                <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-normal leading-[1.18]">
+                <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-tight leading-[1.2]">
                   Ready to modernize your enterprise infrastructure?
                 </h2>
-                <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-lg mx-auto">
+                <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-relaxed max-w-lg">
                   Connect with CYGNUSA&apos;s senior technology team to evaluate your infrastructure, review cloud costs, or plan an upcoming engineering sprint.
                 </p>
 
-                <ul className="space-y-2.5 pt-2">
+                <ul className="space-y-3 pt-2">
                   {[
                     'Complimentary 45-minute architecture & FinOps review',
                     'Direct access to Virtual CTO & principal cloud engineers',
@@ -129,10 +110,10 @@ export const ContactCTASection: React.FC = () => {
                   ].map((point) => (
                     <li
                       key={point}
-                      className="group flex items-center gap-3 text-xs sm:text-sm text-slate-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 hover:border-cygnusa-sky/50 rounded-xl px-4 py-3 backdrop-blur-sm transition-all duration-300 ease-out hover:translate-x-1.5 hover:shadow-lg hover:shadow-cygnusa-sky/10 cursor-default"
+                      className="flex items-center gap-3 text-xs sm:text-sm text-cygnusa-ether/90 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cygnusa-sky/40 rounded-xl px-4 py-3.5 transition-all duration-200 cursor-default"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-cygnusa-gold group-hover:text-cygnusa-sky group-hover:scale-110 transition-all duration-300 shrink-0" />
-                      <span className="transition-colors duration-300 group-hover:text-white">{point}</span>
+                      <CheckCircle2 className="w-4 h-4 text-cygnusa-sky shrink-0" />
+                      <span>{point}</span>
                     </li>
                   ))}
                 </ul>

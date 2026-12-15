@@ -127,20 +127,11 @@ export const TrustSection: React.FC = () => {
   return (
     <section
       id="trust"
-      className="bg-cygnusa-ether-slate py-16 md:py-24 relative overflow-hidden"
+      className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 relative overflow-hidden"
     >
       <div id="section-trust" className="scroll-mt-24" />
       <Container>
-        <div className="relative rounded-3xl bg-gradient-to-br from-white via-cygnusa-ether/50 to-sky-50/70 border border-cygnusa-border/90 shadow-card px-4 sm:px-8 lg:px-10 py-12 sm:py-16 overflow-hidden">
-          {/* Soft ambient corner glow */}
-          <div
-            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cygnusa-sky/10 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cygnusa-cosmic/10 blur-3xl"
-            aria-hidden="true"
-          />
+        <div className="relative">
 
           {/* Centered Headline */}
           <div className="relative z-10 max-w-3xl mx-auto text-center mb-12 space-y-3">

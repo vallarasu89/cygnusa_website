@@ -1,11 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { Button } from '@/components/common/Button';
-import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { SOLUTIONS } from '@/data/solutions';
@@ -17,16 +14,15 @@ import {
   Briefcase,
   Server,
   Sparkles,
-  CheckCircle2,
-  AlertCircle,
+  Check,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export const Solutions: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
 
   const iconMap: Record<string, React.ElementType> = {
     CloudCog,
@@ -58,9 +54,7 @@ export const Solutions: React.FC = () => {
         secondaryCta={{ label: 'Explore Underlying Services', href: '/services' }}
       />
 
-      {/* ===================================================================== */}
-      {/* 2. STICKY SOLUTION JUMP BAR (Takes over top-0 on scroll)              */}
-      {/* ===================================================================== */}
+      {/* Sticky Solution Jump Bar */}
       <SectionSubNav
         ariaLabel="Solutions navigation"
         ctaLabel="Consult Our Architects"
@@ -68,9 +62,7 @@ export const Solutions: React.FC = () => {
         items={SOLUTIONS.map((sol) => ({ id: sol.slug, label: sol.title }))}
       />
 
-      {/* ===================================================================== */}
-      {/* 3. ALTERNATING EDITORIAL SOLUTION SHOWCASES                           */}
-      {/* ===================================================================== */}
+      {/* Alternating 2-Column Zig-Zag Solution Showcases */}
       {SOLUTIONS.map((sol, idx) => {
         const Icon = iconMap[sol.iconName] || Layers;
         const isEven = idx % 2 === 0;
@@ -83,153 +75,154 @@ export const Solutions: React.FC = () => {
             key={sol.id}
             id={sol.slug}
             className={cn(
-              'py-16 md:py-24 border-b border-cygnusa-border scroll-mt-16',
-              isEven ? 'bg-white' : 'bg-cygnusa-ether/60'
+              'py-20 sm:py-24 lg:py-28 border-b border-slate-200/80 scroll-mt-16 overflow-hidden',
+              isEven ? 'bg-cygnusa-ether-slate' : 'bg-white'
             )}
           >
             <Container>
-              {/* Centered Section Header */}
-              <div className="max-w-3xl mx-auto text-center space-y-3 mb-10 lg:mb-12">
-                <SectionEyebrow align="center">
-                  0{idx + 1} · Architectural Solution
-                </SectionEyebrow>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-cygnusa-void tracking-normal">
-                  {sol.title}
-                </h2>
-                <p className="text-sm sm:text-base text-cygnusa-mist leading-relaxed font-sans">
-                  {sol.overview}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                {/* Visual Photography + Floating Benchmark Card (5 cols) */}
-                <div
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                {/* Visual Showcase Mockup (Alternates Left / Right) */}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className={cn(
-                    'lg:col-span-5 flex',
+                    'lg:col-span-6 flex justify-center',
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   )}
                 >
-                  <Reveal className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card hover:shadow-xl transition-all duration-300 group">
-                    <div className="absolute top-0 inset-x-0 z-10 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-                    <div className="aspect-[16/10] w-full overflow-hidden">
+                  {/* Layered Architectural Card Mockup */}
+                  <div className="relative w-full max-w-[460px] py-4">
+                    {/* Back Dark Photo Layer */}
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60',
+                        isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
+                      )}
+                    >
                       <img
                         src={sol.imageUrl}
-                        alt={sol.title}
+                        alt=""
                         loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                        className="w-full h-full object-cover opacity-45"
                       />
                     </div>
-                    <div className="p-5 bg-cygnusa-void text-white flex items-center justify-between gap-4 border-t border-white/10">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-cygnusa-cosmic flex items-center justify-center text-white shrink-0">
+
+                    {/* Front Elevated Solution Card */}
+                    <div
+                      className={cn(
+                        'relative z-10 w-full sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
+                        isEven ? 'ml-auto' : 'mr-auto'
+                      )}
+                    >
+                      {/* Top Gradient Header */}
+                      <div className="relative bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white px-7 pt-7 pb-8">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 font-heading block mb-2">
+                          0{idx + 1} · {sol.statHighlight.value} {sol.statHighlight.label}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-bold font-heading leading-snug pr-10">
+                          {sol.title}
+                        </h3>
+
+                        {/* Floating Circular Icon */}
+                        <div className="absolute -bottom-6 right-6 w-12 h-12 rounded-full bg-cygnusa-sky border-4 border-white text-white flex items-center justify-center shadow-lg">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <div>
-                          <span className="text-[10px] uppercase tracking-wider text-slate-400 font-heading block">
-                            Verified Benchmark
-                          </span>
-                          <span className="text-xs sm:text-sm font-semibold text-white font-sans">
-                            {sol.statHighlight.label}
-                          </span>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-gold tracking-normal shrink-0">
-                          {sol.statHighlight.value}
+                      </div>
+
+                      {/* Friction Points List Inside Card */}
+                      <div className="p-7 pt-8 space-y-4 bg-white">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-mist font-heading block">
+                          Challenges Addressed
                         </span>
+                        <ul className="space-y-3">
+                          {sol.challenges.map((c, cIdx) => (
+                            <li
+                              key={cIdx}
+                              className="flex items-start gap-3 text-xs sm:text-sm text-cygnusa-void/85 font-sans leading-relaxed"
+                            >
+                              <span className="w-2 h-2 rounded-full bg-cygnusa-sky mt-1.5 shrink-0" />
+                              <span>{c}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
-                    <span
-                      aria-hidden
-                      className="absolute bottom-0 left-0 z-20 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
-                    />
-                </Reveal>
-              </div>
+                  </div>
+                </motion.div>
 
-              {/* Friction vs Outcomes + Action Bar (7 cols) */}
-              <div
-                className={cn(
-                  'lg:col-span-7 flex flex-col justify-between space-y-6',
-                  isEven ? 'lg:order-2' : 'lg:order-1'
-                )}
-              >
-
-                {/* 2-Column Friction Points vs Business Outcomes */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-gold/50 transition-all duration-300 space-y-2.5">
-                    <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-void flex items-center gap-1.5 font-heading">
-                      <AlertCircle className="w-4 h-4 text-cygnusa-gold shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
-                      Common Friction Points
-                    </span>
-                    <ul className="space-y-2 text-xs text-cygnusa-mist font-sans leading-relaxed">
-                      {sol.challenges.map((c, cIdx) => (
-                        <li key={cIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cygnusa-gold mt-1.5 shrink-0" />
-                          <span>{c}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <span
-                      aria-hidden
-                      className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-amber-400 to-cygnusa-sky transition-all duration-500 group-hover/card:w-full"
-                    />
+                {/* Content Side (Alternates Right / Left) */}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    'lg:col-span-6 space-y-6',
+                    isEven ? 'lg:order-2' : 'lg:order-1'
+                  )}
+                >
+                  <div className="space-y-3">
+                    <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
+                      {sol.title}
+                    </h2>
+                    <div className="w-12 h-[3px] rounded-full bg-cygnusa-sky" aria-hidden="true" />
                   </div>
 
-                  <div className="group/card bg-white p-5 rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-green/50 transition-all duration-300 space-y-2.5">
-                    <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic flex items-center gap-1.5 font-heading">
-                      <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
+                  <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.75]">
+                    {sol.overview}
+                  </p>
+
+                  <div className="space-y-3 pt-1">
+                    <h3 className="text-sm font-bold font-heading text-cygnusa-void">
                       Delivered Outcomes
-                    </span>
-                    <ul className="space-y-2 text-xs text-cygnusa-void font-sans leading-relaxed">
+                    </h3>
+                    <ul className="space-y-2.5">
                       {sol.keyOutcomes.map((o, oIdx) => (
-                        <li key={oIdx} className="flex items-start gap-2 transition-transform duration-200 hover:translate-x-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-green mt-0.5 shrink-0" />
+                        <li
+                          key={oIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed"
+                        >
+                          <Check className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
                           <span>{o}</span>
                         </li>
                       ))}
                     </ul>
-                    <span
-                      aria-hidden
-                      className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover/card:w-full"
-                    />
                   </div>
-                </div>
 
-                {/* Action & Related Services Bar */}
-                <div className="pt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 border-t border-cygnusa-border/70">
-                  <Button
-                    href="/contact"
-                    variant="primary"
-                    size="md"
-                    withArrow
-                    className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
-                  >
-                    Discuss Your Architecture
-                  </Button>
+                  <div className="pt-2 flex flex-wrap items-center gap-5">
+                    <Link
+                      to="/contact"
+                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cygnusa-sky to-cygnusa-cosmic hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
+                    >
+                      <span>Discuss Your Architecture</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
+                    </Link>
 
-                  {relatedServices.length > 0 && (
-                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
-                      <span className="text-cygnusa-mist font-medium">
-                        Related Services:
-                      </span>
-                      {relatedServices.map((srv) => (
-                        <Link
-                          key={srv.id}
-                          to={`/services/${srv.slug}`}
-                          className="font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline transition-colors"
-                        >
-                          {srv.title} →
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                    {relatedServices.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                        {relatedServices.map((srv) => (
+                          <Link
+                            key={srv.id}
+                            to={`/services/${srv.slug}`}
+                            className="font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky hover:underline transition-colors"
+                          >
+                            {srv.title} →
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
               </div>
-            </div>
-          </Container>
-          </section >
+            </Container>
+          </section>
         );
       })}
 
-<ContactCTASection />
+      <ContactCTASection />
     </>
   );
 };

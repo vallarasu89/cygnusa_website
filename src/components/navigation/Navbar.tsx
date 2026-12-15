@@ -152,7 +152,9 @@ export const Navbar: React.FC = () => {
                 alt="CYGNUSA Technologies"
                 className={cn(
                   'w-auto object-contain transition-all duration-200',
-                  isScrolled ? 'h-11 sm:h-12 md:h-14' : 'h-12 sm:h-14 md:h-16'
+                  !isScrolled && location.pathname === '/'
+                    ? 'h-9 sm:h-10 md:h-11'
+                    : 'h-11 sm:h-12 md:h-14'
                 )}
               />
             </Link>
@@ -197,7 +199,11 @@ export const Navbar: React.FC = () => {
                         <ChevronDown
                           className={cn(
                             'w-3.5 h-3.5 transition-transform duration-200 shrink-0',
-                            isOpen ? 'rotate-180 text-cygnusa-sky' : 'text-slate-400 group-hover:text-cygnusa-cosmic'
+                            isOpen
+                              ? 'rotate-180 text-cygnusa-sky'
+                              : !isScrolled && location.pathname === '/'
+                                ? 'text-slate-300 group-hover:text-cygnusa-sky'
+                                : 'text-slate-400 group-hover:text-cygnusa-cosmic'
                           )}
                         />
                       )}
@@ -238,7 +244,10 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="lg:hidden p-2 text-cygnusa-void hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent"
+                className={cn(
+                  'lg:hidden p-2 hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky bg-transparent',
+                  !isScrolled && location.pathname === '/' ? 'text-white' : 'text-cygnusa-void'
+                )}
                 aria-label="Open mobile menu"
               >
                 <Menu className="w-6 h-6" />

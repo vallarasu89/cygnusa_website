@@ -72,7 +72,7 @@ export const CaseStudiesSection: React.FC = () => {
             <Reveal className="lg:col-span-6 flex">
               <Link
                 to={`/case-studies#${primaryCase.id}`}
-                className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-between p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
+                className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
               >
                 <img
                   src={CASE_STUDY_IMAGES[primaryCase.id] || primaryCase.imageUrl || CASE_STUDY_IMAGES['cs-1']}
@@ -81,17 +81,6 @@ export const CaseStudiesSection: React.FC = () => {
                   className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 group-hover:opacity-50 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/80 to-cygnusa-void/30" />
-
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
-                    {primaryCase.domain}
-                  </span>
-                  {primaryCase.metrics?.[0] && (
-                    <span className="px-3.5 py-1 rounded-full bg-cygnusa-green/20 text-emerald-300 border border-cygnusa-green/40 text-xs font-bold font-heading shadow-sm">
-                      {primaryCase.metrics[0].value} {primaryCase.metrics[0].label}
-                    </span>
-                  )}
-                </div>
 
                 <div className="relative z-10 mt-auto pt-12 space-y-4">
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-300 font-heading block">
@@ -126,9 +115,6 @@ export const CaseStudiesSection: React.FC = () => {
                       loading="lazy"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 max-w-[calc(100%-24px)] truncate px-2.5 py-1 rounded-full bg-white/95 text-cygnusa-cosmic text-[10px] font-bold font-heading shadow-xs">
-                      {cs.domain}
-                    </span>
                   </div>
 
                   <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-3 bg-white">
@@ -147,7 +133,7 @@ export const CaseStudiesSection: React.FC = () => {
                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                       {cs.metrics?.[0] ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-void">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-green shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
                           <span className="truncate">
                             {cs.metrics[0].value} {cs.metrics[0].label}
                           </span>

@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
 
 export const DeliveryProcessSection: React.FC = () => {
   return (
-    <section className="bg-cygnusa-ether-slate py-16 md:py-24">
+    <section className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32">
       <Container>
         <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-2.5">
           <SectionEyebrow>How We Deliver</SectionEyebrow>
