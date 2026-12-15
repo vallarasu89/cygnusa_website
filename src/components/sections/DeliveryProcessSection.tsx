@@ -32,11 +32,11 @@ const PROCESS_STEPS = [
 
 export const DeliveryProcessSection: React.FC = () => {
   return (
-    <section className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-cygnusa-border">
+    <section className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-slate-100">
       <Container>
         <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-2.5">
           <SectionEyebrow>How We Deliver</SectionEyebrow>
-          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
             From assessment to 24/7 autonomous operations
           </h2>
         </Reveal>

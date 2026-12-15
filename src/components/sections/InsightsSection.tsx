@@ -27,13 +27,13 @@ export const InsightsSection: React.FC = () => {
   ).slice(0, 3);
 
   return (
-    <section id="insights" className="bg-white py-20 md:py-28 border-b border-cygnusa-border scroll-mt-24 relative">
+    <section id="insights" className="bg-white py-20 md:py-28 border-b border-slate-100 scroll-mt-24 relative">
       <div id="section-insights" className="scroll-mt-24" />
       <Container>
         {/* Centered Heading: "This just in" */}
         <div className="max-w-3xl mx-auto text-center space-y-2 mb-14">
           <SectionEyebrow>NEWS, UPDATES &amp; INSIGHTS</SectionEyebrow>
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-normal">
             This just in
           </h2>
         </div>
@@ -78,7 +78,7 @@ export const InsightsSection: React.FC = () => {
                       {item.tags[0] || 'Strategic IT'}
                     </span>
 
-                    <h3 className="text-base font-bold font-heading text-cygnusa-void hover:text-cygnusa-sky transition-colors leading-snug">
+                    <h3 className="text-base font-bold font-heading text-cygnusa-void hover:text-cygnusa-sky transition-colors leading-[1.65]">
                       <Link to={`/insights/${item.slug}`}>{item.title}</Link>
                     </h3>
 

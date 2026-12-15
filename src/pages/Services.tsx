@@ -4,6 +4,7 @@ import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { PageBanner } from '@/components/common/PageBanner';
 import { SERVICES } from '@/data/services';
 import {
   Compass,
@@ -94,30 +95,22 @@ export const Services: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Services' }]} />
 
-      {/* Hero Header (60% Ether White Neutral Canvas) */}
-      <section className="bg-gradient-to-b from-cygnusa-ether via-white to-white py-16 md:py-24 border-b border-cygnusa-border relative overflow-hidden">
-        <div
-          className="absolute -top-24 right-0 w-96 h-96 bg-cygnusa-sky/10 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
+      <PageBanner
+        eyebrow="Enterprise Service Practices"
+        title="Enterprise Technology"
+        highlight="Engineered to Scale."
+        description="We deliver structured technology consulting, modern software engineering, and 24/7 managed infrastructure operations tailored to fast-growth SMBs and established enterprises worldwide."
+        image="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="CYGNUSA Enterprise Technology Services"
+        primaryCta={{ label: 'Book a Consultation', href: '/contact' }}
+        secondaryCta={{ label: 'Explore Solutions', href: '/solutions' }}
+      />
 
-        <Container className="relative z-10">
-          <div className="max-w-4xl space-y-5">
-            <SectionEyebrow align="left">
-              Enterprise Service Practices
-            </SectionEyebrow>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading text-cygnusa-void tracking-tight leading-[1.12]">
-              Enterprise Technology <br />
-              <span className="text-cygnusa-sky">Engineered to Scale</span>
-            </h1>
-            <p className="text-base sm:text-lg text-cygnusa-mist font-sans leading-relaxed max-w-3xl">
-              We deliver structured technology consulting, modern software engineering, and 24/7 managed infrastructure operations tailored to fast-growth SMBs and established enterprises worldwide.
-            </p>
-          </div>
-
-          {/* Key Value Strip with Meaningful Multi-Brand Colour Distribution */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-200">
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+      <section className="bg-cygnusa-ether/60 py-10 border-b border-cygnusa-border">
+        <Container>
+          {/* Key Value Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green shadow-sm shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -127,7 +120,7 @@ export const Services: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-cygnusa-cosmic shadow-sm shrink-0">
                 <Zap className="w-5 h-5" />
               </div>
@@ -137,7 +130,7 @@ export const Services: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-cygnusa-sky shadow-sm shrink-0">
                 <Server className="w-5 h-5" />
               </div>
@@ -147,7 +140,7 @@ export const Services: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-cygnusa-violet shadow-sm shrink-0">
                 <Layers className="w-5 h-5" />
               </div>
@@ -161,7 +154,7 @@ export const Services: React.FC = () => {
       </section>
 
       {/* Services Showcase Feed */}
-      <section className="bg-slate-50/70 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
@@ -171,11 +164,10 @@ export const Services: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-md text-xs font-semibold font-heading transition-all ${
-                    activeCategory === cat
-                      ? 'bg-cygnusa-sky text-white shadow-sm'
-                      : 'bg-white border border-cygnusa-border text-cygnusa-void hover:bg-slate-100'
-                  }`}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all ${activeCategory === cat
+                    ? 'bg-cygnusa-sky text-white shadow-sm'
+                    : 'bg-white border border-cygnusa-border text-cygnusa-void hover:bg-slate-100'
+                    }`}
                 >
                   {cat}
                 </button>
@@ -198,14 +190,13 @@ export const Services: React.FC = () => {
                 <div
                   key={service.id}
                   id={service.slug}
-                  className="bg-white border border-cygnusa-border rounded-xl shadow-card overflow-hidden hover:border-cygnusa-sky/60 hover:shadow-lg transition-all duration-300 group scroll-mt-28"
+                  className="bg-white border border-cygnusa-border rounded-2xl shadow-card overflow-hidden hover:border-cygnusa-sky/60 hover:shadow-lg transition-all duration-300 group scroll-mt-28"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                     {/* Visual Media Column (5 cols) */}
                     <div
-                      className={`lg:col-span-5 relative overflow-hidden bg-slate-900 min-h-[260px] lg:min-h-full ${
-                        isEven ? 'lg:order-last' : ''
-                      }`}
+                      className={`lg:col-span-5 relative overflow-hidden bg-slate-900 min-h-[260px] lg:min-h-full ${isEven ? 'lg:order-last' : ''
+                        }`}
                     >
                       <img
                         src={service.imageUrl}
@@ -319,7 +310,7 @@ export const Services: React.FC = () => {
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
               // ENGAGEMENT ARCHITECTURE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-normal">
               The Advise-Build-Run Lifecycle
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
@@ -329,7 +320,7 @@ export const Services: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Step 1 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
               <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
                 01
               </span>
@@ -352,7 +343,7 @@ export const Services: React.FC = () => {
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
               <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
                 02
               </span>
@@ -375,7 +366,7 @@ export const Services: React.FC = () => {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
               <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
                 03
               </span>

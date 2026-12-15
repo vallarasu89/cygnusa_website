@@ -5,6 +5,7 @@ import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { PageBanner } from '@/components/common/PageBanner';
 import { Button } from '@/components/common/Button';
 import { INDUSTRIES } from '@/data/industries';
 import {
@@ -58,87 +59,16 @@ export const Industries: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. ENTERPRISE HERO (Void Black + Cosmic Deep + Solar Gold)            */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-void text-white py-12 sm:py-14 md:py-20 border-b border-slate-800">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5 text-center">
-              <SectionEyebrow align="center" variant="dark">
-                Vertical Specialization
-              </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.25]">
-                Technology Tailored Across Industries
-              </h1>
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
-                We engineer mission-critical solutions addressing strict regulatory mandates, explosive-safety standards, and specialized operational workflows across global commercial verticals.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="lg"
-                  withArrow
-                  className="w-full sm:w-auto justify-center bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
-                >
-                  Book a Free Consultation
-                </Button>
-                <Button
-                  href="/case-studies"
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto justify-center border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
-                >
-                  View Client Outcomes
-                </Button>
-              </div>
-            </div>
-
-            {/* Right: 6 Industry Executive Index */}
-            <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-b from-[#0f1d3d] to-cygnusa-void border border-white/15 border-t-2 border-t-cygnusa-gold rounded-2xl p-6 shadow-2xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cygnusa-gold font-heading">
-                  6 Specialized Verticals
-                </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 bg-white/[0.06] px-2 py-0.5 rounded">
-                  Index
-                </span>
-              </div>
-
-              <div className="divide-y divide-white/[0.08]">
-                {INDUSTRIES.map((ind, idx) => {
-                  const Icon = iconMap[ind.slug] || Building;
-                  const metric = ind.metrics[0];
-                  return (
-                    <Link
-                      key={ind.id}
-                      to={`/industries/${ind.slug}`}
-                      className="group flex items-center justify-between gap-3 py-3 px-2.5 -mx-2.5 rounded-lg border-l-2 border-l-transparent hover:border-l-cygnusa-gold hover:bg-white/[0.05] transition-all duration-200"
-                    >
-                      <span className="flex items-center gap-3 min-w-0">
-                        <span className="text-[11px] font-bold font-heading text-slate-500 group-hover:text-cygnusa-gold transition-colors w-5 shrink-0">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <Icon className="w-4 h-4 text-cygnusa-sky group-hover:text-cygnusa-gold shrink-0 transition-colors" />
-                        <span className="text-xs sm:text-sm font-medium text-slate-200 group-hover:text-white truncate">
-                          {ind.title}
-                        </span>
-                      </span>
-
-                      <span className="flex items-center gap-2 shrink-0">
-                        {metric && (
-                          <span className="hidden sm:inline-block text-[10px] font-semibold text-cygnusa-gold/90 bg-cygnusa-gold/10 px-2 py-0.5 rounded">
-                            {metric.value}
-                          </span>
-                        )}
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cygnusa-gold group-hover:translate-x-1 transition-all duration-200" />
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Vertical Specialization"
+        title="Technology Tailored"
+        highlight="Across Industries."
+        description="We engineer mission-critical solutions addressing strict regulatory mandates, explosive-safety standards, and specialized operational workflows across global commercial verticals."
+        image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="CYGNUSA Global Industries"
+        primaryCta={{ label: 'Book a Free Consultation', href: '/contact' }}
+        secondaryCta={{ label: 'View Client Outcomes', href: '/case-studies' }}
+      />
 
       {/* ===================================================================== */}
       {/* 2. INDUSTRIES 3-COLUMN EDITORIAL GRID (Ether White)                   */}

@@ -16,7 +16,7 @@ export const FeaturedReportSection: React.FC = () => {
               Special Executive Research Report
             </SectionEyebrow>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold font-heading text-white tracking-tight leading-[1.16]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold font-heading text-white tracking-normal leading-[1.16]">
               The Rise of the Virtual CTO &amp; Unified Cloud Architecture for Mid-Market Enterprises
             </h2>
 
@@ -80,7 +80,7 @@ export const FeaturedReportSection: React.FC = () => {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block">
                     CYGNUSA Research · 24 Pages
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-[1.65]">
                     The Modern Cloud &amp; Virtual CTO Blueprint
                   </h3>
                   <p className="text-xs text-cygnusa-mist font-sans leading-relaxed">

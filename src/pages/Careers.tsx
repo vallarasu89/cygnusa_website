@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
+import { PageBanner } from '@/components/common/PageBanner';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 
 const CULTURE_VALUES = [
@@ -28,23 +29,18 @@ export const Careers: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Careers' }]} />
 
-      <section className="bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800">
-        <Container>
-          <Reveal className="max-w-3xl space-y-4">
-            <SectionEyebrow align="left" variant="dark">
-              Careers at CYGNUSA
-            </SectionEyebrow>
-            <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
-              Join the team building what&apos;s next.
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
-              Our culture is built on communicating honestly, staying young and agile, giving, guiding, and growing our people, never compromising on quality, unlearning and relearning, being socially responsible, and always striving for excellence.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Careers at CYGNUSA"
+        title="Join the team"
+        highlight="building what's next."
+        description="Our culture is built on communicating honestly, staying young and agile, giving, guiding, and growing our people, never compromising on quality, unlearning and relearning, being socially responsible, and always striving for excellence."
+        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="CYGNUSA Engineering Culture"
+        primaryCta={{ label: 'Get in Touch', href: '/contact' }}
+        secondaryCta={{ label: 'About CYGNUSA', href: '/about' }}
+      />
 
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
         <Container className="space-y-12">
           <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CULTURE_VALUES.map((val, idx) => (

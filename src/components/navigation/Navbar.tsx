@@ -126,9 +126,9 @@ export const Navbar: React.FC = () => {
           'z-40 w-full transition-all duration-200 bg-white border-b border-cygnusa-border',
           location.pathname === '/'
             ? cn(
-                'fixed top-0 left-0 right-0',
-                isScrolled ? 'shadow-sm' : 'shadow-subtle'
-              )
+              'fixed top-0 left-0 right-0',
+              isScrolled ? 'shadow-sm' : 'shadow-subtle'
+            )
             : 'sticky top-0 shadow-subtle',
           hideForSubNav && '-translate-y-full opacity-0 pointer-events-none'
         )}
@@ -182,9 +182,9 @@ export const Navbar: React.FC = () => {
                       aria-haspopup={hasSubNav}
                       aria-controls={hasSubNav ? `mega-menu-${item.id}` : undefined}
                       className={cn(
-                        'group flex items-center gap-1 px-2.5 xl:px-3 py-2 text-xs md:text-sm font-semibold font-heading tracking-tight whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-full bg-transparent',
+                        'group flex items-center gap-1 px-2.5 xl:px-3 py-2 text-xs md:text-sm font-semibold font-sans tracking-normal whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40 rounded-full bg-transparent',
                         isActive
-                          ? 'text-cygnusa-cosmic font-bold'
+                          ? 'text-cygnusa-cosmic font-semibold'
                           : 'text-cygnusa-void hover:text-cygnusa-cosmic'
                       )}
                     >
@@ -198,14 +198,6 @@ export const Navbar: React.FC = () => {
                         />
                       )}
                     </Link>
-
-                    {/* Active Bottom Highlight Bar */}
-                    {isActive && (
-                      <span
-                        className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-cygnusa-sky pointer-events-none"
-                        aria-hidden="true"
-                      />
-                    )}
                   </div>
                 );
               })}

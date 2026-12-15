@@ -1,7 +1,6 @@
-import React, { useEffect, lazy } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { MotionConfig } from 'framer-motion';
 import { MainLayout } from '@/components/layout/MainLayout';
 
 import { scrollToTargetElement } from '@/lib/scrollUtils';
@@ -33,7 +32,6 @@ const Partners = lazyNamed(() => import('@/pages/Partners'), 'Partners');
 const Products = lazyNamed(() => import('@/pages/Products'), 'Products');
 const ProductDetail = lazyNamed(() => import('@/pages/ProductDetail'), 'ProductDetail');
 const Careers = lazyNamed(() => import('@/pages/Careers'), 'Careers');
-const ProjectEstimator = lazyNamed(() => import('@/pages/ProjectEstimator'), 'ProjectEstimator');
 const Contact = lazyNamed(() => import('@/pages/Contact'), 'Contact');
 const PrivacyPolicy = lazyNamed(() => import('@/pages/PrivacyPolicy'), 'PrivacyPolicy');
 const Terms = lazyNamed(() => import('@/pages/Terms'), 'Terms');
@@ -64,7 +62,14 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <ScrollToTop />
         <MainLayout>
-          <Routes>
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] flex items-center justify-center text-sm text-cygnusa-mist">
+                Loading...
+              </div>
+            }
+          >
+            <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
@@ -87,7 +92,8 @@ export const App: React.FC = () => {
             <Route path="/thought_leadership" element={<Navigate to="/insights" replace />} />
             <Route path="/thought_leadership/*" element={<Navigate to="/insights" replace />} />
             <Route path="*" element={<NotFound />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </MainLayout>
       </BrowserRouter>
     </HelmetProvider>

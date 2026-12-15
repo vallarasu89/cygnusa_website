@@ -25,7 +25,7 @@ export const SolutionsSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+    <section className="bg-white py-16 md:py-24 border-b border-slate-100">
       <Container>
         <SectionHeading
           overline="Strategic Solutions"

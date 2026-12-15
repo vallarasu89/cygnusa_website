@@ -137,7 +137,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
   return (
     <section
       id="solutions"
-      className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-cygnusa-border scroll-mt-24 relative"
+      className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-slate-100 scroll-mt-24 relative"
     >
       <div id="section-solutions" className="scroll-mt-24" />
       <Container className="space-y-10">
@@ -145,7 +145,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2.5">
             <SectionEyebrow align="left">We build customer-first</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
               Your challenges drive our solutions
             </h2>
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
@@ -190,7 +190,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
                     {item.quoteAuthor}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void leading-[1.65]">
                     {item.title}
                   </h3>
                   <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-3">

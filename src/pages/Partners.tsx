@@ -119,11 +119,11 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. SPLIT 50/50 LIGHT EDITORIAL HERO                                   */}
       {/* ===================================================================== */}
-      <section className="bg-white border-b border-cygnusa-border">
-        <Container className="py-8 md:py-12">
+      <section className="relative bg-gradient-to-br from-white via-cygnusa-ether/40 to-white border-b border-cygnusa-border overflow-hidden">
+        <Container className="py-12 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="rounded-xl overflow-hidden border border-cygnusa-border bg-cygnusa-void aspect-[16/11] shadow-card">
+              <div className="rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void aspect-[16/11] shadow-card">
                 <img
                   src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
                   alt="CYGNUSA Global Technology Partner Ecosystem"
@@ -133,14 +133,14 @@ export const Partners: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 text-center space-y-5 px-2 sm:px-6">
-              <SectionEyebrow align="center">
+            <div className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
+              <SectionEyebrow align="left">
                 Technology Ecosystem
               </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.3]">
-                Two Strengths. One Solution.
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.4]">
+                Two Strengths. <span className="text-cygnusa-sky">One Solution.</span>
               </h1>
-              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
+              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl">
                 CYGNUSA partners with global cloud, cybersecurity, and enterprise hardware leaders to deliver certified architectures, volume pricing, and single-point accountability.
               </p>
               <div className="pt-2">
@@ -149,7 +149,7 @@ export const Partners: React.FC = () => {
                   variant="primary"
                   size="lg"
                   withArrow
-                  className="rounded-[5px] bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-semibold shadow-sm"
+                  className="bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-semibold shadow-sm"
                 >
                   Partner With Us
                 </Button>
@@ -165,7 +165,7 @@ export const Partners: React.FC = () => {
       <section className="bg-white py-16 md:py-20 border-b border-cygnusa-border">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal leading-snug">
               CYGNUSA + Global Cloud, Security &amp; Hardware Leaders deliver resilient performance and scale.
             </h2>
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
@@ -194,7 +194,7 @@ export const Partners: React.FC = () => {
             ].map((pillar) => (
               <div
                 key={pillar.num}
-                className="group relative bg-cygnusa-ether/50 border border-cygnusa-border rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-card hover:border-cygnusa-sky/50 flex items-center gap-4"
+                className="group relative bg-cygnusa-ether/50 border border-cygnusa-border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-card hover:border-cygnusa-sky/50 flex items-center gap-4"
               >
                 <div className="shrink-0 w-10 h-10 rounded-lg bg-cygnusa-void text-cygnusa-gold font-heading font-bold text-xs flex items-center justify-center shadow-sm group-hover:bg-cygnusa-sky group-hover:text-white transition-colors duration-300">
                   {pillar.num}
@@ -217,7 +217,7 @@ export const Partners: React.FC = () => {
           {/* Centered Section Heading */}
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <SectionEyebrow align="center">Ecosystem Value</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
               Clear, tangible benefits of our joint solutions
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
@@ -249,7 +249,7 @@ export const Partners: React.FC = () => {
                     className="pointer-events-none absolute inset-y-0 left-[-60%] w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
                   />
                   <div className="relative flex flex-1 flex-col space-y-3">
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-base font-bold font-heading text-cygnusa-void transition-colors duration-300 group-hover:text-cygnusa-cosmic">
@@ -277,7 +277,7 @@ export const Partners: React.FC = () => {
         <Container className="space-y-16">
           <div className="max-w-2xl mx-auto text-center space-y-3">
             <SectionEyebrow>What We Offer</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
               Solutions that help organizations simplify complexity, secure operations, and reduce risk
             </h2>
           </div>
@@ -352,7 +352,7 @@ export const Partners: React.FC = () => {
               variant="primary"
               size="lg"
               withArrow
-              className="rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shrink-0"
+              className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shrink-0"
             >
               Request Partner Quote
             </Button>
@@ -367,7 +367,7 @@ export const Partners: React.FC = () => {
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-4">
             <SectionEyebrow variant="dark">Resources</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
               Partner Frameworks &amp; Insights
             </h2>
 
@@ -382,7 +382,7 @@ export const Partners: React.FC = () => {
                   type="button"
                   onClick={() => setResourceFilter(tab.id as typeof resourceFilter)}
                   className={cn(
-                    'px-3 sm:px-4 py-1.5 rounded-[5px] text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer',
+                    'px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer',
                     resourceFilter === tab.id
                       ? 'bg-cygnusa-gold text-cygnusa-void'
                       : 'bg-white/10 text-slate-200 hover:bg-white/20'

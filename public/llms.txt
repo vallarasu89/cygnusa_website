@@ -1,0 +1,29 @@
+# CYGNUSA Technologies
+
+> CYGNUSA Technologies is a 6th Generation IT services and consulting firm helping Small & Medium Businesses and enterprises build, modernize, secure, and scale their technology ecosystem.
+
+## Core Pages
+
+- [Home](https://www.cygnusa.in/): Unified technology, global security, and AI innovation.
+- [About Us](https://www.cygnusa.in/about): 25+ years of leadership experience, global delivery model, and ISO certifications (ISO/IEC 27001:2022, ISO 20000-1:2018, ISO 9001:2015).
+- [Services](https://www.cygnusa.in/services): End-to-end technology advisory, engineering, managed IT, and procurement.
+- [Solutions](https://www.cygnusa.in/solutions): Cloud & infrastructure, application modernization, data & analytics, and AI automation.
+- [Industries](https://www.cygnusa.in/industries): Manufacturing & Automotive, EV & FuelTech, Aviation, EdTech, Government, FinTech, Technology, and Customer Experience.
+- [Case Studies](https://www.cygnusa.in/case-studies): Proven enterprise deployments across global industries.
+- [Insights](https://www.cygnusa.in/insights): Thought leadership, tools, and engineering templates.
+- [Partners](https://www.cygnusa.in/partners): Technology partnerships and authorized software/hardware reseller brands.
+- [Products](https://www.cygnusa.in/products): HYPERSTOCK, HYPER4MANCE, HYPER-LX, and Flipintro.
+- [Careers](https://www.cygnusa.in/careers): Join the team building what's next.
+- [Contact](https://www.cygnusa.in/contact): +91-98840-81174 | sales@cygnusa.in
+
+## Services
+
+- [Virtual CTO & Strategic Advisory](https://www.cygnusa.in/services/virtual-cto): Fractional CTO leadership, technology roadmaps, and vendor governance.
+- [Managed IT & Cloud Services](https://www.cygnusa.in/services/managed-it-cloud): 24/7 NOC, cloud operations, backup, DR, and SLA-driven support.
+- [Security & Compliance](https://www.cygnusa.in/services/security-compliance): EDR, anti-ransomware, policy enforcement, and ISO compliance readiness.
+- [Software & Product Engineering](https://www.cygnusa.in/services/software-engineering): Web, mobile, enterprise platforms, MVPs, and modernization.
+- [AI Integration & Automation](https://www.cygnusa.in/services/ai-automation): AI wrappers, API integrations, workflow automation, and chatbots/agents.
+- [Staff Augmentation](https://www.cygnusa.in/services/staff-augmentation): On-demand remote, hybrid, and offshore engineering talent.
+- [Offshore Capability Development Center](https://www.cygnusa.in/services/offshore-development-center): Dedicated offshore tech teams built for scale.
+- [Software Reseller](https://www.cygnusa.in/services/software-reseller): Authorized reseller for Microsoft, Google, Sophos, Microsoft Azure, Adobe, Zoho, and AWS.
+- [Hardware Reseller](https://www.cygnusa.in/services/hardware-reseller): Enterprise sourcing for HP, Lenovo, Matica, TP-Link, Zebra, Redington, and Ingram Micro.

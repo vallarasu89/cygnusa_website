@@ -31,7 +31,7 @@ export const HeroSection: React.FC = () => {
             Enterprise Technology &amp; Cloud Infrastructure
           </SectionEyebrow>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-bold font-heading tracking-tight leading-[1.08] text-white">
+          <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-bold font-heading tracking-normal leading-[1.65] text-white">
             Building the foundation for{' '}
             <span className="text-cygnusa-sky">what&apos;s next</span>
           </h1>

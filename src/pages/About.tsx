@@ -14,30 +14,11 @@ import {
 import { TeamLanyardSection } from '@/components/sections/TeamLanyardSection';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { cn } from '@/lib/utils';
 
 export const About: React.FC = () => {
-  const subNavSentinelRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  // Hand off top bar to sticky sub-nav when scrolled past the hero
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!subNavSentinelRef.current) return;
-      const rect = subNavSentinelRef.current.getBoundingClientRect();
-      window.dispatchEvent(
-        new CustomEvent('cygnusa:subnav-sticky', { detail: rect.top <= 0 })
-      );
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.dispatchEvent(
-        new CustomEvent('cygnusa:subnav-sticky', { detail: false })
-      );
-    };
-  }, []);
 
   const acronymValues = [
     {
@@ -180,7 +161,7 @@ export const About: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Editorial Visual (6 cols) */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-xl overflow-hidden border border-cygnusa-border bg-cygnusa-ether aspect-[4/3] lg:aspect-[16/12] shadow-card">
+              <div className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-ether aspect-[4/3] lg:aspect-[16/12] shadow-card">
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
                   alt="CYGNUSA Engineering Leadership Team"
@@ -196,7 +177,7 @@ export const About: React.FC = () => {
                 About CYGNUSA Technologies
               </SectionEyebrow>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 Strategic Technology Partner.{' '}
                 <span className="text-cygnusa-sky">Not Just a Vendor.</span>
               </h1>
@@ -232,41 +213,18 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. STICKY SECTION SUB-NAVIGATION BAR                                  */}
       {/* ===================================================================== */}
-      <div ref={subNavSentinelRef} className="h-0" aria-hidden="true" />
-      <nav
-        aria-label="About page sections"
-        className="sticky top-0 z-50 bg-white border-b border-cygnusa-border shadow-subtle"
-      >
-        <Container>
-          <div className="flex items-center justify-between gap-4 py-3 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium font-sans text-cygnusa-mist whitespace-nowrap">
-              <a href="#global" className="hover:text-cygnusa-sky transition-colors">
-                Our Story
-              </a>
-              <a href="#operating-model" className="hover:text-cygnusa-sky transition-colors">
-                Advise–Build–Run
-              </a>
-              <a href="#values" className="hover:text-cygnusa-sky transition-colors">
-                Guiding Values
-              </a>
-              <a href="#impact" className="hover:text-cygnusa-sky transition-colors">
-                Impact &amp; Metrics
-              </a>
-              <a href="#certifications" className="hover:text-cygnusa-sky transition-colors">
-                Certifications
-              </a>
-            </div>
-
-            <Link
-              to="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-cygnusa-void hover:bg-cygnusa-cosmic text-white text-xs font-semibold transition-colors shrink-0"
-            >
-              <span>Consult Our Team</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </Container>
-      </nav>
+      <SectionSubNav
+        ariaLabel="About page sections"
+        ctaLabel="Consult Our Team"
+        ctaHref="/contact"
+        items={[
+          { id: 'global', label: 'Our Story' },
+          { id: 'operating-model', label: 'Advise–Build–Run' },
+          { id: 'values', label: 'Guiding Values' },
+          { id: 'impact', label: 'Impact & Metrics' },
+          { id: 'certifications', label: 'Certifications' },
+        ]}
+      />
 
       {/* ===================================================================== */}
       {/* 3. ALTERNATING EDITORIAL ROWS: STORY & GLOBAL FOOTPRINT (on White)    */}
@@ -290,7 +248,7 @@ export const About: React.FC = () => {
               <SectionEyebrow align="left">
                 Founding Vision &amp; Purpose
               </SectionEyebrow>
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.25]">
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
                 Bridging strategic advisory with technical execution
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
@@ -315,7 +273,7 @@ export const About: React.FC = () => {
               <SectionEyebrow align="left">
                 Global Delivery Footprint
               </SectionEyebrow>
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.25]">
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
                 Chennai Global HQ &amp; IIT Guwahati R&amp;D Hub
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
@@ -357,7 +315,7 @@ export const About: React.FC = () => {
         <Container>
           <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
             <SectionEyebrow variant="dark">Operating Methodology</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
               The Advise — Build — Run Framework
             </h2>
             <p className="text-sm text-slate-300 font-sans">
@@ -438,7 +396,7 @@ export const About: React.FC = () => {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <SectionEyebrow align="left">Guiding Principles</SectionEyebrow>
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 The CYGNUSA Guiding Values
               </h2>
               <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
@@ -472,7 +430,7 @@ export const About: React.FC = () => {
                   className="pointer-events-none absolute inset-y-0 left-[-60%] w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
                 />
                 <div className="relative flex flex-1 flex-col space-y-3">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white font-heading font-bold text-base flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cygnusa-cosmic to-cygnusa-sky text-white font-heading font-bold text-base flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     {val.letter}
                   </div>
                   <h3 className="text-sm sm:text-base font-bold font-heading text-cygnusa-void leading-snug transition-colors duration-300 group-hover:text-cygnusa-cosmic">
@@ -504,7 +462,7 @@ export const About: React.FC = () => {
         <Container className="space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-5">
-              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 Innovating with Technology, Delivering with Strategy
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
@@ -540,9 +498,9 @@ export const About: React.FC = () => {
             {companyStats.map((stat, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle relative overflow-hidden"
+                className="bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle relative overflow-hidden"
               >
-                <span className="block text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+                <span className="block text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
                   {stat.value}
                 </span>
                 <p className="text-xs sm:text-sm text-cygnusa-mist font-sans mt-2">
@@ -574,7 +532,7 @@ export const About: React.FC = () => {
             <SectionEyebrow variant="dark">
               Accredited Standards &amp; Governance
             </SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
               Certified Enterprise Quality &amp; Security
             </h2>
             <p className="text-sm text-slate-300 font-sans">
@@ -586,7 +544,7 @@ export const About: React.FC = () => {
             {certifications.map((cert, idx) => (
               <div
                 key={idx}
-                className="bg-white text-cygnusa-void rounded-xl p-6 shadow-lg flex flex-col justify-between space-y-4"
+                className="bg-white text-cygnusa-void rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-4"
               >
                 <div>
                   <div className="w-10 h-10 rounded-[5px] bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green mb-4">

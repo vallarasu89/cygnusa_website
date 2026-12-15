@@ -3,6 +3,7 @@ import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { PageBanner } from '@/components/common/PageBanner';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Mail, Phone, Clock, ShieldCheck, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -21,39 +22,16 @@ export const Contact: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. ENTERPRISE HERO (Void Black + Cosmic Deep + Solar Gold)            */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-void text-white py-14 md:py-20 border-b border-slate-800">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <SectionEyebrow align="left" variant="dark">
-                Direct Access to Leadership
-              </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold font-heading text-white tracking-tight leading-[1.14]">
-                Connect with Our Technical Team
-              </h1>
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
-                Whether you are evaluating a Virtual CTO engagement, planning a cloud modernization sprint, or seeking audit-grade security compliance, our senior partners are ready to assist.
-              </p>
-            </div>
-
-            {/* Right Assurance Strip */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
-              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
-                <span className="text-xs text-slate-300 font-sans">Partner Response SLA</span>
-                <span className="text-sm font-bold font-heading text-cygnusa-gold">&lt; 1 Business Day</span>
-              </div>
-              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
-                <span className="text-xs text-slate-300 font-sans">Confidentiality</span>
-                <span className="text-sm font-bold font-heading text-white">Mutual NDA Ready</span>
-              </div>
-              <div className="bg-cygnusa-cosmic/30 border border-white/15 rounded-xl p-4 flex items-center justify-between">
-                <span className="text-xs text-slate-300 font-sans">Managed Operations</span>
-                <span className="text-sm font-bold font-heading text-cygnusa-sky">24/7/365 NOC</span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Direct Access to Leadership"
+        title="Connect with Our"
+        highlight="Technical Team"
+        description="Whether you are evaluating a Virtual CTO engagement, planning a cloud modernization sprint, or seeking audit-grade security compliance, our senior partners are ready to assist."
+        image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="CYGNUSA Technical Leadership Consultation"
+        primaryCta={{ label: 'Explore Services', href: '/services' }}
+        secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
+      />
 
       {/* ===================================================================== */}
       {/* 2. MAIN CONTACT GRID (Ether White Canvas)                             */}
@@ -142,14 +120,14 @@ export const Contact: React.FC = () => {
                       href="https://wa.me/919884081174"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp Direct
                     </a>
                     <Link
                       to="/estimate"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[5px] bg-cygnusa-ether border border-cygnusa-border hover:border-cygnusa-sky text-cygnusa-cosmic text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cygnusa-ether border border-cygnusa-border hover:border-cygnusa-sky text-cygnusa-cosmic text-xs font-semibold transition-colors"
                     >
                       Project Estimator
                       <ArrowRight className="w-3.5 h-3.5" />

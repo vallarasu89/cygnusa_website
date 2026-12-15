@@ -36,7 +36,7 @@ export const CaseStudiesSection: React.FC = () => {
   return (
     <section
       id="case-studies"
-      className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24 relative"
+      className="bg-white py-16 md:py-24 border-b border-slate-100 scroll-mt-24 relative"
     >
       <div id="section-case-studies" className="scroll-mt-24" />
       <Container>
@@ -46,7 +46,7 @@ export const CaseStudiesSection: React.FC = () => {
             <SectionEyebrow align="left">
               Interactive Project Showcase
             </SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
               Case Studies &amp; Delivery Highlights
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
@@ -97,7 +97,7 @@ export const CaseStudiesSection: React.FC = () => {
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-300 font-heading block">
                     {primaryCase.client}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-snug">
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.65]">
                     {primaryCase.title}
                   </h3>
                   <p className="text-sm text-slate-200 font-sans leading-relaxed line-clamp-3">
@@ -136,7 +136,7 @@ export const CaseStudiesSection: React.FC = () => {
                       <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
                         {cs.client}
                       </span>
-                      <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-snug">
+                      <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-[1.65]">
                         {cs.title}
                       </h3>
                       <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-2">

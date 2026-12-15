@@ -104,7 +104,7 @@ export const ProjectEstimator: React.FC = () => {
             <SectionEyebrow align="left" variant="dark">
               Request for Quotation (RFQ)
             </SectionEyebrow>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading tracking-normal leading-[1.65]">
               Project Scope &amp; Quotation Builder
             </h1>
             <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
@@ -120,7 +120,7 @@ export const ProjectEstimator: React.FC = () => {
             {/* Left Configurator (8 cols) */}
             <form onSubmit={handleSubmit} className="lg:col-span-8 space-y-6">
               {/* 1. Project Type */}
-              <div className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
+              <div className="bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
                 <h2 className="text-base font-bold font-heading text-cygnusa-void flex items-center gap-2">
                   <Layers className="w-4 h-4 text-cygnusa-sky" />
                   1. Select Project Type
@@ -148,7 +148,7 @@ export const ProjectEstimator: React.FC = () => {
               </div>
 
               {/* 2. Required Features */}
-              <div className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
+              <div className="bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
                 <h2 className="text-base font-bold font-heading text-cygnusa-void flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-cygnusa-sky" />
                   2. Required Capabilities &amp; Modules
@@ -182,7 +182,7 @@ export const ProjectEstimator: React.FC = () => {
               </div>
 
               {/* 3. Complexity & Timeline */}
-              <div className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle space-y-5">
+              <div className="bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle space-y-5">
                 <h2 className="text-base font-bold font-heading text-cygnusa-void flex items-center gap-2">
                   <Clock className="w-4 h-4 text-cygnusa-sky" />
                   3. Complexity &amp; Target Timeline
@@ -228,7 +228,7 @@ export const ProjectEstimator: React.FC = () => {
               </div>
 
               {/* 4. Contact Details */}
-              <div className="bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
+              <div className="bg-white rounded-2xl border border-cygnusa-border p-6 shadow-subtle space-y-4">
                 <h2 className="text-base font-bold font-heading text-cygnusa-void">
                   4. Your Contact Details
                 </h2>
@@ -318,7 +318,7 @@ export const ProjectEstimator: React.FC = () => {
             </form>
 
             {/* Right Live Scope Summary (4 cols) */}
-            <aside className="lg:col-span-4 bg-white rounded-xl border border-cygnusa-border p-6 shadow-card sticky top-24 space-y-5">
+            <aside className="lg:col-span-4 bg-white rounded-2xl border border-cygnusa-border p-6 shadow-card sticky top-24 space-y-5">
               <div className="border-b border-cygnusa-border pb-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading">
                   Live Scope Summary

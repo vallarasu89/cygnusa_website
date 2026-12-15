@@ -18,7 +18,7 @@ export const Terms: React.FC = () => {
       <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
         <Container className="max-w-3xl space-y-6">
           <Reveal className="space-y-4">
-            <h1 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-normal">
               Terms of Service
             </h1>
             {/* TODO(content): Replace draft notice with approved legal Terms of Service */}

@@ -16,7 +16,7 @@ export const CareersCTASection: React.FC = () => {
             <SectionEyebrow align="left" variant="dark">
               Careers at CYGNUSA
             </SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading tracking-normal">
               Build Mission-Critical Enterprise Systems With Us
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">

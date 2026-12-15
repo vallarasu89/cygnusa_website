@@ -10,6 +10,7 @@ import { fetchDynamicInsightBySlug, fetchDynamicInsightsData } from '@/lib/insig
 import {
   Clock,
   Calendar,
+  CheckCircle2,
   User,
   ArrowLeft,
   ArrowRight,
@@ -114,7 +115,7 @@ export const InsightDetail: React.FC = () => {
                 {article.bannerEyebrow || article.category}
               </SectionEyebrow>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-bold font-heading text-white tracking-tight leading-[1.16]">
+              <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-bold font-heading text-white tracking-normal leading-[1.16]">
                 {article.title}
               </h1>
 
@@ -135,7 +136,7 @@ export const InsightDetail: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10] bg-slate-900">
+              <div className="rounded-2xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10] bg-slate-900">
                 <img
                   src={heroImage}
                   alt={article.title}
@@ -176,7 +177,7 @@ export const InsightDetail: React.FC = () => {
                   ))}
 
                   {structuredKeyAreas && structuredKeyAreas.length > 0 && (
-                    <div className="bg-slate-50/80 border border-cygnusa-border rounded-xl p-5 sm:p-6 space-y-3">
+                    <div className="bg-slate-50/80 border border-cygnusa-border rounded-2xl p-5 sm:p-6 space-y-3">
                       {article.keyAreasHeading && (
                         <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-cosmic">
                           {article.keyAreasHeading}
@@ -226,7 +227,7 @@ export const InsightDetail: React.FC = () => {
                       return (
                         <div
                           key={idx}
-                          className="bg-slate-50/80 border border-cygnusa-border rounded-xl p-5 sm:p-6 space-y-3"
+                          className="bg-slate-50/80 border border-cygnusa-border rounded-2xl p-5 sm:p-6 space-y-3"
                         >
                           {introLine && (
                             <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-cosmic">
@@ -268,63 +269,6 @@ export const InsightDetail: React.FC = () => {
                     }
 
                     return (
-<<<<<<< HEAD
-                      <div
-                        key={idx}
-                        className="bg-gradient-to-br from-white to-slate-50/90 border border-cygnusa-border rounded-2xl p-6 sm:p-8 shadow-subtle space-y-5"
-                      >
-                        {introLine && (
-                          <div className="flex items-center gap-3 pb-3 border-b border-cygnusa-border/70">
-                            <span className="w-1.5 h-6 rounded-full bg-gradient-to-b from-cygnusa-gold to-cygnusa-sky shrink-0" />
-                            <h2 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void">
-                              {introLine}
-                            </h2>
-                          </div>
-                        )}
-                        <ul className="grid grid-cols-1 gap-3">
-                          {listItems.map((rawLine, lIdx) => {
-                            const cleaned = rawLine
-                              .trim()
-                              .replace(/^(\d+\.|-)\s*/, '');
-                            const colonIdx = cleaned.indexOf(':');
-                            const hasLead = colonIdx > 0 && colonIdx < 65;
-
-                            return (
-                              <li
-                                key={lIdx}
-                                className="group flex items-start gap-3.5 bg-white border border-cygnusa-border/70 rounded-xl p-4 shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 hover:-translate-y-0.5 transition-all duration-200 text-sm text-cygnusa-void"
-                              >
-                                <span className="shrink-0 w-7 h-7 rounded-lg bg-cygnusa-void/5 text-cygnusa-cosmic font-heading font-bold text-xs flex items-center justify-center group-hover:bg-cygnusa-sky group-hover:text-white transition-colors duration-200 mt-0.5">
-                                  {String(lIdx + 1).padStart(2, '0')}
-                                </span>
-                                <span className="flex-1 leading-relaxed">
-                                  {hasLead ? (
-                                    <>
-                                      <strong className="font-semibold text-cygnusa-void">
-                                        {cleaned.slice(0, colonIdx + 1)}
-                                      </strong>
-                                      {cleaned.slice(colonIdx + 1)}
-                                    </>
-                                  ) : (
-                                    cleaned
-                                  )}
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <p key={idx} className="text-cygnusa-mist leading-[1.7] text-center">
-                      {block}
-                    </p>
-                  );
-                })}
-              </div>
-=======
                       <p key={idx} className="text-cygnusa-mist leading-[1.7]">
                         {block}
                       </p>
@@ -332,7 +276,6 @@ export const InsightDetail: React.FC = () => {
                   })}
                 </div>
               )}
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
 
               {/* Topics Strip */}
               <div className="pt-8 border-t border-cygnusa-border flex flex-wrap items-center gap-2">
@@ -395,7 +338,7 @@ export const InsightDetail: React.FC = () => {
                     <Link
                       key={rel.id}
                       to={`/insights/${rel.slug}`}
-                      className="group flex items-start justify-between gap-3 bg-cygnusa-ether/50 hover:bg-white border border-cygnusa-border/70 hover:border-cygnusa-sky/50 rounded-xl p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card"
+                      className="group flex items-start justify-between gap-3 bg-cygnusa-ether/50 hover:bg-white border border-cygnusa-border/70 hover:border-cygnusa-sky/50 rounded-2xl p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card"
                     >
                       <div className="space-y-1.5">
                         <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-cygnusa-cosmic bg-cygnusa-sky/10 px-2 py-0.5 rounded">

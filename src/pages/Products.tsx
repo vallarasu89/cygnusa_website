@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Reveal } from '@/components/common/Reveal';
+import { PageBanner } from '@/components/common/PageBanner';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { PRODUCTS } from '@/data/products';
 import { ArrowRight, Layers } from 'lucide-react';
@@ -20,23 +21,18 @@ export const Products: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Products' }]} />
 
-      <section className="bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800">
-        <Container>
-          <Reveal className="max-w-3xl space-y-4">
-            <SectionEyebrow align="left" variant="dark">
-              Enterprise Software
-            </SectionEyebrow>
-            <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
-              CYGNUSA Products
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
-              Purpose-built software platforms engineered for enterprise operations, performance, and digital workflows.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Enterprise Software"
+        title="CYGNUSA"
+        highlight="Products."
+        description="Purpose-built software platforms engineered for enterprise operations, performance, and digital workflows."
+        image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+        imageAlt="CYGNUSA Enterprise Software Products"
+        primaryCta={{ label: 'Request a Demo', href: '/contact' }}
+        secondaryCta={{ label: 'Explore Services', href: '/services' }}
+      />
 
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PRODUCTS.map((product, idx) => (

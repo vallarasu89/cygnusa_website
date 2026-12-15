@@ -622,7 +622,7 @@ export const InteractiveGlobe3D: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-tight leading-[1.14]">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-normal leading-[1.14]">
             Engineering from Chennai.{' '}
             <span className="text-cygnusa-sky block sm:inline">
               Operating worldwide.
@@ -763,7 +763,7 @@ export const InteractiveGlobe3D: React.FC = () => {
 
 export const InteractiveGlobeSection: React.FC = () => {
   return (
-    <section id="global-presence" className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-cygnusa-border overflow-hidden scroll-mt-24 relative">
+    <section id="global-presence" className="bg-cygnusa-ether-slate py-20 md:py-28 border-b border-slate-100 overflow-hidden scroll-mt-24 relative">
       <div id="section-global" className="scroll-mt-24" />
       <div id="global" className="scroll-mt-24" />
       <Container>

@@ -105,7 +105,7 @@ export const CompanyAchievementsSection: React.FC = () => {
             <SectionEyebrow align="left" variant="dark">
               Verified Operational Scale
             </SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading tracking-normal leading-[1.65]">
               Engineered for Reliability, Security &amp; Measurable Outcomes
             </h2>
           </div>
@@ -126,7 +126,7 @@ export const CompanyAchievementsSection: React.FC = () => {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className="bg-cygnusa-cosmic-navy/60 border border-white/10 rounded-xl p-6 hover:border-cygnusa-sky/50 transition-colors"
             >
-              <div className="text-3xl sm:text-4xl font-bold font-heading text-white tracking-tight">
+              <div className="text-3xl sm:text-4xl font-bold font-heading text-white tracking-normal">
                 <AnimatedCounter
                   target={stat.target}
                   suffix={stat.suffix}

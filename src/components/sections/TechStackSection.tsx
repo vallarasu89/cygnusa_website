@@ -117,7 +117,7 @@ export const TechStackSection: React.FC = () => {
   return (
     <section
       id="tech-stack"
-      className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24"
+      className="bg-white py-16 md:py-24 border-b border-slate-100 scroll-mt-24"
     >
       <Container>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -125,7 +125,7 @@ export const TechStackSection: React.FC = () => {
             <SectionEyebrow align="left">
               Production Engineering Stack
             </SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
               Technologies We Architect &amp; Scale
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">

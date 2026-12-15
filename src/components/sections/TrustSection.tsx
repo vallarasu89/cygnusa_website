@@ -127,7 +127,7 @@ export const TrustSection: React.FC = () => {
   return (
     <section
       id="trust"
-      className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-cygnusa-border relative overflow-hidden"
+      className="bg-cygnusa-ether-slate py-16 md:py-24 border-b border-slate-100 relative overflow-hidden"
     >
       <div id="section-trust" className="scroll-mt-24" />
       <Container>
@@ -145,8 +145,8 @@ export const TrustSection: React.FC = () => {
           {/* Centered Headline */}
           <div className="relative z-10 max-w-3xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>Trust isn&apos;t given, it&apos;s earned</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.22]">
-              Leading enterprises rely on CYGNUSA for resilient, mission-critical infrastructure.
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
+              Leading enterprises rely on <span className="text-cygnusa-sky">CYGNUSA</span> for resilient, mission-critical infrastructure.
             </h2>
             <p className="text-xs sm:text-sm text-cygnusa-mist font-sans max-w-2xl mx-auto leading-relaxed">
               Trusted by automotive leaders, global IT consultancies, aviation infrastructure operators, and fast-scaling digital enterprises.
@@ -160,9 +160,8 @@ export const TrustSection: React.FC = () => {
               {leftRows.map((row, rIdx) => (
                 <div
                   key={`left-row-${rIdx}`}
-                  className={`flex items-center gap-3 xl:gap-3.5 ${
-                    rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
-                  } ${rIdx % 2 === 1 ? '-translate-x-[60px] xl:-translate-x-[68px]' : ''}`}
+                  className={`flex items-center gap-3 xl:gap-3.5 ${rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
+                    } ${rIdx % 2 === 1 ? '-translate-x-[60px] xl:-translate-x-[68px]' : ''}`}
                 >
                   {row.map((brand, bIdx) => {
                     const colDist = 2 - bIdx;
@@ -230,9 +229,8 @@ export const TrustSection: React.FC = () => {
               {rightRows.map((row, rIdx) => (
                 <div
                   key={`right-row-${rIdx}`}
-                  className={`flex items-center gap-3 xl:gap-3.5 ${
-                    rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
-                  } ${rIdx % 2 === 1 ? 'translate-x-[60px] xl:translate-x-[68px]' : ''}`}
+                  className={`flex items-center gap-3 xl:gap-3.5 ${rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
+                    } ${rIdx % 2 === 1 ? 'translate-x-[60px] xl:translate-x-[68px]' : ''}`}
                 >
                   {row.map((brand, bIdx) => {
                     const colDist = bIdx;

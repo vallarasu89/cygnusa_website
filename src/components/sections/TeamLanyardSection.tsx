@@ -39,6 +39,100 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     bio: 'Founder and executive leader of CYGNUSA Technologies with over 25+ years guiding enterprise IT service delivery, strategic technology advisory, and digital transformations across Asia-Pacific and North America.',
     specialties: ['Enterprise IT Strategy', 'Global Delivery Leadership', 'Advise-Build-Run Model'],
   },
+  {
+    id: 'karthik-s',
+    name: 'Karthik S.',
+    role: 'Principal Cloud & DevOps Architect',
+    department: 'Cloud & Infrastructure',
+    empId: 'CYG-002',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    experience: '12+ Years in Multi-Cloud',
+    location: 'Chennai HQ',
+    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
+    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+  },
+  {
+    id: 'karthik-s212',
+    name: 'Karthik S.',
+    role: 'Principal Cloud & DevOps Architect',
+    department: 'Cloud & Infrastructure',
+    empId: 'CYG-002',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    experience: '12+ Years in Multi-Cloud',
+    location: 'Chennai HQ',
+    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
+    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+  },
+  {
+    id: 'karthik-s212',
+    name: 'Karthik S.',
+    role: 'Principal Cloud & DevOps Architect',
+    department: 'Cloud & Infrastructure',
+    empId: 'CYG-002',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    experience: '12+ Years in Multi-Cloud',
+    location: 'Chennai HQ',
+    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
+    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+  }, {
+    id: 'karthik-s121',
+    name: 'Karthik S.',
+    role: 'Principal Cloud & DevOps Architect',
+    department: 'Cloud & Infrastructure',
+    empId: 'CYG-002',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    experience: '12+ Years in Multi-Cloud',
+    location: 'Chennai HQ',
+    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
+    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+  }, {
+    id: 'karthik-s1221',
+    name: 'Karthik S.',
+    role: 'Principal Cloud & DevOps Architect',
+    department: 'Cloud & Infrastructure',
+    empId: 'CYG-002',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    experience: '12+ Years in Multi-Cloud',
+    location: 'Chennai HQ',
+    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
+    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+  },
+  {
+    id: 'priya-n',
+    name: 'Priya N.',
+    role: 'Lead Full-Stack & Product Engineer',
+    department: 'Software Engineering',
+    empId: 'CYG-003',
+    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    experience: '10+ Years in Web & Mobile',
+    location: 'Chennai HQ',
+    bio: 'Specializes in scalable React, Node.js, and cloud-native enterprise platforms, delivering high-availability web and mobile applications.',
+    specialties: ['React & TypeScript', 'Cloud-Native APIs', 'Mobile Platforms'],
+  },
+  {
+    id: 'arjun-v',
+    name: 'Arjun V.',
+    role: 'Cybersecurity & Compliance Lead',
+    department: 'Security & Compliance',
+    empId: 'CYG-004',
+    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
+    experience: '11+ Years in InfoSec',
+    location: 'Chennai HQ',
+    bio: 'Drives ISO/IEC 27001:2022 readiness, endpoint detection & response (EDR), zero-trust hardening, and continuous security monitoring.',
+    specialties: ['ISO 27001:2022', 'Zero-Trust Security', 'EDR & Hardening'],
+  },
+  {
+    id: 'divya-m',
+    name: 'Divya M.',
+    role: 'AI & Automation Specialist',
+    department: 'AI & Data Engineering',
+    empId: 'CYG-005',
+    avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
+    experience: '8+ Years in AI & Data',
+    location: 'Chennai HQ',
+    bio: 'Designs practical AI integrations, workflow automation, intelligent chatbots, and decision intelligence dashboards for growing enterprises.',
+    specialties: ['AI Integration', 'Workflow Automation', 'Decision Dashboards'],
+  },
 ];
 
 export const TeamLanyardSection: React.FC = () => {
@@ -107,15 +201,15 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       {/* 1. SEPARATE OWNER / FOUNDER DEDICATED SECTION ("owner thani section")     */}
       {/* ========================================================================= */}
-      <section id="leadership" className="py-12 md:py-16 bg-white border-b border-cygnusa-border overflow-hidden scroll-mt-28">
+      <section id="leadership" className="py-12 md:py-16 bg-white border-b border-slate-100 overflow-hidden scroll-mt-28">
         <Container>
           {/* Split Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-cygnusa-border/70">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-slate-100/70">
             <div className="max-w-2xl space-y-3">
               <SectionEyebrow align="left">
                 Office of the Founder &amp; Managing Director
               </SectionEyebrow>
-              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 Visionary Leadership &amp; Strategic Governance
               </h2>
             </div>
@@ -137,14 +231,14 @@ export const TeamLanyardSection: React.FC = () => {
                   <img
                     src={founder.avatarUrl}
                     alt={founder.name}
-                    className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top ring-4 ring-cygnusa-gold/35 shadow-lg"
+                    className="w-32 h-40 sm:w-40 sm:h-48 rounded-2xl object-cover object-top ring-4 ring-cygnusa-gold/35 shadow-lg"
                   />
                   <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-cygnusa-gold text-cygnusa-void text-[10px] font-bold uppercase tracking-wider font-heading shadow-sm">
                     {founder.empId}
                   </span>
                 </div>
                 <div className="space-y-1 pt-1">
-                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold font-heading text-white tracking-normal">
                     {founder.name}
                   </h3>
                   <p className="text-xs sm:text-sm font-medium text-cygnusa-sky font-sans">
@@ -219,7 +313,7 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       {/* 2. TEAM MEMBERS SECTION: 3D Hanging Lanyard Coverflow Gallery              */}
       {/* ========================================================================= */}
-      <section id="team" className="py-20 md:py-28 bg-slate-50 border-b border-cygnusa-border overflow-hidden">
+      <section id="team" className="pt-24 pb-20 md:pt-32 md:pb-28 bg-slate-50 border-b border-slate-100 overflow-hidden scroll-mt-24">
         <Container>
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
@@ -227,7 +321,7 @@ export const TeamLanyardSection: React.FC = () => {
               <SectionEyebrow align="left" className="mb-3">
                 Official Access Credentials
               </SectionEyebrow>
-              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-slate-950 tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-slate-950 tracking-normal leading-[1.65]">
                 Engineering &amp; Technical Specialists
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-slate-600 font-sans leading-relaxed">
@@ -343,7 +437,7 @@ export const TeamLanyardSection: React.FC = () => {
                     ? 1
                     : Math.max(0.55, 0.85 - Math.abs(offset) * 0.2)
                   : 0;
-                const blur = isCenter ? 0 : Math.abs(offset) * 0.8;
+                const blur = 0;
                 const zIndex = isCenter ? 40 : 30 - Math.abs(offset) * 5;
 
                 return (
@@ -422,7 +516,7 @@ export const TeamLanyardSection: React.FC = () => {
                           </div>
 
                           <div className="relative bg-cygnusa-cosmic-navy text-white px-4 pt-4 pb-4 text-center z-10">
-                            <h4 className="text-sm sm:text-base font-bold font-heading text-white leading-tight truncate">
+                            <h4 className="text-sm sm:text-base font-bold font-heading text-white leading-[1.65] truncate">
                               {member.name}
                             </h4>
                             <p className="text-[10px] sm:text-[11px] font-medium text-sky-300 mt-1 truncate font-sans">

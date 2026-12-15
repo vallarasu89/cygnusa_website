@@ -5,6 +5,7 @@ import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { PageBanner } from '@/components/common/PageBanner';
 import { Button } from '@/components/common/Button';
 import { INSIGHTS, InsightItem } from '@/data/insights';
 import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
@@ -98,83 +99,16 @@ export const Insights: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. ENTERPRISE HERO + FEATURED SPOTLIGHT (Void Black)                  */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-void text-white py-14 md:py-20 border-b border-slate-800">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5 text-center">
-              <SectionEyebrow align="center" variant="dark">
-                Knowledge &amp; Strategy
-              </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.25] ">
-                Insights &amp; Executive Perspectives
-              </h1>
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
-                In-depth analyses, technology frameworks, and strategic guidance on Virtual CTO leadership, enterprise cybersecurity, cloud FinOps governance, and practical AI adoption.
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="lg"
-                  withArrow
-                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
-                >
-                  Book a Free Consultation
-                </Button>
-                <Button
-                  href="/case-studies"
-                  variant="outline"
-                  size="lg"
-                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
-                >
-                  Explore Case Studies
-                </Button>
-              </div>
-            </div>
-
-            {/* Right: Featured Research Card */}
-            {featuredInsight && (
-              <div className="lg:col-span-5">
-                <div className="bg-white text-cygnusa-void rounded-xl overflow-hidden border border-white/15 shadow-xl">
-                  <div className="aspect-[16/9] bg-slate-900 relative overflow-hidden">
-                    <img
-                      src={featuredInsight.imageUrl || ARTICLE_IMAGES[0]}
-                      alt={featuredInsight.title}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[5px] bg-cygnusa-gold text-cygnusa-void text-[10px] font-bold uppercase tracking-wider font-heading flex items-center gap-1">
-                      <FileText className="w-3 h-3" />
-                      Featured Research
-                    </span>
-                  </div>
-                  <div className="p-6 space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] text-cygnusa-mist">
-                      <span className="font-semibold text-cygnusa-cosmic uppercase tracking-wider font-heading">
-                        {featuredInsight.category}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {featuredInsight.readTime}
-                      </span>
-                    </div>
-                    <h2 className="text-base font-bold font-heading text-cygnusa-void leading-snug line-clamp-2">
-                      {featuredInsight.title}
-                    </h2>
-                    <Link
-                      to={`/insights/${featuredInsight.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-cosmic hover:underline pt-1"
-                    >
-                      <span>Read Full Report</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Knowledge & Strategy"
+        title="Insights & Executive"
+        highlight="Perspectives."
+        description="In-depth analyses, technology frameworks, and strategic guidance on Virtual CTO leadership, enterprise cybersecurity, cloud FinOps governance, and practical AI adoption."
+        image={featuredInsight?.imageUrl || ARTICLE_IMAGES[0]}
+        imageAlt={featuredInsight?.title || 'CYGNUSA Insights'}
+        primaryCta={{ label: 'Book a Free Consultation', href: '/contact' }}
+        secondaryCta={{ label: 'Explore Case Studies', href: '/case-studies' }}
+      />
 
       {/* ===================================================================== */}
       {/* 2. FILTER BAR & EDITORIAL ARTICLES GRID (Ether White)                 */}
@@ -182,7 +116,7 @@ export const Insights: React.FC = () => {
       <section className="bg-cygnusa-ether/60 py-14 md:py-20 border-b border-cygnusa-border">
         <Container>
           {/* Category Filters + Search */}
-          <div className="bg-white p-4 sm:p-5 rounded-xl border border-cygnusa-border shadow-subtle mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-cygnusa-border shadow-subtle mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <GooeyNav
               items={categories.map((cat) => ({ label: cat }))}
               activeIndex={Math.max(0, categories.indexOf(selectedCategory))}
@@ -284,7 +218,7 @@ export const Insights: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="bg-white border border-cygnusa-border rounded-xl p-12 text-center space-y-4">
+            <div className="bg-white border border-cygnusa-border rounded-2xl p-12 text-center space-y-4">
               <p className="text-sm text-cygnusa-mist font-sans">
                 No insights matched your current filter or search query.
               </p>
@@ -296,7 +230,7 @@ export const Insights: React.FC = () => {
                   setSearchQuery('');
                   handleSelectCategory('All');
                 }}
-                className="rounded-[5px]"
+                className="rounded-full"
               >
                 Reset Filters
               </Button>

@@ -29,7 +29,7 @@ export const CertificationsStripSection: React.FC = () => {
   return (
     <section
       aria-label="Accredited ISO Certifications"
-      className="bg-cygnusa-ether-slate py-7 sm:py-9 border-b border-cygnusa-border"
+      className="bg-cygnusa-ether-slate py-7 sm:py-9 border-b border-slate-100"
     >
       <Container>
         <Reveal>
@@ -74,7 +74,7 @@ export const CertificationsStripSection: React.FC = () => {
                     <div className="text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
                       {cert.code}
                     </div>
-                    <div className="text-xs text-cygnusa-mist font-sans leading-snug">
+                    <div className="text-xs text-cygnusa-mist font-sans leading-[1.65]">
                       {cert.label}
                     </div>
                   </div>

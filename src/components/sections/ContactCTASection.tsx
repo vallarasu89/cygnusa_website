@@ -76,7 +76,7 @@ export const ContactCTASection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border relative overflow-hidden scroll-mt-24"
+      className="bg-cygnusa-ether py-16 md:py-24 border-b border-slate-100 relative overflow-hidden scroll-mt-24"
     >
       <div id="section-contact" className="scroll-mt-24" />
 
@@ -114,7 +114,7 @@ export const ContactCTASection: React.FC = () => {
                 <SectionEyebrow align="center" variant="dark">
                   Start a conversation
                 </SectionEyebrow>
-                <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-tight leading-[1.18]">
+                <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-normal leading-[1.18]">
                   Ready to modernize your enterprise infrastructure?
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-lg mx-auto">
@@ -354,7 +354,7 @@ export const ContactCTASection: React.FC = () => {
         <Reveal className="max-w-3xl mx-auto">
           <div className="text-center mb-8 space-y-2">
             <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
-            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
               Answers for technology &amp; business leaders
             </h3>
           </div>

@@ -82,13 +82,13 @@ const CAPABILITIES = [
 
 export const PlatformCapabilitiesSection: React.FC = () => {
   return (
-    <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+    <section className="bg-white py-16 md:py-24 border-b border-slate-100">
       <Container>
         {/* Split Header */}
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-2.5">
             <SectionEyebrow align="left">Platform Capabilities</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
               One unified partner for cloud, security, engineering &amp; advisory
             </h2>
           </div>
@@ -137,7 +137,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
 
                   {/* Bottom Content Overlaid on Image */}
                   <div className="relative z-10 mt-auto pt-14 space-y-3.5">
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.65]">
                       {item.title}
                     </h3>
 

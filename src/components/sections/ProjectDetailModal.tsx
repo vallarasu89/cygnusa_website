@@ -65,7 +65,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </span>
             <h3
               id="project-modal-title"
-              className="text-xl sm:text-2xl font-bold font-heading leading-snug"
+              className="text-xl sm:text-2xl font-bold font-heading leading-[1.65]"
             >
               {project.title}
             </h3>

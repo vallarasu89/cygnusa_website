@@ -46,7 +46,7 @@ export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
 
   if (prefersReducedMotion) {
     return (
-      <section className="bg-white py-20 text-center border-b border-cygnusa-border">
+      <section className="bg-white py-20 text-center border-b border-slate-100">
         <div className="mx-auto max-w-2xl px-4 space-y-4">
           <img
             src="/logos/cygnusa-logo.png"
@@ -69,7 +69,7 @@ export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
     <section
       ref={containerRef}
       aria-label="CYGNUSA Brand Reveal"
-      className="relative h-[220vh] w-full bg-white border-b border-cygnusa-border"
+      className="relative h-[220vh] w-full bg-white border-b border-slate-100"
     >
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-white">
         {/* Background Enterprise Photography */}
@@ -112,7 +112,7 @@ export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
           className="relative z-10 mt-64 flex max-w-[640px] flex-col items-center px-4 text-center sm:mt-72 space-y-3"
         >
           <SectionEyebrow>{eyebrow}</SectionEyebrow>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
             {title}
           </h2>
           <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">

@@ -125,14 +125,14 @@ export const DevelopmentProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className="bg-cygnusa-ether/50 py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24"
+      className="bg-cygnusa-ether/50 py-16 md:py-24 border-b border-slate-100 scroll-mt-24"
     >
       <Container>
         <div className="max-w-3xl mb-12 space-y-2.5">
           <SectionEyebrow align="left">
             Our Development Process
           </SectionEyebrow>
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
             From Discovery to 24/7 Managed Operations
           </h2>
           <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
@@ -182,7 +182,7 @@ export const DevelopmentProcessSection: React.FC = () => {
                   >
                     {item.phase}
                   </span>
-                  <span className="text-xs sm:text-sm font-bold font-heading leading-snug block">
+                  <span className="text-xs sm:text-sm font-bold font-heading leading-[1.65] block">
                     {item.title}
                   </span>
                 </div>

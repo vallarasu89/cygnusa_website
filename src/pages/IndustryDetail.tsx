@@ -4,6 +4,7 @@ import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { PageBanner } from '@/components/common/PageBanner';
 import { Button } from '@/components/common/Button';
 import { INDUSTRIES } from '@/data/industries';
 import { CASE_STUDIES } from '@/data/caseStudies';
@@ -74,66 +75,16 @@ export const IndustryDetail: React.FC = () => {
         ]}
       />
 
-      {/* ===================================================================== */}
-      {/* 1. DARK ENTERPRISE HERO (Void Black + Solar Gold CTA)                 */}
-      {/* ===================================================================== */}
-      <section className="bg-cygnusa-void text-white py-14 md:py-20 border-b border-slate-800">
-        <Container>
-          <div className="mb-6">
-            <Link
-              to="/industries"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>All Industries</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5 text-center">
-              <div className="flex items-center justify-center gap-3">
-                <div className="w-10 h-10 rounded-[5px] bg-cygnusa-cosmic text-white flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <SectionEyebrow align="center" variant="dark">
-                  Industry Focus
-                </SectionEyebrow>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold font-heading text-white tracking-tight leading-[1.14]">
-                {industry.title}
-              </h1>
-
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
-                {industry.heroSummary}
-              </p>
-
-              <div className="pt-2 flex flex-wrap justify-center gap-4">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="lg"
-                  withArrow
-                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold shadow-md"
-                >
-                  Schedule Industry Consultation
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-white/15 shadow-xl aspect-[16/10] bg-slate-900">
-                <img
-                  src={heroImage}
-                  alt={industry.title}
-                  className="w-full h-full object-cover"
-                  loading="eager"
-                />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        eyebrow="Industry Focus"
+        title={industry.title}
+        highlight="Solutions."
+        description={industry.heroSummary}
+        image={heroImage}
+        imageAlt={industry.title}
+        primaryCta={{ label: 'Schedule Industry Consultation', href: '/contact' }}
+        secondaryCta={{ label: 'All Industries', href: '/industries' }}
+      />
 
       {/* ===================================================================== */}
       {/* 2. TAILORED SOLUTIONS & VERIFIED METRICS (Ether White)                */}
@@ -156,7 +107,7 @@ export const IndustryDetail: React.FC = () => {
                 {industry.keySolutions.map((sol, idx) => (
                   <div
                     key={idx}
-                    className="group p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-cygnusa-border/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-4"
+                    className="group p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-cygnusa-border/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-4"
                   >
                     <div className="w-9 h-9 rounded-lg bg-cygnusa-cosmic/10 text-cygnusa-cosmic group-hover:bg-cygnusa-cosmic group-hover:text-white flex items-center justify-center text-xs font-bold font-heading shrink-0 transition-colors duration-200">
                       0{idx + 1}
@@ -193,7 +144,7 @@ export const IndustryDetail: React.FC = () => {
                   {industry.metrics.map((m, idx) => (
                     <div
                       key={idx}
-                      className="p-4 bg-cygnusa-cosmic/35 border border-white/15 rounded-xl flex items-center justify-between gap-4"
+                      className="p-4 bg-cygnusa-cosmic/35 border border-white/15 rounded-2xl flex items-center justify-between gap-4"
                     >
                       <span className="text-xs text-slate-200 font-sans font-medium">
                         {m.label}

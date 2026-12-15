@@ -19,6 +19,8 @@ import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { EditorialCaseCard } from '@/components/common/EditorialCaseCard';
 import { Reveal } from '@/components/common/Reveal';
+import { PageBanner } from '@/components/common/PageBanner';
+import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { cn } from '@/lib/utils';
 
 interface ServiceVspConfig {
@@ -266,8 +268,8 @@ export const ServiceDetail: React.FC = () => {
       idx === 0
         ? service.imageUrl
         : idx === 1
-        ? service.diagramUrl
-        : service.heroImage,
+          ? service.diagramUrl
+          : service.heroImage,
   }));
 
   return (
@@ -286,78 +288,37 @@ export const ServiceDetail: React.FC = () => {
         ]}
       />
 
-      {/* ===================================================================== */}
-      {/* 1. VSP ONE BLOCK HERO: Dark High-Impact Product/Service Banner        */}
-      {/* ===================================================================== */}
-      <section className="relative bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none"
-          style={{ backgroundImage: `url(${service.heroImage})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-cygnusa-void via-cygnusa-void/95 to-cygnusa-cosmic/70 pointer-events-none" />
+      <PageBanner
+        eyebrow={`${service.category} · ${config.heroKicker}`}
+        title={service.title}
+        highlight={service.tagline}
+        description={service.heroSummary}
+        image={service.imageUrl}
+        imageAlt={service.title}
+        primaryCta={{ label: 'Book a Free Consultation', href: '/contact' }}
+        secondaryCta={{ label: 'Compare Engagement Tiers', href: '#portfolio' }}
+      />
 
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <Reveal className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
-                {service.category} · {config.heroKicker}
-              </span>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
-                {service.title}
-              </h1>
-
-              <p className="text-lg sm:text-xl font-medium text-sky-200 font-heading">
-                {service.tagline}
-              </p>
-
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
-                {service.heroSummary}
-              </p>
-
-              <div className="pt-3 flex flex-wrap items-center gap-4">
-                <Button
-                  href="/contact"
-                  variant="primary"
-                  size="lg"
-                  withArrow
-                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
-                >
-                  Book a Free Consultation
-                </Button>
-                <Button
-                  href="#portfolio"
-                  variant="outline"
-                  size="lg"
-                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
-                >
-                  Compare Engagement Tiers
-                </Button>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.14} className="lg:col-span-5">
-              <div className="rounded-xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900 aspect-[16/10]">
-                <img
-                  src={service.imageUrl}
-                  alt={service.title}
-                  className="w-full h-full object-cover"
-                  loading="eager"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
+      <SectionSubNav
+        ariaLabel="Service sections"
+        ctaLabel="Book Consultation"
+        ctaHref="/contact"
+        items={[
+          { id: 'methodology', label: 'Methodology' },
+          { id: 'spotlight', label: 'Capabilities' },
+          { id: 'portfolio', label: 'Engagement Tiers' },
+          { id: 'assurance', label: 'ISO Assurance' },
+        ]}
+      />
 
       {/* ===================================================================== */}
-      {/* 2. "RUN ON JUST ONE" — 4-COLUMN VALUE PILLAR STRIP (Pure White)       */}
+      {/* 2. "RUN ON JUST ONE" — 4-COLUMN VALUE PILLAR STRIP                    */}
       {/* ===================================================================== */}
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      <section id="methodology" className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
         <Container>
           <Reveal className="max-w-2xl mx-auto text-center mb-14 space-y-3">
             <SectionEyebrow>Unified Methodology</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
               Built for reliability, speed, and scale
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans">
@@ -375,7 +336,7 @@ export const ServiceDetail: React.FC = () => {
                   className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-white p-6 shadow-subtle hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3"
                 >
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-                  <div className="w-10 h-10 rounded-xl bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
+                  <div className="w-10 h-10 rounded-2xl bg-cygnusa-cosmic text-white flex items-center justify-center shadow-xs">
                     <PillarIcon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold font-heading text-cygnusa-cosmic leading-snug">
@@ -394,11 +355,11 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. INTERACTIVE TABBED PLATFORM SPOTLIGHT (Ether White #F0F9FF)        */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">
+      <section id="spotlight" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
         <Container>
           <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>The Power of One Partner</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
               Modernize mission-critical operations
             </h2>
           </Reveal>
@@ -468,7 +429,7 @@ export const ServiceDetail: React.FC = () => {
                       {platformTabs[activeTab].description}
                     </p>
 
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
                         Challenge Addressed
                       </span>
@@ -499,11 +460,11 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 4. PORTFOLIO & ENGAGEMENT TIERS COMPARISON (Pure White)               */}
       {/* ===================================================================== */}
-      <section id="portfolio" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+      <section id="portfolio" className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
         <Container>
           <div className="max-w-2xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>Engagement Portfolio</SectionEyebrow>
-            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+            <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
               {service.title} Engagement Models
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans">
@@ -608,14 +569,14 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 5. RECOGNITION & 3 BOLD METRICS BANNER (Cosmic Deep -> Sky Gradient)  */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-void py-16 md:py-20 text-white border-b border-slate-800">
+      <section id="assurance" className="bg-cygnusa-void py-16 md:py-20 text-white border-b border-slate-800 scroll-mt-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
                 ISO-Audited Assurance
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white leading-[1.65]">
                 Enterprise-grade SLAs backed by 25+ years of leadership
               </h2>
               <p className="text-sm text-slate-300 font-sans leading-relaxed">
@@ -628,7 +589,7 @@ export const ServiceDetail: React.FC = () => {
                 <Reveal
                   key={idx}
                   delay={idx * 0.08}
-                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-xl p-6 space-y-2 hover:-translate-y-1 transition-transform duration-300"
+                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-2xl p-6 space-y-2 hover:-translate-y-1 transition-transform duration-300"
                 >
                   <span className="block text-3xl sm:text-4xl font-bold font-heading text-cygnusa-gold">
                     {stat.value}
@@ -647,14 +608,14 @@ export const ServiceDetail: React.FC = () => {
       {/* 6. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
       {/* ===================================================================== */}
       {relatedCases.length > 0 && (
-        <section className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border">
+        <section id="spotlight" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
           <Container>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div className="space-y-2">
                 <SectionEyebrow align="left">
                   Resources &amp; Insights
                 </SectionEyebrow>
-                <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-tight">
+                <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal">
                   Related Case Studies
                 </h2>
               </div>
