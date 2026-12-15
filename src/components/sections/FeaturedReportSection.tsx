@@ -6,9 +6,9 @@ import { ArrowRight, BookOpen, CheckCircle2, Download, FileText } from 'lucide-r
 import { motion, useReducedMotion } from 'framer-motion';
 
 const TAKEAWAYS = [
-  '24 pages of benchmark data, cloud FinOps frameworks & TCO models',
-  'ISO/IEC 27001:2022 zero-trust compliance & vendor governance roadmaps',
-  'Fractional executive architecture models delivering up to 60% OpEx savings',
+  'Technology roadmap, architecture & scale-readiness frameworks for SMBs',
+  'ISO/IEC 27001, ISO 20000-1 & ISO 9001 aligned security and governance',
+  'Senior technology leadership without the cost and rigidity of a full-time CTO',
 ] as const;
 
 export const FeaturedReportSection: React.FC = () => {
@@ -36,7 +36,7 @@ export const FeaturedReportSection: React.FC = () => {
               </h2>
 
               <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-[1.75] max-w-2xl">
-                Discover how forward-thinking companies are eliminating cloud sprawl, implementing ISO 27001 zero-trust controls, and scaling mission-critical systems without hiring full-time $250k+ C-suite executives.
+                Discover how forward-thinking SMBs are eliminating IT sprawl, implementing ISO-certified security controls, and scaling mission-critical systems without the cost and rigidity of a full-time CTO.
               </p>
 
               {/* Clean Key Takeaways */}

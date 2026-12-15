@@ -130,16 +130,16 @@ export const About: React.FC = () => {
       label: 'Combined senior technology leadership & architecture advisory',
     },
     {
-      value: '99.9%',
-      label: 'Uptime SLA commitment backed by 24/7/365 NOC monitoring',
+      value: '3 ISO Standards',
+      label: 'Certified under ISO 27001, ISO 20000-1:2018 & ISO 9001:2015',
     },
     {
-      value: '100+',
-      label: 'Production-grade cloud, security & software deployments',
+      value: '8 Regions',
+      label: 'Global delivery across India, US, Singapore, Ireland, Middle East, Australia, Canada & Germany',
     },
     {
-      value: '3 Continents',
-      label: 'Global delivery across North America, Europe & Asia-Pacific',
+      value: '8 Core Practices',
+      label: 'End-to-end IT, cloud, security, engineering & AI capabilities',
     },
   ];
 
@@ -282,11 +282,11 @@ export const About: React.FC = () => {
               <ul className="flex flex-col items-center space-y-2.5 pt-1">
                 <li className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-void font-sans">
                   <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-0.5" />
-                  <span>24/7/365 NOC observability &amp; multi-timezone engineering pods</span>
+                  <span>Always-on support model &amp; global delivery pods</span>
                 </li>
                 <li className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-void font-sans">
                   <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 mt-0.5" />
-                  <span>100% vendor-neutral architecture and IP ownership</span>
+                  <span>Vendor-neutral architecture and full client IP ownership</span>
                 </li>
               </ul>
             </div>

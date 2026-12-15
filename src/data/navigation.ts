@@ -52,8 +52,8 @@ export const NAVIGATION_DATA: NavItem[] = [
             href: '/about#values',
           },
           {
-            title: 'Client Testimonials',
-            description: 'Hear directly from enterprise founders, VPs, and directors who rely on CYGNUSA.',
+            title: 'Case Studies & Impact',
+            description: 'Explore 17 verified project deliveries across aviation, automotive, FinTech & EdTech.',
             href: '/case-studies',
           },
         ],
@@ -228,7 +228,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         title: 'Managed IT & Cloud',
         heading: 'Managed IT & Multi-Cloud Operations',
         description:
-          'Proactive 24/7/365 infrastructure monitoring, automated multi-region backups, FinOps cloud rightsizing, and 99.9% uptime SLAs.',
+          'Proactive infrastructure monitoring, automated backups, cloud cost governance, and SLA-driven support.',
         links: [
           {
             title: 'Multi-Cloud Architecture (AWS / Azure)',
@@ -237,12 +237,12 @@ export const NAVIGATION_DATA: NavItem[] = [
           },
           {
             title: '24/7 Proactive NOC Monitoring',
-            description: 'Real-time telemetry and sub-15-minute response times for mission-critical alerts.',
+            description: 'Continuous monitoring and rapid incident response for mission-critical infrastructure.',
             href: '/services/managed-it-cloud',
           },
           {
             title: 'FinOps Cloud Spend Rightsizing',
-            description: 'Continuous cost governance reducing monthly hyperscaler invoices by 25–40%.',
+            description: 'Continuous cost governance and rightsizing across cloud workloads.',
             href: '/services/managed-it-cloud',
           },
         ],
@@ -335,7 +335,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           },
           {
             title: 'Intelligent Document Processing (OCR)',
-            description: 'Extracting data from complex contracts, invoices, and receipts with >99% precision.',
+            description: 'Extracting structured data from complex contracts, invoices, and documents.',
             href: '/services/ai-automation',
           },
           {
@@ -355,9 +355,9 @@ export const NAVIGATION_DATA: NavItem[] = [
       {
         id: 'staff-augmentation',
         title: 'Staff Augmentation',
-        heading: 'Pre-Vetted Senior Engineers in 48 Hours',
+        heading: 'On-Demand Technology Talent',
         description:
-          'Embed top 3% senior software developers, cloud architects, and QA engineers directly into your agile sprint teams with zero recruitment overhead.',
+          'Embed dedicated developers and engineers directly into your delivery teams without increasing fixed costs.',
         links: [
           {
             title: 'Full-Stack Developers (React & Node.js)',
@@ -407,7 +407,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           },
         ],
         featureCard: {
-          title: 'Save 50–65% on Engineering Payroll',
+          title: 'Scale Without Fixed Overhead',
           description: 'Eliminate transactional outsourcing risks with your own dedicated engineering center.',
           image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore ODC Model',
@@ -671,14 +671,14 @@ export const NAVIGATION_DATA: NavItem[] = [
       },
       {
         id: 'aviation',
-        title: 'Aviation',
-        heading: 'Airport Operations & Concierge Platforms',
+        title: 'Aviation & Hospitality',
+        heading: 'Airport Operations & Hospitality Platforms',
         description:
-          'Aviation telemetry integration, ground handling SOP automation, and digital passenger concierge apps.',
+          'Passenger loyalty onboarding, aviation e-commerce, QR feedback digitization, and hospitality systems.',
         links: [
           {
             title: 'Digital SOP & Incident Escalation',
-            description: 'Real-time ground handling checklists ensuring 99.8% aviation SLA adherence.',
+            description: 'Real-time ground handling checklists ensuring consistent aviation SLA adherence.',
             href: '/industries/aviation',
           },
           {
@@ -704,7 +704,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         links: [
           {
             title: 'Centralized Multi-Warehouse Inventory',
-            description: 'Sub-2-second catalog sync preventing stockouts across physical stores and web.',
+            description: 'Centralized catalog synchronization across physical stores and web.',
             href: '/industries/retail-distribution',
           },
           {
@@ -730,7 +730,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         links: [
           {
             title: 'Workforce Performance & Appraisal Portals',
-            description: 'Automated 360-degree reviews cutting appraisal administrative time by 75%.',
+            description: 'Streamlined KPI tracking and performance evaluation across organizations.',
             href: '/industries/professional-services',
           },
           {
@@ -852,12 +852,12 @@ export const NAVIGATION_DATA: NavItem[] = [
         links: [
           {
             title: 'APAC Dice App – Automotive Parts Platform',
-            description: '62% reduction in parts inspection cycle time with zero inventory shrinkage.',
+            description: 'Onsite parts inspection, verification, and consolidation with real-time process control.',
             href: '/case-studies',
           },
           {
             title: 'GoFuel Doorstep Fuel Distribution Ecosystem',
-            description: '100% PESO regulatory audit pass with automated telemetry dispatch.',
+            description: 'Role-based licensed HSD fuel ordering, real-time tracking, and centralized governance.',
             href: '/case-studies',
           },
         ],

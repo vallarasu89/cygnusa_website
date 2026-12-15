@@ -13,7 +13,7 @@ const CAPABILITIES = [
     tag: 'Hybrid Cloud & FinOps',
     title: 'Multi-Cloud & Enterprise Infrastructure',
     description:
-      'Deliver 99.9% uptime with proactive 24/7 NOC monitoring, FinOps cloud cost optimization across AWS, Azure & GCP, and automated disaster recovery.',
+      'Deliver SLA-driven reliability with proactive monitoring, cloud infrastructure management across AWS & Azure, and backup & disaster recovery.',
     ctaText: 'Discover Cloud Architecture',
     ctaHref: '/services/managed-it-cloud',
   },

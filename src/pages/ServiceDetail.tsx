@@ -41,9 +41,9 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
   'virtual-cto': {
     heroKicker: 'Strategic Executive Advisory',
     stats: [
-      { value: '60%', label: 'Executive cost savings vs. full-time CTO hire' },
-      { value: '40%', label: 'Average reduction in redundant cloud & SaaS spend' },
-      { value: '99.9%', label: 'Production availability across governed architectures' },
+      { value: '25+ Years', label: 'Senior technology leadership & architecture experience' },
+      { value: 'Vendor-Neutral', label: 'Objective vendor & cost optimization advisory' },
+      { value: 'ISO Certified', label: 'ISO 27001, ISO 20000-1 & ISO 9001 governed delivery' },
     ],
     tiers: [
       {
@@ -71,17 +71,17 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
         name: 'Enterprise Transformation',
         subtitle: 'For complex multi-region modernisation',
         specs: [
-          'Dedicated principal architect + CTO pod',
-          'M&A technical due diligence & integration',
-          'Full FinOps & AI adoption governance',
-          '24/7 NOC & incident escalation oversight',
+          'Dedicated principal architect + Virtual CTO pod',
+          'Scale-readiness & application modernization',
+          'Security & compliance governance',
+          'Always-on escalation & board-level oversight',
         ],
       },
     ],
     faqs: [
       {
         q: 'What organizations benefit from a Virtual CTO?',
-        a: 'Fast-growing SMBs, funded startups, and mid-market enterprises that need senior architectural leadership, vendor governance, and board-level tech strategy without $250k+ full-time executive overhead.',
+        a: 'Small and Medium Businesses (SMBs) and growing organizations that need senior architectural leadership, vendor & cost optimization, and board-level tech strategy without the cost and rigidity of a full-time CTO.',
       },
       {
         q: 'How is CYGNUSA Virtual CTO different from traditional consulting?',
@@ -89,41 +89,41 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
       },
       {
         q: 'Are your technology recommendations vendor-neutral?',
-        a: 'Yes, 100%. Our advisory is completely independent of software reseller quotas or proprietary hardware lock-in.',
+        a: 'Yes. Our advisory is independent and focused on translating your business vision into an executable, cost-optimized technology strategy.',
       },
       {
         q: 'How quickly can a Virtual CTO engagement start?',
-        a: 'We initiate our 360° Tech & Architecture Audit within 5 business days of kickoff and deliver an actionable 12-month roadmap in the first 30 days.',
+        a: 'We initiate our technology roadmap and architecture assessment promptly after kickoff and establish a clear execution cadence.',
       },
     ],
   },
   'managed-it-cloud': {
-    heroKicker: '24/7 Cloud & NOC Operations',
+    heroKicker: 'Shared IT Services & Cloud Operations',
     stats: [
-      { value: '99.9%', label: 'Guaranteed infrastructure uptime SLA' },
-      { value: '35%', label: 'Average monthly cloud spend reduction via FinOps' },
-      { value: '15 min', label: 'Critical severity-1 incident response time' },
+      { value: 'SLA-Driven', label: 'Predictable IT operations & always-on support model' },
+      { value: 'Zero Dependency', label: 'Zero person-dependent IT operations & governance' },
+      { value: 'ISO 20000-1', label: 'Certified IT service management & security controls' },
     ],
     tiers: [
       {
         name: 'Core Monitoring',
         subtitle: '24/7 observability & alerting',
         specs: [
-          '24/7/365 NOC telemetry & uptime checks',
-          'Automated daily immutable backups',
-          'Monthly patch & OS security updates',
-          'Standard business-hours escalation',
+          'IT helpdesk & remote support',
+          'Cloud infrastructure management',
+          'Network & device management',
+          'Backup, DR & monitoring',
         ],
       },
       {
         name: 'Managed Cloud Pro',
-        subtitle: 'Full multi-cloud SLA & FinOps',
+        subtitle: 'Full cloud management & SLA support',
         highlight: true,
         specs: [
-          'AWS, Azure & GCP unified management',
-          '99.9% uptime SLA with 15-min response',
-          'Quarterly FinOps cost rightsizing',
-          'Tested multi-region disaster recovery',
+          'AWS & Microsoft Azure infrastructure management',
+          'SLA-driven support model with always-on coverage',
+          'Vendor & cloud cost optimization',
+          'Backup, disaster recovery & continuous monitoring',
         ],
       },
       {
@@ -144,26 +144,26 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
       },
       {
         q: 'How do you reduce monthly cloud bills?',
-        a: 'Our FinOps engineers audit idle compute, rightsize instances, optimize storage tiers, and implement reserved/spot capacity strategies—typically saving 25–40%.',
+        a: 'We audit idle compute, rightsize instances, optimize storage tiers, and streamline licensing to lower IT cost without sacrificing reliability.',
       },
       {
         q: 'What happens during a critical outage?',
-        a: 'Our 24/7/365 NOC receives real-time telemetry alerts and initiates automated runbooks and senior SRE escalation within 15 minutes.',
+        a: 'Our always-on support model uses continuous monitoring, automated backups, and disaster recovery runbooks to restore operations rapidly under defined SLAs.',
       },
       {
         q: 'Do we retain full root and account ownership?',
-        a: 'Always. All cloud accounts, IAM roles, and Terraform infrastructure-as-code repositories remain 100% under your company ownership.',
+        a: 'Always. All cloud accounts, IAM roles, and infrastructure configurations remain under your company ownership.',
       },
     ],
   },
 };
 
 const DEFAULT_VSP_CONFIG: ServiceVspConfig = {
-  heroKicker: 'Enterprise Practice',
+  heroKicker: '6th Generation IT Practice',
   stats: [
-    { value: '99.9%', label: 'Production reliability & SLA commitment' },
-    { value: '40%', label: 'Average operational efficiency improvement' },
-    { value: '100%', label: 'ISO 27001 aligned delivery & code ownership' },
+    { value: '25+ Years', label: 'Leadership experience across IT & consulting' },
+    { value: '8 Regions', label: 'Global delivery across India, US, Europe & APAC' },
+    { value: 'ISO Certified', label: 'ISO 27001, ISO 20000-1 & ISO 9001 aligned delivery' },
   ],
   tiers: [
     {

@@ -5,9 +5,9 @@ import { ArrowRight, Cloud, Database, Globe, Play, ShieldCheck } from 'lucide-re
 import { motion, useReducedMotion } from 'framer-motion';
 
 const TRUST_INDICATORS = [
-  { icon: ShieldCheck, label: 'ISO 27001 Ready' },
-  { icon: Cloud, label: 'AWS, Azure & GCP Certified' },
-  { icon: Globe, label: '24/7 Global NOC & SOC' },
+  { icon: ShieldCheck, label: 'ISO 27001, 20000-1 & 9001 Certified' },
+  { icon: Cloud, label: 'Cloud & AI First Methodology' },
+  { icon: Globe, label: 'Global Delivery Model' },
 ] as const;
 
 const LAPTOP_SERVICE_ICONS = [

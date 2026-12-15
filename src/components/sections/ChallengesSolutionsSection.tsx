@@ -27,10 +27,7 @@ const SOLUTIONS = [
     description:
       'Deliver data faster with a more predictable user experience and guaranteed availability.',
     ctaHref: '/services/managed-it-cloud',
-    webinarLink: 'Watch Webinar',
-    quote:
-      "In healthcare, we can't compromise on reliability and performance — downtime directly impacts patient care.",
-    quoteAuthor: 'Mauro Guzelotto, VP Cloud Services, T-Systems',
+    webinarLink: 'Explore Cloud & MSP',
     imageUrl:
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
   },
@@ -43,9 +40,6 @@ const SOLUTIONS = [
       'Unify disparate silos, automate governance, and unlock enterprise intelligence with zero-friction pipelines.',
     ctaHref: '/services/ai-automation',
     webinarLink: 'Explore Architecture',
-    quote:
-      'Consolidating our distributed telemetry into a unified data architecture reduced analysis cycle times from weeks to hours.',
-    quoteAuthor: 'Siddharth N., Chief Data Officer, Coforge',
     imageUrl:
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
   },
@@ -57,10 +51,7 @@ const SOLUTIONS = [
     description:
       'Bridge on-premise resilience with multi-cloud agility across AWS, Azure, and private compute clusters.',
     ctaHref: '/services/managed-it-cloud',
-    webinarLink: 'Watch Briefing',
-    quote:
-      'CYGNUSA engineered our multi-region hybrid cloud mesh, eliminating failover downtime while slashing monthly waste by 32%.',
-    quoteAuthor: 'Rajeswaran M., VP of Cloud Infrastructure',
+    webinarLink: 'Explore Cloud Services',
     imageUrl:
       'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
   },
@@ -73,9 +64,6 @@ const SOLUTIONS = [
       'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical workloads.',
     ctaHref: '/solutions',
     webinarLink: 'View Blueprint',
-    quote:
-      'Having dedicated, SLA-backed compute nodes allowed our product engineering sprint teams to scale real-time processing seamlessly.',
-    quoteAuthor: 'Elena Rostova, Head of Infrastructure',
     imageUrl:
       'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80',
   },
@@ -85,12 +73,9 @@ const SOLUTIONS = [
     icon: Cpu,
     title: 'AI & Analytics',
     description:
-      'Operationalize private, self-hosted LLMs, automated document extraction, and high-precision RAG pipelines.',
+      'Operationalize AI workflows, API-based integrations, and decision intelligence dashboards.',
     ctaHref: '/services/ai-automation',
-    webinarLink: 'Watch AI Briefing',
-    quote:
-      'CYGNUSA built private, self-hosted enterprise AI models keeping our proprietary IP 100% secure while automating 70% of validation.',
-    quoteAuthor: 'Karthik Sundaram, VP Digital Transformation',
+    webinarLink: 'Explore AI Services',
     imageUrl:
       'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
   },
@@ -100,12 +85,9 @@ const SOLUTIONS = [
     icon: ShieldCheck,
     title: 'Data Protection & Resilience',
     description:
-      'Immutable air-gapped backups, Zero-Trust access, and rapid automated disaster recovery against ransomware.',
+      'Endpoint Detection & Response (EDR), anti-ransomware, continuous monitoring, and backup & disaster recovery.',
     ctaHref: '/services/security-compliance',
-    webinarLink: 'Access Framework',
-    quote:
-      'Their Zero-Trust architecture and automated failover passed rigorous ISO 27001 audits without a single defect.',
-    quoteAuthor: 'David Chen, CISO',
+    webinarLink: 'Explore Security',
     imageUrl:
       'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
   },
@@ -115,12 +97,9 @@ const SOLUTIONS = [
     icon: CheckCircle2,
     title: 'Customer Guarantees & SLAs',
     description:
-      'Backed by 99.9% uptime commitments, sub-15-minute critical incident response, and SLA-enforced velocity.',
+      'Backed by SLA-driven support models, proactive monitoring, and transparent governance.',
     ctaHref: '/about',
-    webinarLink: 'Review SLAs',
-    quote:
-      "CYGNUSA doesn't just promise availability; their contractual SLAs give our executive board complete peace of mind.",
-    quoteAuthor: 'Anand V., Director of Operations, TVS Group',
+    webinarLink: 'About CYGNUSA',
     imageUrl:
       'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80',
   },
@@ -128,14 +107,11 @@ const SOLUTIONS = [
     id: 'flexible-consumption',
     number: '08',
     icon: TrendingUp,
-    title: 'Flexible Consumption & FinOps',
+    title: 'Vendor & Cost Optimization',
     description:
-      'Predictable OpEx models, transparent fractional Virtual CTO engagements, and rightsized cloud cost governance.',
+      'Transparent pricing & governance, fractional Virtual CTO engagements, and software license optimization.',
     ctaHref: '/services/virtual-cto',
-    webinarLink: 'Explore FinOps',
-    quote:
-      'Fractional Virtual CTO advisory helped us avoid a $250k executive salary while steering our architecture towards 35% higher margins.',
-    quoteAuthor: 'Marcus Thorne, Chief Financial Officer',
+    webinarLink: 'Explore Virtual CTO',
     imageUrl:
       'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
   },
