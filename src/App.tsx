@@ -1,4 +1,4 @@
-import React, { useEffect, lazy } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
@@ -64,6 +64,7 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <ScrollToTop />
         <MainLayout>
+          <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-cygnusa-cosmic border-t-transparent animate-spin" /></div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -88,6 +89,7 @@ export const App: React.FC = () => {
             <Route path="/thought_leadership/*" element={<Navigate to="/insights" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </MainLayout>
       </BrowserRouter>
     </HelmetProvider>

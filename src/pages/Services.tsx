@@ -102,59 +102,75 @@ export const Services: React.FC = () => {
         />
 
         <Container className="relative z-10">
-          <div className="max-w-4xl space-y-5">
-            <SectionEyebrow align="left">
+          <div className="max-w-4xl mx-auto text-center space-y-5">
+            <SectionEyebrow>
               Enterprise Service Practices
             </SectionEyebrow>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-heading text-cygnusa-void tracking-tight leading-[1.12]">
               Enterprise Technology <br />
               <span className="text-cygnusa-sky">Engineered to Scale</span>
             </h1>
-            <p className="text-base sm:text-lg text-cygnusa-mist font-sans leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-cygnusa-mist font-sans leading-relaxed max-w-3xl mx-auto">
               We deliver structured technology consulting, modern software engineering, and 24/7 managed infrastructure operations tailored to fast-growth SMBs and established enterprises worldwide.
             </p>
           </div>
 
           {/* Key Value Strip with Meaningful Multi-Brand Colour Distribution */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-200">
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green shadow-sm shrink-0">
+            <div className="group relative overflow-hidden flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 hover:border-cygnusa-sky/50 transition-all duration-300 ease-out cursor-default">
+              <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green shadow-sm shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">ISO 27001 Certified</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">ISO 27001 Certified</span>
                 <span className="text-xs text-cygnusa-mist">Audit-Ready Controls</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-cygnusa-cosmic shadow-sm shrink-0">
+            <div className="group relative overflow-hidden flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 hover:border-cygnusa-sky/50 transition-all duration-300 ease-out cursor-default">
+              <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-cygnusa-cosmic shadow-sm shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">99.9% Uptime SLA</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">99.9% Uptime SLA</span>
                 <span className="text-xs text-cygnusa-mist">24/7/365 NOC Guard</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-cygnusa-sky shadow-sm shrink-0">
+            <div className="group relative overflow-hidden flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 hover:border-cygnusa-sky/50 transition-all duration-300 ease-out cursor-default">
+              <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-cygnusa-sky shadow-sm shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <Server className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">Multi-Cloud Ready</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">Multi-Cloud Ready</span>
                 <span className="text-xs text-cygnusa-mist">AWS • Azure • GCP</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-cosmic to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-              <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-cygnusa-violet shadow-sm shrink-0">
+            <div className="group relative overflow-hidden flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 hover:border-cygnusa-sky/50 transition-all duration-300 ease-out cursor-default">
+              <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-cygnusa-violet shadow-sm shrink-0 group-hover:scale-110 transition-transform duration-300">
                 <Layers className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-sm font-bold font-heading text-cygnusa-void">100% IP Ownership</span>
+                <span className="block text-sm font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300">100% IP Ownership</span>
                 <span className="text-xs text-cygnusa-mist">Full Code Custody</span>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-violet via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+              />
             </div>
           </div>
         </Container>
@@ -198,7 +214,7 @@ export const Services: React.FC = () => {
                 <div
                   key={service.id}
                   id={service.slug}
-                  className="bg-white border border-cygnusa-border rounded-xl shadow-card overflow-hidden hover:border-cygnusa-sky/60 hover:shadow-lg transition-all duration-300 group scroll-mt-28"
+                  className="relative bg-white border border-cygnusa-border rounded-xl shadow-card overflow-hidden hover:border-cygnusa-sky/60 hover:shadow-2xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 transition-all duration-300 ease-out group scroll-mt-28"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                     {/* Visual Media Column (5 cols) */}
@@ -300,6 +316,10 @@ export const Services: React.FC = () => {
                       </div>
                     </div>
                   </div>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                  />
                 </div>
               );
             })}
@@ -329,8 +349,8 @@ export const Services: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Step 1 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
-              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
+            <div className="bg-white/5 hover:bg-white/[0.09] border border-white/10 hover:border-cygnusa-sky/60 rounded-xl p-8 backdrop-blur-sm relative overflow-hidden group hover:-translate-y-2 hover:shadow-2xl hover:shadow-cygnusa-sky/15 transition-all duration-300 ease-out cursor-default">
+              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 group-hover:text-cygnusa-sky transition-colors duration-300 block mb-4">
                 01
               </span>
               <h3 className="text-xl font-bold font-heading mb-2 text-white">
@@ -349,11 +369,15 @@ export const Services: React.FC = () => {
                   <span>Vendor Cost Rationalization</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
-              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
+            <div className="bg-white/5 hover:bg-white/[0.09] border border-white/10 hover:border-cygnusa-sky/60 rounded-xl p-8 backdrop-blur-sm relative overflow-hidden group hover:-translate-y-2 hover:shadow-2xl hover:shadow-cygnusa-sky/15 transition-all duration-300 ease-out cursor-default">
+              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 group-hover:text-cygnusa-sky transition-colors duration-300 block mb-4">
                 02
               </span>
               <h3 className="text-xl font-bold font-heading mb-2 text-white">
@@ -372,11 +396,15 @@ export const Services: React.FC = () => {
                   <span>DevSecOps &amp; Security Scans</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white/5 border border-white/10 rounded-xl p-8 backdrop-blur-sm relative group hover:border-cygnusa-sky/50 transition-colors">
-              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 block mb-4">
+            <div className="bg-white/5 hover:bg-white/[0.09] border border-white/10 hover:border-cygnusa-sky/60 rounded-xl p-8 backdrop-blur-sm relative overflow-hidden group hover:-translate-y-2 hover:shadow-2xl hover:shadow-cygnusa-sky/15 transition-all duration-300 ease-out cursor-default">
+              <span className="text-4xl font-extrabold font-mono text-cygnusa-sky/40 group-hover:text-cygnusa-sky transition-colors duration-300 block mb-4">
                 03
               </span>
               <h3 className="text-xl font-bold font-heading mb-2 text-white">
@@ -395,6 +423,10 @@ export const Services: React.FC = () => {
                   <span>Continuous FinOps Optimization</span>
                 </div>
               </div>
+              <span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-sky via-cygnusa-gold to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+              />
             </div>
           </div>
         </Container>

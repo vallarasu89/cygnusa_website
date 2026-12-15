@@ -612,29 +612,28 @@ export const InteractiveGlobe3D: React.FC = () => {
 
   return (
     <div ref={containerRef} className="w-full text-[#0F172A] space-y-10">
-      {/* Top Split Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-3">
-            <span className="w-6 sm:w-8 h-[2px] bg-cygnusa-gold shrink-0 rounded-full" aria-hidden="true" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] font-heading text-cygnusa-cosmic">
-              Global delivery presence
-            </span>
-          </div>
-
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-tight leading-[1.14]">
-            Engineering from Chennai.{' '}
-            <span className="text-cygnusa-sky block sm:inline">
-              Operating worldwide.
-            </span>
-          </h2>
+      {/* Centered Header */}
+      <div className="max-w-3xl mx-auto text-center space-y-4">
+        <div className="inline-flex items-center justify-center gap-3">
+          <span className="w-6 sm:w-8 h-[2px] bg-cygnusa-gold shrink-0 rounded-full" aria-hidden="true" />
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] font-heading text-cygnusa-cosmic">
+            Global delivery presence
+          </span>
+          <span className="w-6 sm:w-8 h-[2px] bg-cygnusa-gold shrink-0 rounded-full" aria-hidden="true" />
         </div>
 
-        <div className="max-w-xl space-y-4">
-          <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans">
-            Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5">
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold text-cygnusa-void tracking-tight leading-[1.14]">
+          Engineering from Chennai.{' '}
+          <span className="text-cygnusa-sky block sm:inline">
+            Operating worldwide.
+          </span>
+        </h2>
+
+        <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
+          Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
             {[
               { value: '3 Continents', label: 'Active Delivery' },
               { value: '24/7', label: 'NOC & SOC' },
@@ -649,7 +648,6 @@ export const InteractiveGlobe3D: React.FC = () => {
               </span>
             ))}
           </div>
-        </div>
       </div>
 
       {/* Main White Command Stage: Globe Left + Spotlight & 2-Col Hub Grid Right */}

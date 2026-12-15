@@ -137,7 +137,7 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Operationalize private AI models, automated ETL data pipelines, and workflow bots that eliminate administrative drag.',
     overview: 'Unlock enterprise intelligence without compromising data sovereignty. We build private, enterprise-grade AI assistants that query your internal document repositories, automate customer triage, and extract data from complex commercial documents in seconds.',
     iconName: 'Sparkles',
-    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80',
     heroImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=80',
     accentType: 'cyan', // Akasha Cyan: Data vis, charts, infographic accents
     statHighlight: { value: '10x', label: 'Document Automation' },

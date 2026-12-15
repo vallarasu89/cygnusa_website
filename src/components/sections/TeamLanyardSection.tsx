@@ -109,17 +109,15 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       <section id="leadership" className="py-12 md:py-16 bg-white border-b border-cygnusa-border overflow-hidden scroll-mt-28">
         <Container>
-          {/* Split Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-cygnusa-border/70">
-            <div className="max-w-2xl space-y-3">
-              <SectionEyebrow align="left">
-                Office of the Founder &amp; Managing Director
-              </SectionEyebrow>
-              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
-                Visionary Leadership &amp; Strategic Governance
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed max-w-md">
+          {/* Centered Section Header */}
+          <div className="max-w-3xl mx-auto text-center space-y-3 mb-8 pb-5 border-b border-cygnusa-border/70">
+            <SectionEyebrow>
+              Office of the Founder &amp; Managing Director
+            </SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-tight">
+              Visionary Leadership &amp; Strategic Governance
+            </h2>
+            <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed max-w-2xl mx-auto">
               Founded on the bedrock principle of senior technology accountability, business-first engineering, and mission-critical cloud modernization.
             </p>
           </div>
@@ -133,16 +131,20 @@ export const TeamLanyardSection: React.FC = () => {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left: Circular Portrait & Identity (4 cols) */}
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center sm:items-start lg:items-center text-center sm:text-left lg:text-center gap-4">
-                <div className="relative shrink-0">
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="group relative shrink-0 cursor-default"
+                >
                   <img
                     src={founder.avatarUrl}
                     alt={founder.name}
-                    className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top ring-4 ring-cygnusa-gold/35 shadow-lg"
+                    className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top ring-4 ring-cygnusa-gold/35 group-hover:ring-cygnusa-sky/70 group-hover:scale-105 group-hover:shadow-2xl group-hover:shadow-cygnusa-sky/25 transition-all duration-300 ease-out shadow-lg"
                   />
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-cygnusa-gold text-cygnusa-void text-[10px] font-bold uppercase tracking-wider font-heading shadow-sm">
+                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-cygnusa-gold text-cygnusa-void group-hover:bg-cygnusa-sky group-hover:text-white group-hover:scale-105 transition-all duration-300 text-[10px] font-bold uppercase tracking-wider font-heading shadow-sm">
                     {founder.empId}
                   </span>
-                </div>
+                </motion.div>
                 <div className="space-y-1 pt-1">
                   <h3 className="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
                     {founder.name}
@@ -159,7 +161,7 @@ export const TeamLanyardSection: React.FC = () => {
 
               {/* Right: Quote, Bio, Metrics & Core Focus (8 cols) */}
               <div className="lg:col-span-8 space-y-5">
-                <blockquote className="border-l-4 border-cygnusa-gold bg-white/5 rounded-r-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-100 leading-relaxed font-sans italic">
+                <blockquote className="border-l-4 border-cygnusa-gold bg-white/5 hover:bg-white/[0.08] hover:border-cygnusa-sky rounded-r-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-100 leading-relaxed font-sans italic transition-all duration-300">
                   &ldquo;At CYGNUSA, we build technology partnerships anchored in executive accountability, uncompromising cybersecurity, and outcome-driven cloud architectures for global enterprises.&rdquo;
                 </blockquote>
 
@@ -168,31 +170,43 @@ export const TeamLanyardSection: React.FC = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
-                    <span className="block text-sm font-bold font-heading text-cygnusa-gold">
+                  <div className="group relative overflow-hidden px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cygnusa-sky/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-cygnusa-sky/10 transition-all duration-300 cursor-default">
+                    <span className="block text-sm font-bold font-heading text-cygnusa-gold group-hover:text-amber-300 transition-colors duration-300">
                       {founder.experience}
                     </span>
                     <span className="text-[11px] text-slate-400 font-sans">
                       Executive Leadership
                     </span>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
                   </div>
-                  <div className="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <div className="group relative overflow-hidden px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cygnusa-sky/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-cygnusa-sky/10 transition-all duration-300 cursor-default">
                     <span className="block text-sm font-bold font-heading text-white flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-cygnusa-green" />
+                      <ShieldCheck className="w-4 h-4 text-cygnusa-green group-hover:scale-110 transition-transform duration-300" />
                       ISO 27001
                     </span>
                     <span className="text-[11px] text-slate-400 font-sans">
                       Security Cleared Governance
                     </span>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
                   </div>
-                  <div className="px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <div className="group relative overflow-hidden px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cygnusa-sky/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-cygnusa-sky/10 transition-all duration-300 cursor-default">
                     <span className="block text-sm font-bold font-heading text-white flex items-center gap-1.5">
-                      <Award className="w-4 h-4 text-cygnusa-gold" />
+                      <Award className="w-4 h-4 text-cygnusa-gold group-hover:scale-110 transition-transform duration-300" />
                       2 Hubs
                     </span>
                     <span className="text-[11px] text-slate-400 font-sans">
                       Chennai HQ &amp; IIT Guwahati
                     </span>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
                   </div>
                 </div>
 
@@ -203,7 +217,7 @@ export const TeamLanyardSection: React.FC = () => {
                   {founder.specialties.map((spec, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-white font-sans"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-cygnusa-sky/20 border border-white/15 hover:border-cygnusa-sky/60 hover:-translate-y-0.5 transition-all duration-200 text-[11px] font-semibold text-white font-sans cursor-default"
                     >
                       <CheckCircle2 className="w-3 h-3 text-cygnusa-green shrink-0" />
                       <span>{spec}</span>
@@ -221,22 +235,22 @@ export const TeamLanyardSection: React.FC = () => {
       {/* ========================================================================= */}
       <section id="team" className="py-20 md:py-28 bg-slate-50 border-b border-cygnusa-border overflow-hidden">
         <Container>
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <div className="max-w-2xl">
-              <SectionEyebrow align="left" className="mb-3">
+          {/* Centered Header */}
+          <div className="max-w-3xl mx-auto text-center space-y-5 mb-12 sm:mb-14">
+            <div className="space-y-3">
+              <SectionEyebrow>
                 Official Access Credentials
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-slate-950 tracking-tight leading-tight">
                 Engineering &amp; Technical Specialists
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 font-sans leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto">
                 Interact with the live 3D swinging lanyard badge in the center, and rotate across specialist access credentials in the 3D gallery.
               </p>
             </div>
 
             {/* Department Filter Pills */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               {departments.map((dept) => (
                 <button
                   key={dept}

@@ -80,28 +80,24 @@ export const Solutions: React.FC = () => {
       <section className="bg-cygnusa-void text-white py-12 sm:py-16 md:py-24 border-b border-slate-800">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <Reveal className="lg:col-span-7 space-y-5">
-              <SectionEyebrow align="left" variant="dark">
+            <Reveal className="lg:col-span-7 text-center space-y-5">
+              <SectionEyebrow variant="dark">
                 Architectural Solutions
               </SectionEyebrow>
               <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
                 Unified Technology for Business Growth
               </h1>
-              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed max-w-2xl mx-auto">
                 We design and implement resilient digital architectures that break down operational data silos, optimize infrastructure costs, and prepare enterprises for AI and multi-cloud scale.
               </p>
 
-              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                 <Button
                   href="/contact"
                   variant="primary"
                   size="lg"
                   withArrow
-<<<<<<< HEAD
                   className="w-full sm:w-auto justify-center rounded-[5px] bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
-=======
-                  className="bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void px-7 py-3 text-sm font-bold shadow-md"
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
                 >
                   Discuss Your Architecture
                 </Button>
@@ -109,11 +105,7 @@ export const Solutions: React.FC = () => {
                   href="/services"
                   variant="outline"
                   size="lg"
-<<<<<<< HEAD
                   className="w-full sm:w-auto justify-center rounded-[5px] border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
-=======
-                  className="border-white/30 bg-transparent text-white hover:bg-white hover:text-cygnusa-void px-6 py-3 text-sm font-semibold"
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
                 >
                   Explore Underlying Services
                 </Button>
@@ -130,19 +122,23 @@ export const Solutions: React.FC = () => {
                   <a
                     key={sol.id}
                     href={`#${sol.slug}`}
-<<<<<<< HEAD
-                    className="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-cygnusa-void/80 border border-white/10 hover:border-cygnusa-gold/50 hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-lg text-xs font-medium text-slate-200 hover:text-white transition-all duration-200"
-=======
-                    className="group flex items-center justify-between px-4 py-2.5 rounded-full bg-cygnusa-void/70 border border-white/10 hover:border-cygnusa-sky text-xs font-medium text-slate-200 hover:text-white transition-colors"
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
+                    className="group relative overflow-hidden flex items-center justify-between px-3.5 py-3 rounded-xl bg-cygnusa-void/80 border border-white/10 hover:border-cygnusa-gold/50 hover:bg-white/[0.08] hover:-translate-y-1 hover:shadow-lg hover:shadow-cygnusa-sky/10 text-xs font-medium text-slate-200 hover:text-white transition-all duration-300"
                   >
-                    <span className="truncate flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                    />
+                    <span className="relative z-10 truncate flex items-center gap-2">
                       <span className="text-cygnusa-gold/80 group-hover:text-cygnusa-gold font-heading font-bold">
                         0{idx + 1}.
                       </span>
                       <span className="truncate">{sol.title}</span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-cygnusa-sky group-hover:text-cygnusa-gold shrink-0 ml-2 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200" />
+                    <ArrowRight className="relative z-10 w-3.5 h-3.5 text-cygnusa-sky group-hover:text-cygnusa-gold shrink-0 ml-2 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-200" />
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
                   </a>
                 ))}
               </div>
@@ -157,7 +153,7 @@ export const Solutions: React.FC = () => {
       <div ref={subNavSentinelRef} className="h-0" aria-hidden="true" />
       <nav
         aria-label="Solutions navigation"
-        className="sticky top-0 z-50 bg-white border-b border-cygnusa-border shadow-subtle"
+        className="sticky top-0 z-30 bg-white border-b border-cygnusa-border shadow-subtle"
       >
         <Container>
           <div className="flex items-center justify-between gap-2 sm:gap-4 py-3">
@@ -178,9 +174,13 @@ export const Solutions: React.FC = () => {
                 <a
                   key={sol.id}
                   href={`#${sol.slug}`}
-                  className="hover:text-cygnusa-cosmic transition-colors shrink-0"
+                  className="group relative px-3.5 py-1.5 rounded-full hover:bg-cygnusa-ether hover:text-cygnusa-cosmic hover:-translate-y-0.5 transition-all duration-200 shrink-0"
                 >
-                  {sol.title}
+                  <span>{sol.title}</span>
+                  <span
+                    aria-hidden
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-[2px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold rounded-full transition-all duration-300 group-hover:w-3/4"
+                  />
                 </a>
               ))}
             </div>
@@ -246,8 +246,11 @@ export const Solutions: React.FC = () => {
                     isEven ? 'lg:order-1' : 'lg:order-2'
                   )}
                 >
-<<<<<<< HEAD
-                  <div className="relative w-full rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card group flex flex-col justify-between min-h-[300px]">
+                  <div className="relative w-full rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card hover:shadow-2xl hover:shadow-cygnusa-sky/15 hover:-translate-y-1.5 hover:border-cygnusa-sky/50 transition-all duration-300 ease-out group flex flex-col justify-between min-h-[300px]">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-y-0 left-[-60%] z-20 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                    />
                     <img
                       src={sol.imageUrl}
                       alt={sol.title}
@@ -261,7 +264,7 @@ export const Solutions: React.FC = () => {
 
                     {/* Top-Left Icon Badge */}
                     <div className="relative z-10 p-5 flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-xl bg-cygnusa-void/85 backdrop-blur-md border border-cygnusa-gold/50 flex items-center justify-center text-cygnusa-gold shadow-lg">
+                      <div className="w-11 h-11 rounded-xl bg-cygnusa-void/85 backdrop-blur-md border border-cygnusa-gold/50 group-hover:border-cygnusa-sky/70 group-hover:scale-110 group-hover:text-cygnusa-sky transition-all duration-300 flex items-center justify-center text-cygnusa-gold shadow-lg">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="px-3 py-1 rounded-full bg-cygnusa-void/80 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase tracking-wider text-slate-200 font-heading">
@@ -271,24 +274,7 @@ export const Solutions: React.FC = () => {
 
                     {/* Bottom Benchmark Overlay */}
                     <div className="relative z-10 p-5 sm:p-6">
-                      <div className="rounded-xl bg-cygnusa-void/85 backdrop-blur-md border border-white/15 p-4 flex items-center justify-between gap-4">
-=======
-                  <Reveal className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void shadow-card hover:shadow-xl transition-all duration-300 group">
-                    <div className="absolute top-0 inset-x-0 z-10 h-1 bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-cosmic/80 to-cygnusa-gold/80 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-                    <div className="aspect-[16/10] w-full overflow-hidden">
-                      <img
-                        src={sol.imageUrl}
-                        alt={sol.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="p-5 bg-cygnusa-void text-white flex items-center justify-between gap-4 border-t border-white/10">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-cygnusa-cosmic flex items-center justify-center text-white shrink-0">
-                          <Icon className="w-5 h-5" />
-                        </div>
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
+                      <div className="rounded-xl bg-cygnusa-void/85 backdrop-blur-md border border-white/15 group-hover:border-cygnusa-sky/40 transition-colors duration-300 p-4 flex items-center justify-between gap-4">
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-heading block">
                             Verified Benchmark
@@ -302,7 +288,11 @@ export const Solutions: React.FC = () => {
                         </span>
                       </div>
                     </div>
-                  </Reveal>
+                    <span
+                      aria-hidden
+                      className="absolute bottom-0 left-0 z-20 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover:w-full"
+                    />
+                  </div>
                 </div>
 
                 {/* Friction vs Outcomes + Action Bar (7 cols) */}
@@ -315,7 +305,11 @@ export const Solutions: React.FC = () => {
 
                   {/* 2-Column Friction Points vs Business Outcomes */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="group/card bg-white p-5 rounded-xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-gold/50 transition-all duration-300 space-y-2.5">
+                    <div className="group/card relative overflow-hidden bg-white p-5 rounded-xl border border-cygnusa-border shadow-subtle hover:shadow-xl hover:shadow-cygnusa-gold/10 hover:-translate-y-1.5 hover:border-cygnusa-gold/60 transition-all duration-300 ease-out space-y-2.5 cursor-default">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover/card:left-[130%] group-hover/card:opacity-100"
+                      />
                       <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-void flex items-center gap-1.5 font-heading">
                         <AlertCircle className="w-4 h-4 text-cygnusa-gold shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
                         Common Friction Points
@@ -328,9 +322,17 @@ export const Solutions: React.FC = () => {
                           </li>
                         ))}
                       </ul>
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-gold via-amber-400 to-cygnusa-sky transition-all duration-500 group-hover/card:w-full"
+                      />
                     </div>
 
-                    <div className="group/card bg-white p-5 rounded-xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:-translate-y-1 hover:border-cygnusa-green/50 transition-all duration-300 space-y-2.5">
+                    <div className="group/card relative overflow-hidden bg-white p-5 rounded-xl border border-cygnusa-border shadow-subtle hover:shadow-xl hover:shadow-cygnusa-green/10 hover:-translate-y-1.5 hover:border-cygnusa-green/60 transition-all duration-300 ease-out space-y-2.5 cursor-default">
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover/card:left-[130%] group-hover/card:opacity-100"
+                      />
                       <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic flex items-center gap-1.5 font-heading">
                         <CheckCircle2 className="w-4 h-4 text-cygnusa-green shrink-0 transition-transform duration-300 group-hover/card:scale-110" />
                         Delivered Outcomes
@@ -343,6 +345,10 @@ export const Solutions: React.FC = () => {
                           </li>
                         ))}
                       </ul>
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-green via-cygnusa-sky to-cygnusa-cosmic transition-all duration-500 group-hover/card:w-full"
+                      />
                     </div>
                   </div>
 
@@ -353,17 +359,13 @@ export const Solutions: React.FC = () => {
                       variant="primary"
                       size="md"
                       withArrow
-<<<<<<< HEAD
                       className="w-full sm:w-auto justify-center rounded-[5px] bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
-=======
-                      className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white"
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
                     >
                       Discuss Your Architecture
                     </Button>
 
                     {relatedServices.length > 0 && (
-                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1.5 text-xs">
+                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
                         <span className="text-cygnusa-mist font-medium">
                           Related Services:
                         </span>

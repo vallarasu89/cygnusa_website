@@ -4,10 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { contactFormSchema, ContactFormData } from '@/lib/validation';
 import { SERVICES } from '@/data/services';
 import { Button } from '@/components/common/Button';
-<<<<<<< HEAD
 import { SearchableDropdown } from '@/components/common/SearchableDropdown';
-import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-=======
 import { submitInquiry, SubmissionResult } from '@/lib/formSubmission';
 import {
   CheckCircle2,
@@ -25,7 +22,6 @@ const BUDGET_RANGES = [
   '$75,000+ / Enterprise Program',
   'To Be Scoped Together',
 ];
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
 
 export const ContactForm: React.FC = () => {
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
@@ -126,12 +122,6 @@ export const ContactForm: React.FC = () => {
         </p>
       </div>
 
-<<<<<<< HEAD
-      {serverError && (
-        <div className="p-3 bg-red-50 border border-cygnusa-error/40 text-red-500 text-xs rounded-[5px] flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{serverError}</span>
-=======
       {submissionResult && (
         <div className="p-4 bg-amber-50 border border-amber-200 text-amber-950 text-xs sm:text-sm rounded-lg space-y-3">
           <div className="flex items-start gap-2.5">
@@ -160,7 +150,6 @@ export const ContactForm: React.FC = () => {
               )}
             </div>
           )}
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
         </div>
       )}
 
@@ -266,28 +255,6 @@ export const ContactForm: React.FC = () => {
         </div>
       </div>
 
-<<<<<<< HEAD
-      {/* Service Interested In */}
-      <div>
-        <label
-          htmlFor="service"
-          className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
-        >
-          Service of Interest <span className="text-red-500">*</span>
-        </label>
-        <SearchableDropdown
-          id="service"
-          value={watch('service')}
-          onChange={(val) => setValue('service', val, { shouldValidate: true })}
-          options={serviceOptions}
-          placeholder="Select options"
-          searchPlaceholder="Search input"
-          error={Boolean(errors.service)}
-        />
-        {errors.service && (
-          <span className="text-xs text-red-500 mt-1 block">
-            {errors.service.message}
-=======
       {/* Grid: Service & Budget Range */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -295,28 +262,19 @@ export const ContactForm: React.FC = () => {
             htmlFor="service"
             className="block text-xs font-semibold uppercase tracking-wider text-cygnusa-void mb-1.5 font-heading"
           >
-            Service of Interest <span className="text-cygnusa-error">*</span>
+            Service of Interest <span className="text-red-500">*</span>
           </label>
-          <select
+          <SearchableDropdown
             id="service"
-            {...register('service')}
-            aria-invalid={Boolean(errors.service)}
-            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all text-cygnusa-void ${
-              errors.service ? 'border-cygnusa-error' : 'border-cygnusa-border'
-            }`}
-          >
-            <option value="">Select a capability...</option>
-            {SERVICES.map((s) => (
-              <option key={s.id} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-            <option value="General Strategic IT Inquiry">
-              General Strategic IT Consulting
-            </option>
-          </select>
+            value={watch('service')}
+            onChange={(val) => setValue('service', val, { shouldValidate: true })}
+            options={serviceOptions}
+            placeholder="Select options"
+            searchPlaceholder="Search input"
+            error={Boolean(errors.service)}
+          />
           {errors.service && (
-            <span className="text-xs text-cygnusa-error mt-1 block">
+            <span className="text-xs text-red-500 mt-1 block">
               {errors.service.message}
             </span>
           )}
@@ -355,7 +313,6 @@ export const ContactForm: React.FC = () => {
             {attachment
               ? `${attachment.name} (${Math.round(attachment.size / 1024)} KB)`
               : 'Attach RFP, architecture PDF, or spec (.pdf, .doc, .docx)'}
->>>>>>> 3741fbdd6784259e404c5f18153f3805a047cd48
           </span>
           <input
             type="file"
@@ -392,13 +349,13 @@ export const ContactForm: React.FC = () => {
       </div>
 
       {/* Submit Button */}
-      <div className="pt-2">
+      <div className="pt-2 flex justify-center">
         <Button
           type="submit"
           variant="primary"
           size="lg"
           disabled={isSubmitting}
-          className="w-full rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold shadow-sm"
+          className="w-full sm:w-auto sm:min-w-[280px] px-10 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold shadow-sm"
         >
           {isSubmitting ? (
             <span className="flex items-center gap-2">

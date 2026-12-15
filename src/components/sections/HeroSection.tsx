@@ -8,7 +8,7 @@ import heroBannerBg from '@/assets/images/Iinformation-technology.jpg';
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative bg-cygnusa-void text-white py-20 sm:py-24 lg:py-32 border-b border-slate-800 overflow-hidden">
+    <section className="relative bg-cygnusa-void text-white pt-28 pb-16 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32 border-b border-slate-800 overflow-hidden">
       {/* Full-Bleed Background Photography + Enterprise Gradient Scrim */}
       <div className="absolute inset-0 z-0 bg-slate-950">
         <img

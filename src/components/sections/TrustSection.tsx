@@ -246,8 +246,14 @@ export const TrustSection: React.FC = () => {
           </div>
 
           {/* Mobile & Tablet Responsive Hex Grid (< lg) */}
-          <div className="relative z-10 lg:hidden space-y-8">
-            <div className="flex justify-center">
+          <div className="relative z-10 lg:hidden space-y-6">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {CLIENT_LOGOS.slice(0, 12).map((brand, idx) => (
+                <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.3)} />
+              ))}
+            </div>
+
+            <div className="flex justify-center py-2">
               <div
                 style={{ clipPath: HEX_CLIP }}
                 className="w-36 h-40 bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-cosmic flex items-center justify-center p-4 shadow-xl"
@@ -261,8 +267,8 @@ export const TrustSection: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {CLIENT_LOGOS.map((brand, idx) => (
-                <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.35)} />
+              {CLIENT_LOGOS.slice(12, 24).map((brand, idx) => (
+                <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.3)} />
               ))}
             </div>
           </div>

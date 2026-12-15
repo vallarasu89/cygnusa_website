@@ -50,8 +50,12 @@ export const InsightsSection: React.FC = () => {
             return (
               <article
                 key={item.id}
-                className="bg-white border border-cygnusa-border rounded-[10px] overflow-hidden shadow-card hover:shadow-card-hover hover:border-cygnusa-sky/50 transition-all duration-200 flex flex-col justify-between group"
+                className="relative bg-white border border-cygnusa-border rounded-[10px] overflow-hidden shadow-card hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-2 hover:border-cygnusa-sky/45 transition-all duration-300 ease-out flex flex-col justify-between group"
               >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
+                />
                 <div>
                   {/* Top Real Photography Banner */}
                   <div className="aspect-[16/10] w-full relative overflow-hidden bg-cygnusa-void">
@@ -91,12 +95,16 @@ export const InsightsSection: React.FC = () => {
                 <div className="p-6 pt-0">
                   <Link
                     to={`/insights/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-sky-hover group"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-sky hover:text-cygnusa-sky-hover"
                   >
                     <span>Read the article</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
+                />
               </article>
             );
           })}

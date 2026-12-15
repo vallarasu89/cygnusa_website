@@ -109,7 +109,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
               <Reveal key={item.id} delay={idx * 0.08}>
                 <Link
                   to={item.ctaHref}
-                  className="group relative block rounded-2xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 min-h-[380px] sm:min-h-[420px] flex flex-col justify-between p-6 sm:p-8"
+                  className="group relative block rounded-2xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 min-h-[340px] sm:min-h-[420px] flex flex-col justify-between p-5 sm:p-8"
                 >
                   {/* Full-Bleed Background Photography */}
                   <img
@@ -123,20 +123,20 @@ export const PlatformCapabilitiesSection: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/80 to-cygnusa-void/35 group-hover:via-cygnusa-cosmic-navy/75 transition-colors duration-300" />
 
                   {/* Top Overlay Row */}
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-cygnusa-void/80 backdrop-blur-sm border border-white/15 text-[11px] font-bold uppercase tracking-wider text-sky-300 font-heading">
-                      <Icon className="w-3.5 h-3.5 text-cygnusa-sky" />
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-[6px] bg-cygnusa-void/80 backdrop-blur-sm border border-white/15 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sky-300 font-heading">
+                      <Icon className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
                       <span>
                         {item.number} · {item.tag}
                       </span>
                     </span>
-                    <span className="px-3 py-1 rounded-[6px] bg-white/95 text-cygnusa-void text-[11px] font-bold font-heading shadow-sm shrink-0">
+                    <span className="px-2.5 sm:px-3 py-1 rounded-[6px] bg-white/95 text-cygnusa-void text-[10px] sm:text-[11px] font-bold font-heading shadow-sm shrink-0">
                       {item.metric}
                     </span>
                   </div>
 
                   {/* Bottom Content Overlaid on Image */}
-                  <div className="relative z-10 mt-auto pt-14 space-y-3.5">
+                  <div className="relative z-10 mt-auto pt-10 sm:pt-14 space-y-3 sm:space-y-3.5">
                     <h3 className="text-xl sm:text-2xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-snug">
                       {item.title}
                     </h3>

@@ -22,8 +22,8 @@ export const Products: React.FC = () => {
 
       <section className="bg-cygnusa-void text-white py-16 md:py-24 border-b border-slate-800">
         <Container>
-          <Reveal className="max-w-3xl space-y-4">
-            <SectionEyebrow align="left" variant="dark">
+          <Reveal className="max-w-3xl mx-auto text-center space-y-4">
+            <SectionEyebrow align="center" variant="dark">
               Enterprise Software
             </SectionEyebrow>
             <h1 className="text-3xl sm:text-5xl lg:text-[46px] font-bold font-heading text-white tracking-tight leading-[1.12]">
