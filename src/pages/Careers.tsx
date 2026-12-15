@@ -39,26 +39,26 @@ export const Careers: React.FC = () => {
         secondaryCta={{ label: 'About CYGNUSA', href: '/about' }}
       />
 
-      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-28 border-b border-cygnusa-sky/15">
         <Container className="space-y-12">
-          <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CULTURE_VALUES.map((val, idx) => (
               <div
                 key={idx}
-                className="group relative overflow-hidden rounded-2xl border border-cygnusa-border bg-cygnusa-ether/50 p-5 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-card hover:-translate-y-1.5 transition-all duration-300 text-center"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:border-cygnusa-sky/50 hover:shadow-card hover:-translate-y-1 transition-all duration-200 text-center"
               >
                 <span className="relative z-10">{val}</span>
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-300 group-hover:w-full"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-cygnusa-sky scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
                 />
               </div>
             ))}
           </Reveal>
 
-          <Reveal className="rounded-2xl border border-cygnusa-border bg-white p-8 sm:p-10 shadow-subtle space-y-4 text-center">
-            <h2 className="text-2xl font-bold font-heading text-cygnusa-void">
-              Open Positions
+          <Reveal className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 shadow-card space-y-4 text-center max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void">
+              Open <span className="text-cygnusa-sky">Positions</span>
             </h2>
             {/* TODO(content): Add real open roles when supplied */}
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans">

@@ -15,15 +15,19 @@ import {
   Building2,
   ShoppingBag,
   ArrowRight,
+  Check,
   CheckCircle2,
   Zap,
   Server,
   Layers,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import { cn } from '@/lib/utils';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export const Services: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const prefersReducedMotion = useReducedMotion();
 
   const iconMap: Record<string, React.ElementType> = {
     Compass,
@@ -42,47 +46,6 @@ export const Services: React.FC = () => {
     activeCategory === 'All'
       ? SERVICES
       : SERVICES.filter((s) => s.category.toLowerCase().includes(activeCategory.toLowerCase()));
-
-  // Single Accent Style Mapping (Page 7: Never combine multiple accents in the same UI composition)
-  const getAccentBadgeStyle = (accentType: string) => {
-    switch (accentType) {
-      case 'violet': // Crown Violet: Premium & enterprise, used sparingly
-        return {
-          pill: 'bg-purple-50 text-cygnusa-violet border-purple-200',
-          check: 'text-cygnusa-violet',
-          dot: 'bg-cygnusa-violet',
-          iconBg: 'bg-purple-50 text-cygnusa-violet border-purple-100',
-        };
-      case 'cyan': // Akasha Cyan: Data vis, telemetry, infographics
-        return {
-          pill: 'bg-cyan-50 text-cygnusa-cyan border-cyan-200',
-          check: 'text-cygnusa-cyan',
-          dot: 'bg-cygnusa-cyan',
-          iconBg: 'bg-cyan-50 text-cygnusa-cyan border-cyan-100',
-        };
-      case 'green': // Abundance Green on Ether White: Success states
-        return {
-          pill: 'bg-emerald-50 text-cygnusa-green border-emerald-200',
-          check: 'text-cygnusa-green',
-          dot: 'bg-cygnusa-green',
-          iconBg: 'bg-emerald-50 text-cygnusa-green border-emerald-100',
-        };
-      case 'gold': // Solar Gold: Highlights, partner awards
-        return {
-          pill: 'bg-amber-50 text-cygnusa-gold border-amber-200',
-          check: 'text-cygnusa-gold',
-          dot: 'bg-cygnusa-gold',
-          iconBg: 'bg-amber-50 text-cygnusa-gold border-amber-100',
-        };
-      default: // Cygnusa Sky: Primary brand identity
-        return {
-          pill: 'bg-sky-50 text-cygnusa-sky border-sky-100',
-          check: 'text-cygnusa-sky',
-          dot: 'bg-cygnusa-sky',
-          iconBg: 'bg-sky-50 text-cygnusa-sky border-sky-100',
-        };
-    }
-  };
 
   return (
     <>
@@ -168,21 +131,22 @@ export const Services: React.FC = () => {
         </Container>
       </section>
 
-      {/* Services Showcase Feed */}
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      {/* Category Filter Pills Bar */}
+      <section className="bg-cygnusa-ether py-8 border-b border-cygnusa-sky/15">
         <Container>
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all ${activeCategory === cat
-                    ? 'bg-cygnusa-sky text-white shadow-sm'
-                    : 'bg-white border border-cygnusa-border text-cygnusa-void hover:bg-slate-100'
-                    }`}
+                  className={cn(
+                    'px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all',
+                    activeCategory === cat
+                      ? 'bg-cygnusa-cosmic-navy text-white shadow-sm'
+                      : 'bg-white border border-slate-200 text-cygnusa-void hover:border-cygnusa-sky/50'
+                  )}
                 >
                   {cat}
                 </button>
@@ -193,129 +157,153 @@ export const Services: React.FC = () => {
               Showing {filteredServices.length} Enterprise Capabilities
             </span>
           </div>
+        </Container>
+      </section>
 
-          {/* Service Cards Feed (Each Card follows Single Accent Rule) */}
-          <div className="space-y-12">
-            {filteredServices.map((service, index) => {
-              const Icon = iconMap[service.iconName] || Code;
-              const isEven = index % 2 === 1;
-              const style = getAccentBadgeStyle(service.accentType);
+      {/* Alternating 2-Column Zig-Zag Service Showcases (Matching Solutions Design) */}
+      {filteredServices.map((service, index) => {
+        const Icon = iconMap[service.iconName] || Code;
+        const isEven = index % 2 === 0;
 
-              return (
-                <div
-                  key={service.id}
-                  id={service.slug}
-                  className="bg-white border border-cygnusa-border rounded-2xl shadow-card overflow-hidden hover:border-cygnusa-sky/60 hover:shadow-lg transition-all duration-300 group scroll-mt-28"
+        return (
+          <section
+            key={service.id}
+            id={service.slug}
+            className={cn(
+              'py-20 sm:py-24 lg:py-28 border-b border-slate-200/80 scroll-mt-24 overflow-hidden',
+              isEven
+                ? 'bg-gradient-to-b from-white via-cygnusa-ether/30 to-white'
+                : 'bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate'
+            )}
+          >
+            <Container>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                {/* Visual Layered Architectural Card Mockup */}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    'lg:col-span-6 flex justify-center',
+                    isEven ? 'lg:order-1' : 'lg:order-2'
+                  )}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
-                    {/* Visual Media Column (5 cols) */}
+                  <div className="relative w-full max-w-[460px] py-4">
                     <div
-                      className={`lg:col-span-5 relative overflow-hidden bg-slate-900 min-h-[260px] lg:min-h-full ${isEven ? 'lg:order-last' : ''
-                        }`}
+                      aria-hidden="true"
+                      className={cn(
+                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60',
+                        isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
+                      )}
                     >
                       <img
                         src={service.imageUrl}
-                        alt={`${service.title} enterprise technology capability`}
+                        alt=""
                         loading="lazy"
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        className="w-full h-full object-cover opacity-45"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-950/60" />
-
-                      {/* Overline Badge on Image */}
-                      <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-                        <span className="px-3 py-1 rounded bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-mono uppercase tracking-wider border border-white/20">
-                          {service.category}
-                        </span>
-                      </div>
-
-                      {/* Tagline Overlay on Mobile/Card bottom */}
-                      <div className="absolute bottom-4 left-4 right-4 z-10">
-                        <span className="text-xs font-semibold text-white/90 drop-shadow-md">
-                          {service.tagline}
-                        </span>
-                      </div>
                     </div>
 
-                    {/* Content Column (7 cols) */}
-                    <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
-                      <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-12 h-12 rounded-lg ${style.iconBg} border flex items-center justify-center shrink-0 shadow-sm`}>
-                            <Icon className="w-6 h-6" />
-                          </div>
-                          <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-sky block font-mono">
-                              PRACTICE #{index + 1}
-                            </span>
-                            <h2 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void">
-                              {service.title}
-                            </h2>
-                          </div>
-                        </div>
+                    <div
+                      className={cn(
+                        'relative z-10 w-full sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
+                        isEven ? 'ml-auto' : 'mr-auto'
+                      )}
+                    >
+                      <div className="relative bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white px-7 pt-7 pb-8">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 font-heading block mb-2">
+                          0{index + 1} · {service.category}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-bold font-heading leading-snug pr-10">
+                          {service.title}
+                        </h3>
 
-                        <p className="text-sm text-cygnusa-mist leading-relaxed font-sans">
-                          {service.heroSummary}
-                        </p>
-
-                        {/* Capabilities Checklist using Card's Dedicated Single Accent */}
-                        <div className="pt-2">
-                          <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block mb-2 font-mono">
-                            Key Deliverables &amp; Architectures:
-                          </span>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-cygnusa-mist">
-                            {service.keyCapabilities.slice(0, 4).map((cap, cIdx) => (
-                              <li key={cIdx} className="flex items-start gap-2">
-                                <CheckCircle2 className={`w-4 h-4 ${style.check} shrink-0 mt-0.5`} />
-                                <span className="text-slate-700 font-medium">{cap}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Technologies Tags */}
-                        <div className="pt-2">
-                          <div className="flex flex-wrap gap-1.5">
-                            {service.techStack.slice(0, 6).map((tech, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="text-[11px] bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded text-slate-700 font-mono"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
+                        <div className="absolute -bottom-6 right-6 w-12 h-12 rounded-full bg-cygnusa-sky border-4 border-white text-white flex items-center justify-center shadow-lg">
+                          <Icon className="w-5 h-5" />
                         </div>
                       </div>
 
-                      {/* Card Action Link */}
-                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <Link
-                          to={`/services/${service.slug}`}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-cygnusa-sky hover:text-sky-600 transition-colors group/link"
-                        >
-                          <span>Explore Full Service Architecture</span>
-                          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-1" />
-                        </Link>
-
-                        <Link
-                          to="/contact"
-                          className="text-xs font-medium text-slate-500 hover:text-cygnusa-void transition-colors"
-                        >
-                          Request Scope Call →
-                        </Link>
+                      <div className="p-7 pt-8 space-y-4 bg-white">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-mist font-heading block">
+                          Core Stack &amp; Platforms
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {service.techStack.slice(0, 6).map((tech, tIdx) => (
+                            <span
+                              key={tIdx}
+                              className="text-xs bg-cygnusa-ether-slate border border-slate-200/80 px-3 py-1 rounded-full text-cygnusa-void font-medium"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <span
-                    aria-hidden
-                    className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-cygnusa-cosmic via-cygnusa-sky to-cygnusa-gold transition-all duration-500 group-hover:w-full"
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
+                </motion.div>
+
+                {/* Content Side */}
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    'lg:col-span-6 space-y-6',
+                    isEven ? 'lg:order-2' : 'lg:order-1'
+                  )}
+                >
+                  <div className="space-y-3">
+                    <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
+                      {service.title}
+                    </h2>
+                    <div className="w-12 h-[3px] rounded-full bg-cygnusa-sky" aria-hidden="true" />
+                  </div>
+
+                  <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.75]">
+                    {service.heroSummary}
+                  </p>
+
+                  <div className="space-y-3 pt-1">
+                    <h3 className="text-sm font-bold font-heading text-cygnusa-void">
+                      Key Deliverables &amp; Architectures
+                    </h3>
+                    <ul className="space-y-2.5">
+                      {service.keyCapabilities.slice(0, 4).map((cap, cIdx) => (
+                        <li
+                          key={cIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed"
+                        >
+                          <Check className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                          <span>{cap}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center gap-5">
+                    <Link
+                      to={`/services/${service.slug}`}
+                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cygnusa-sky to-cygnusa-cosmic hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
+                    >
+                      <span>Explore Full Service Architecture</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
+                    </Link>
+
+                    <Link
+                      to="/contact"
+                      className="text-xs sm:text-sm font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors"
+                    >
+                      Request Scope Call →
+                    </Link>
+                  </div>
+                </motion.div>
+              </div>
+            </Container>
+          </section>
+        );
+      })}
 
       {/* Enterprise Delivery Lifecycle Section (Cosmic Navy 30% structure rule) */}
       <section className="bg-gradient-to-br from-cygnusa-cosmic-navy via-cygnusa-void to-cygnusa-cosmic py-20 md:py-28 text-white relative overflow-hidden border-b border-slate-800">

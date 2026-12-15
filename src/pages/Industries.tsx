@@ -71,7 +71,7 @@ export const Industries: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. INDUSTRIES 3-COLUMN EDITORIAL GRID (Ether White)                   */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-28 border-b border-cygnusa-sky/15">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {INDUSTRIES.map((ind, idx) => {
@@ -83,44 +83,39 @@ export const Industries: React.FC = () => {
               return (
                 <motion.article
                   key={ind.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.62,
-                    delay: prefersReducedMotion ? 0 : 0.07 * (idx + 1),
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.45,
+                    delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.25),
+                    ease: [0.16, 1, 0.3, 1],
                   }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -8 }}
-                  className="group relative overflow-hidden bg-white rounded-2xl border border-cygnusa-border shadow-subtle hover:shadow-card hover:border-cygnusa-sky/45 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
+                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                  className="group relative overflow-hidden bg-white rounded-2xl border border-slate-200 shadow-subtle hover:shadow-[0_20px_45px_-15px_rgba(14,165,233,0.18)] hover:border-cygnusa-sky/50 transition-all duration-300 flex flex-col justify-between"
                 >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
-                  />
                   <div>
-                    {/* Top Photography Banner */}
-                    <div className="aspect-[16/10] bg-cygnusa-void relative overflow-hidden">
+                    {/* Clean Photography Banner */}
+                    <div className="aspect-[16/10] bg-cygnusa-cosmic-navy relative overflow-hidden">
                       <img
                         src={imgUrl}
                         alt={ind.title}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void/80 via-transparent to-transparent pointer-events-none" />
+                    </div>
 
-                      {/* Icon Badge */}
-                      <div className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-cygnusa-void/90 backdrop-blur-sm border border-cygnusa-gold/50 text-cygnusa-gold group-hover:bg-cygnusa-gold group-hover:text-cygnusa-void flex items-center justify-center shadow-md transition-colors duration-300">
-                        <Icon className="w-4 h-4" />
+                    {/* Overlapping Gradient Icon + Highlight Pill */}
+                    <div className="relative z-10 px-6 -mt-6 flex items-center justify-between gap-2">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-lg ring-4 ring-white">
+                        <Icon className="w-5 h-5" />
                       </div>
-
-                      {/* Highlight Metric */}
                       {highlight && (
-                        <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[5px] bg-cygnusa-void/90 border border-white/15 text-xs font-heading">
-                          <span className="font-bold text-cygnusa-gold">
+                        <div className="px-3 py-1 rounded-full bg-cygnusa-ether border border-cygnusa-sky/25 text-[11px] font-heading">
+                          <span className="font-bold text-cygnusa-cosmic">
                             {highlight.value}
                           </span>{' '}
-                          <span className="text-slate-200 text-[11px]">
+                          <span className="text-cygnusa-mist">
                             {highlight.label}
                           </span>
                         </div>
