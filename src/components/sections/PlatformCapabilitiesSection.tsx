@@ -58,7 +58,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="capabilities" className="bg-white py-20 sm:py-24 lg:py-32 scroll-mt-24">
+    <section id="capabilities" className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-20 sm:py-24 lg:py-32 scroll-mt-24">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Editorial Intro */}
@@ -72,7 +72,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
             <SectionEyebrow align="left">Platform Capabilities</SectionEyebrow>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
-              One unified partner for cloud, security, engineering &amp; advisory
+              One <span className="text-cygnusa-sky">unified partner</span> for cloud, security, engineering &amp; advisory
             </h2>
 
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.75] max-w-md">

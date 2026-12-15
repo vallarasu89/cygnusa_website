@@ -15,9 +15,9 @@ export const FeaturedReportSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-white text-cygnusa-void py-20 sm:py-24 lg:py-32 border-y border-slate-200 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white text-cygnusa-void py-20 sm:py-24 lg:py-32 border-y border-slate-200 relative overflow-hidden">
       <Container>
-        <div className="rounded-3xl bg-cygnusa-ether-slate border border-slate-200/90 p-8 sm:p-12 lg:p-16">
+        <div className="rounded-3xl bg-gradient-to-br from-cygnusa-cosmic-navy via-cygnusa-void to-cygnusa-cosmic border border-cygnusa-sky/25 p-8 sm:p-12 lg:p-16 text-white shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             {/* Left Editorial Narrative (7 cols) */}
             <motion.div
@@ -27,15 +27,15 @@ export const FeaturedReportSection: React.FC = () => {
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7 space-y-6"
             >
-              <SectionEyebrow align="left">
+              <SectionEyebrow align="left" variant="dark">
                 Special Executive Research Report
               </SectionEyebrow>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
-                The Rise of the Virtual CTO &amp; Unified Cloud Architecture for Mid-Market Enterprises
+              <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-tight leading-[1.2]">
+                The Rise of the <span className="text-cygnusa-sky">Virtual CTO</span> &amp; Unified Cloud Architecture for Mid-Market Enterprises
               </h2>
 
-              <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.75] max-w-2xl">
+              <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-[1.75] max-w-2xl">
                 Discover how forward-thinking companies are eliminating cloud sprawl, implementing ISO 27001 zero-trust controls, and scaling mission-critical systems without hiring full-time $250k+ C-suite executives.
               </p>
 
@@ -44,7 +44,7 @@ export const FeaturedReportSection: React.FC = () => {
                 {TAKEAWAYS.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 text-xs sm:text-sm text-cygnusa-void/85 font-sans"
+                    className="flex items-start gap-3 text-xs sm:text-sm text-cygnusa-ether/90 font-sans"
                   >
                     <CheckCircle2 className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
                     <span>{item}</span>
@@ -55,14 +55,14 @@ export const FeaturedReportSection: React.FC = () => {
               <div className="pt-3 flex flex-wrap items-center gap-4">
                 <Link
                   to="/insights/why-growing-smbs-need-virtual-cto-2026"
-                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-cosmic-navy hover:bg-cygnusa-sky text-white font-semibold text-xs sm:text-sm shadow-sm transition-all duration-200"
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
                 >
                   <span>Read the Report</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="text-xs sm:text-sm font-semibold text-cygnusa-void hover:text-cygnusa-cosmic transition-colors inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-slate-300 hover:border-cygnusa-sky bg-white"
+                  className="text-xs sm:text-sm font-semibold text-cygnusa-ether hover:text-white transition-colors inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-cygnusa-sky/35 hover:border-cygnusa-sky bg-white/5"
                 >
                   <Download className="w-4 h-4 text-cygnusa-sky" />
                   <span>Request PDF Summary</span>

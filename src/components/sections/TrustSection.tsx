@@ -127,7 +127,7 @@ export const TrustSection: React.FC = () => {
   return (
     <section
       id="trust"
-      className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 relative overflow-hidden"
+      className="bg-gradient-to-b from-cygnusa-ether via-sky-50/75 to-cygnusa-ether py-20 sm:py-24 lg:py-32 relative overflow-hidden"
     >
       <div id="section-trust" className="scroll-mt-24" />
       <Container>
@@ -188,22 +188,13 @@ export const TrustSection: React.FC = () => {
                   className="absolute w-[170%] h-[170%]"
                 />
 
-                {/* Inner Dark Hexagon with Smooth Hover Background Color Change */}
+                {/* Inner Hexagon: Bottom Dark Navy to Top White Gradient */}
                 <div
                   style={{ clipPath: HEX_CLIP }}
-                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-cosmic flex flex-col items-center justify-center p-6 overflow-hidden"
+                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/85 to-white flex flex-col items-center justify-center p-6 overflow-hidden"
                 >
-                  {/* Hover Background Color Layer (Refined Deep Obsidian-Gold Glow) */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-br from-[#04091A] via-cygnusa-void to-[#172554] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.16),transparent_65%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(14,165,233,0.28),transparent_60%),radial-gradient(circle_at_75%_80%,rgba(245,158,11,0.22),transparent_55%)]"
+                    className="absolute inset-0 bg-gradient-to-t from-[#04091A] via-cygnusa-cosmic/80 to-cygnusa-ether opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     aria-hidden="true"
                   />
                   <img
@@ -245,7 +236,7 @@ export const TrustSection: React.FC = () => {
             <div className="flex justify-center py-2">
               <div
                 style={{ clipPath: HEX_CLIP }}
-                className="w-36 h-40 bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-cosmic flex items-center justify-center p-4 shadow-xl"
+                className="w-36 h-40 bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/85 to-white flex items-center justify-center p-4 shadow-xl"
               >
                 <img
                   src="/logos/cygnusa-emblem.png"

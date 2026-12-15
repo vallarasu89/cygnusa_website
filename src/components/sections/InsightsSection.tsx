@@ -27,14 +27,14 @@ export const InsightsSection: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <section id="insights" className="bg-white py-20 sm:py-24 lg:py-32 scroll-mt-24 relative">
+    <section id="insights" className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-20 sm:py-24 lg:py-32 scroll-mt-24 relative">
       <div id="section-insights" className="scroll-mt-24" />
       <Container>
         {/* Centered Heading: "This just in" */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-14 lg:mb-16">
           <SectionEyebrow>NEWS, UPDATES &amp; INSIGHTS</SectionEyebrow>
           <h2 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-tight">
-            This just in
+            This <span className="text-cygnusa-sky">just in</span>
           </h2>
         </div>
 

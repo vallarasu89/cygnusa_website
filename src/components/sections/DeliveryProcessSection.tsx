@@ -32,12 +32,13 @@ const PROCESS_STEPS = [
 
 export const DeliveryProcessSection: React.FC = () => {
   return (
-    <section className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32">
+    <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 border-t border-cygnusa-sky/15">
       <Container>
         <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-2.5">
           <SectionEyebrow>How We Deliver</SectionEyebrow>
           <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-            From assessment to 24/7 autonomous operations
+            From assessment to{' '}
+            <span className="text-cygnusa-sky">24/7 autonomous</span> operations
           </h2>
         </Reveal>
 

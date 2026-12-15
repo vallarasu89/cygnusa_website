@@ -152,7 +152,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
   return (
     <section
       id="solutions"
-      className="bg-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 scroll-mt-24 relative"
+      className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 scroll-mt-24 relative border-y border-cygnusa-sky/15"
     >
       <div id="section-solutions" className="scroll-mt-24" />
 
@@ -168,7 +168,8 @@ export const ChallengesSolutionsSection: React.FC = () => {
           <div className="max-w-2xl space-y-3">
             <SectionEyebrow align="left">We build customer-first</SectionEyebrow>
             <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.25]">
-              Your challenges drive our solutions
+              Your challenges drive{' '}
+              <span className="text-cygnusa-sky">our solutions</span>
             </h2>
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-[1.7]">
               Explore how CYGNUSA solves mission-critical enterprise challenges across cloud, data, AI, and security.

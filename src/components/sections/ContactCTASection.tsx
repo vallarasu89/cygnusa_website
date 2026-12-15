@@ -76,7 +76,7 @@ export const ContactCTASection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="bg-cygnusa-ether py-20 sm:py-24 lg:py-32 relative overflow-hidden scroll-mt-24"
+      className="bg-gradient-to-b from-cygnusa-ether via-sky-50/80 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 relative overflow-hidden scroll-mt-24"
     >
       <div id="section-contact" className="scroll-mt-24" />
 
@@ -96,7 +96,8 @@ export const ContactCTASection: React.FC = () => {
                   Start a conversation
                 </SectionEyebrow>
                 <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-tight leading-[1.2]">
-                  Ready to modernize your enterprise infrastructure?
+                  Ready to modernize your{' '}
+                  <span className="text-cygnusa-sky">enterprise infrastructure?</span>
                 </h2>
                 <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-relaxed max-w-lg">
                   Connect with CYGNUSA&apos;s senior technology team to evaluate your infrastructure, review cloud costs, or plan an upcoming engineering sprint.

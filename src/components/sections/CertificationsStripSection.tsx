@@ -33,7 +33,7 @@ export const CertificationsStripSection: React.FC = () => {
   return (
     <section
       aria-label="Accredited ISO Certifications"
-      className="relative z-20 bg-cygnusa-ether-slate border-b border-slate-200 py-14 sm:py-16"
+      className="relative z-20 bg-gradient-to-r from-cygnusa-ether via-sky-50/80 to-cygnusa-ether border-b border-cygnusa-sky/20 py-14 sm:py-16"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

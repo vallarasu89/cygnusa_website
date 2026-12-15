@@ -68,7 +68,7 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
   const [activePillar, setActivePillar] = useState<string>('cloud');
 
   return (
-    <section className="bg-white text-cygnusa-void py-20 sm:py-24 lg:py-32 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white text-cygnusa-void py-20 sm:py-24 lg:py-32 relative overflow-hidden">
       <Container>
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl space-y-2.5">
@@ -76,7 +76,8 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
               Core Practice Pillars
             </SectionEyebrow>
             <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-              Unified capabilities across your entire technology lifecycle
+              Unified capabilities across your entire{' '}
+              <span className="text-cygnusa-sky">technology lifecycle</span>
             </h2>
           </div>
           <Link

@@ -710,11 +710,10 @@ export const InteractiveGlobe3D: React.FC = () => {
                     type="button"
                     onClick={() => handleSelectRegion(idx)}
                     title={isSelected ? 'Click again or double click to resume rotation' : `Focus on ${region.name}`}
-                    className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
-                      isSelected
-                        ? 'bg-cygnusa-ether border-cygnusa-cosmic shadow-sm'
-                        : 'bg-cygnusa-ether-slate/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-sky/50'
-                    }`}
+                    className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected
+                      ? 'bg-cygnusa-ether border-cygnusa-cosmic shadow-sm'
+                      : 'bg-cygnusa-ether-slate/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-sky/50'
+                      }`}
                   >
                     <div className="min-w-0 pr-2">
                       <div className="font-heading font-bold text-sm text-cygnusa-void truncate">
@@ -725,11 +724,10 @@ export const InteractiveGlobe3D: React.FC = () => {
                       </div>
                     </div>
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 border ${
-                        isSelected
-                          ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic'
-                          : 'bg-white text-cygnusa-cosmic border-cygnusa-border'
-                      }`}
+                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 border ${isSelected
+                        ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic'
+                        : 'bg-white text-cygnusa-cosmic border-cygnusa-border'
+                        }`}
                     >
                       {region.code}
                     </span>
@@ -746,7 +744,7 @@ export const InteractiveGlobe3D: React.FC = () => {
 
 export const InteractiveGlobeSection: React.FC = () => {
   return (
-    <section id="global-presence" className="bg-cygnusa-ether-slate py-20 md:py-28 overflow-hidden scroll-mt-24 relative">
+    <section id="global-presence" className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 md:py-28 overflow-hidden scroll-mt-24 relative border-t border-cygnusa-sky/15">
       <div id="section-global" className="scroll-mt-24" />
       <div id="global" className="scroll-mt-24" />
       <Container>

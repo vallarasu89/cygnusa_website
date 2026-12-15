@@ -36,7 +36,7 @@ export const CaseStudiesSection: React.FC = () => {
   return (
     <section
       id="case-studies"
-      className="bg-white py-16 md:py-24 scroll-mt-24 relative"
+      className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-16 md:py-24 scroll-mt-24 relative"
     >
       <div id="section-case-studies" className="scroll-mt-24" />
       <Container>
@@ -47,7 +47,8 @@ export const CaseStudiesSection: React.FC = () => {
               Interactive Project Showcase
             </SectionEyebrow>
             <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-              Case Studies &amp; Delivery Highlights
+              Case Studies &amp;{' '}
+              <span className="text-cygnusa-sky">Delivery Highlights</span>
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
               Representative enterprise software deployments, cloud transformations, and mission-critical operations delivered across global industries.
@@ -104,50 +105,50 @@ export const CaseStudiesSection: React.FC = () => {
             <div className="lg:col-span-6 flex flex-col gap-6">
               {secondaryCases.map((cs, idx) => (
                 <Reveal key={cs.id} delay={0.08 + idx * 0.08} className="flex-1 flex">
-                <Link
-                  to={`/case-studies#${cs.id}`}
-                  className="group flex-1 w-full grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden bg-cygnusa-ether-slate border border-cygnusa-border shadow-subtle hover:shadow-card-hover hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300"
-                >
-                  <div className="sm:col-span-5 relative min-h-[190px] bg-slate-950 overflow-hidden">
-                    <img
-                      src={CASE_STUDY_IMAGES[cs.id] || cs.imageUrl || CASE_STUDY_IMAGES['cs-1']}
-                      alt={cs.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-3 bg-white">
-                    <div className="space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
-                        {cs.client}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-[1.65]">
-                        {cs.title}
-                      </h3>
-                      <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-2">
-                        {cs.solution}
-                      </p>
+                  <Link
+                    to={`/case-studies#${cs.id}`}
+                    className="group flex-1 w-full grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden bg-cygnusa-ether-slate border border-cygnusa-border shadow-subtle hover:shadow-card-hover hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300"
+                  >
+                    <div className="sm:col-span-5 relative min-h-[190px] bg-slate-950 overflow-hidden">
+                      <img
+                        src={CASE_STUDY_IMAGES[cs.id] || cs.imageUrl || CASE_STUDY_IMAGES['cs-1']}
+                        alt={cs.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                      {cs.metrics?.[0] ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-void">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
-                          <span className="truncate">
-                            {cs.metrics[0].value} {cs.metrics[0].label}
-                          </span>
+                    <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-3 bg-white">
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
+                          {cs.client}
                         </span>
-                      ) : (
-                        <span />
-                      )}
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-cygnusa-cosmic group-hover:text-cygnusa-sky shrink-0">
-                        <span>Read</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                      </span>
+                        <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-[1.65]">
+                          {cs.title}
+                        </h3>
+                        <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-2">
+                          {cs.solution}
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        {cs.metrics?.[0] ? (
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-void">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
+                            <span className="truncate">
+                              {cs.metrics[0].value} {cs.metrics[0].label}
+                            </span>
+                          </span>
+                        ) : (
+                          <span />
+                        )}
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-cygnusa-cosmic group-hover:text-cygnusa-sky shrink-0">
+                          <span>Read</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
                 </Reveal>
               ))}
             </div>
