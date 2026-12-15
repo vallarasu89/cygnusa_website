@@ -5,19 +5,11 @@ import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { PageBanner } from '@/components/common/PageBanner';
-import { Button } from '@/components/common/Button';
 import { INDUSTRIES } from '@/data/industries';
 import { CASE_STUDIES } from '@/data/caseStudies';
 import {
-  Factory,
-  Fuel,
-  Plane,
-  ShoppingCart,
-  Landmark,
-  Building,
   CheckCircle2,
   ArrowRight,
-  ArrowLeft,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 
@@ -44,15 +36,6 @@ export const IndustryDetail: React.FC = () => {
     return <Navigate to="/industries" replace />;
   }
 
-  const iconMap: Record<string, React.ElementType> = {
-    manufacturing: Factory,
-    'energy-utilities': Fuel,
-    aviation: Plane,
-    'retail-distribution': ShoppingCart,
-    'professional-services': Landmark,
-    'smb-enterprises': Building,
-  };
-  const Icon = iconMap[industry.slug] || Building;
   const heroImage =
     INDUSTRY_IMAGES[industry.slug] || INDUSTRY_IMAGES.manufacturing;
 

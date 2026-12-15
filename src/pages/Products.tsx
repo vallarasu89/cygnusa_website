@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';

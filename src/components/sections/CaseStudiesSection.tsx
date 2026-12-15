@@ -17,14 +17,6 @@ const CASE_STUDY_IMAGES: Record<string, string> = {
   'cs-6': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80',
 };
 
-const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'manufacturing', label: 'Automotive & Parts' },
-  { id: 'energy-utilities', label: 'Energy & FuelTech' },
-  { id: 'aviation', label: 'Aviation' },
-  { id: 'professional-services', label: 'Enterprise HR & Ops' },
-];
-
 export const CaseStudiesSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = React.useState<CaseStudyItem | null>(null);
   const getImage = (cs: CaseStudyItem) =>

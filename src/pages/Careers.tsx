@@ -2,7 +2,6 @@ import React from 'react';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';

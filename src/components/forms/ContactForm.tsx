@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { contactFormSchema, ContactFormData } from '@/lib/validation';
 import { SERVICES } from '@/data/services';
 import { Button } from '@/components/common/Button';
+import { SearchableDropdown } from '@/components/common/SearchableDropdown';
 import { submitInquiry, SubmissionResult } from '@/lib/formSubmission';
 import {
   CheckCircle2,
@@ -266,7 +267,7 @@ export const ContactForm: React.FC = () => {
           <SearchableDropdown
             id="service"
             value={watch('service')}
-            onChange={(val) => setValue('service', val, { shouldValidate: true })}
+            onChange={(val: string) => setValue('service', val, { shouldValidate: true })}
             options={serviceOptions}
             placeholder="Select options"
             searchPlaceholder="Search input"

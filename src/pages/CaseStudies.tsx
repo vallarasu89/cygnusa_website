@@ -5,7 +5,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { CASE_STUDIES, CaseStudyItem } from '@/data/caseStudies';
-import { CheckCircle2, ArrowRight, X } from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';

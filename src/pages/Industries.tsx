@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { PageBanner } from '@/components/common/PageBanner';
-import { Button } from '@/components/common/Button';
 import { INDUSTRIES } from '@/data/industries';
 import {
   Factory,

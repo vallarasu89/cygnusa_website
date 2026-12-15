@@ -4,12 +4,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { PageBanner } from '@/components/common/PageBanner';
 import { Button } from '@/components/common/Button';
 import { INSIGHTS, InsightItem } from '@/data/insights';
 import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
-import { Clock, ArrowRight, Search, FileText } from 'lucide-react';
+import { Clock, ArrowRight, Search } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import GooeyNav from '@/components/common/GooeyNav';
 
