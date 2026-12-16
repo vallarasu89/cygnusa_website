@@ -42,9 +42,9 @@ export const InsightsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {enterpriseInsights.map((item, idx) => {
             const realImages = [
-              'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+              '/images/insights/virtual-cto.webp',
+              '/images/insights/cloud-finops.webp',
+              '/images/challenges/cyber-resilience.webp',
             ];
 
             return (

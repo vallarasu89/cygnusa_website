@@ -75,7 +75,7 @@ export const HeroSection: React.FC = () => {
         aria-hidden="true"
       >
         <img
-          src="/images/hero/enterprise-datacenter-engineer.jpg"
+          src="/images/hero/enterprise-banner.webp"
           alt=""
           className="w-full h-full object-cover object-[right_18%]"
           style={{
@@ -226,7 +226,7 @@ export const HeroSection: React.FC = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/10]">
               <img
-                src="/images/hero/enterprise-datacenter-engineer.jpg"
+                src="/images/hero/enterprise-banner.webp"
                 alt="Enterprise IT infrastructure engineer working inside a modern data center"
                 className="w-full h-full object-cover object-center"
                 loading="eager"

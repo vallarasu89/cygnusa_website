@@ -28,8 +28,7 @@ const SOLUTIONS = [
       'Deliver data faster with a more predictable user experience and guaranteed availability.',
     ctaHref: '/services/managed-it-cloud',
     webinarLink: 'Explore Cloud & MSP',
-    imageUrl:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/storage-platforms.webp',
   },
   {
     id: 'data-management',
@@ -40,8 +39,7 @@ const SOLUTIONS = [
       'Unify disparate silos, automate governance, and unlock enterprise intelligence with zero-friction pipelines.',
     ctaHref: '/services/ai-automation',
     webinarLink: 'Explore Architecture',
-    imageUrl:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/data-management.webp',
   },
   {
     id: 'hybrid-cloud',
@@ -52,8 +50,7 @@ const SOLUTIONS = [
       'Bridge on-premise resilience with multi-cloud agility across AWS, Azure, and private compute clusters.',
     ctaHref: '/services/managed-it-cloud',
     webinarLink: 'Explore Cloud Services',
-    imageUrl:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/hybrid-cloud.webp',
   },
   {
     id: 'iaas',
@@ -64,8 +61,7 @@ const SOLUTIONS = [
       'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical workloads.',
     ctaHref: '/solutions',
     webinarLink: 'View Blueprint',
-    imageUrl:
-      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/iaas.webp',
   },
   {
     id: 'ai-analytics',
@@ -76,8 +72,7 @@ const SOLUTIONS = [
       'Operationalize AI workflows, API-based integrations, and decision intelligence dashboards.',
     ctaHref: '/services/ai-automation',
     webinarLink: 'Explore AI Services',
-    imageUrl:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/ai-analytics.webp',
   },
   {
     id: 'cyber-resilience',
@@ -88,8 +83,7 @@ const SOLUTIONS = [
       'Endpoint Detection & Response (EDR), anti-ransomware, continuous monitoring, and backup & disaster recovery.',
     ctaHref: '/services/security-compliance',
     webinarLink: 'Explore Security',
-    imageUrl:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/cyber-resilience.webp',
   },
   {
     id: 'customer-guarantees',
@@ -100,8 +94,7 @@ const SOLUTIONS = [
       'Backed by SLA-driven support models, proactive monitoring, and transparent governance.',
     ctaHref: '/about',
     webinarLink: 'About CYGNUSA',
-    imageUrl:
-      'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/customer-guarantees.webp',
   },
   {
     id: 'flexible-consumption',
@@ -112,8 +105,7 @@ const SOLUTIONS = [
       'Transparent pricing & governance, fractional Virtual CTO engagements, and software license optimization.',
     ctaHref: '/services/virtual-cto',
     webinarLink: 'Explore Virtual CTO',
-    imageUrl:
-      'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/challenges/vendor-cost-optimization.webp',
   },
 ] as const;
 

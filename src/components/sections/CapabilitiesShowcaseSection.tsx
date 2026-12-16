@@ -15,8 +15,7 @@ const EXPANDING_PILLARS = [
     description:
       'Eliminate downtime and cloud sprawl with automated disaster recovery, Kubernetes orchestration, and FinOps cost governance.',
     href: '/solutions#cloud-infrastructure',
-    image:
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/pillars/cloud-infrastructure.webp',
   },
   {
     id: 'security',
@@ -26,8 +25,7 @@ const EXPANDING_PILLARS = [
     description:
       'Protect enterprise IP and customer data with continuous threat detection, identity governance, and audit-ready compliance.',
     href: '/services/security-compliance',
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/pillars/security-compliance.webp',
   },
   {
     id: 'vcto',
@@ -37,8 +35,7 @@ const EXPANDING_PILLARS = [
     description:
       'Align engineering velocity with business outcomes through board-level technology strategy without full-time C-suite overhead.',
     href: '/services/virtual-cto',
-    image:
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/pillars/virtual-cto.webp',
   },
   {
     id: 'engineering',
@@ -48,8 +45,7 @@ const EXPANDING_PILLARS = [
     description:
       'Build high-throughput APIs, SaaS applications, and legacy modernizations engineered for long-term maintainability.',
     href: '/services/software-engineering',
-    image:
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/pillars/product-engineering.webp',
   },
   {
     id: 'ai',
@@ -59,8 +55,7 @@ const EXPANDING_PILLARS = [
     description:
       'Deploy governed data pipelines and practical AI automation tailored to regulated mid-market operations.',
     href: '/solutions',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/pillars/data-ai-automation.webp',
   },
 ];
 
