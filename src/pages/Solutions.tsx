@@ -16,13 +16,51 @@ import {
   Sparkles,
   Check,
   ArrowRight,
+  Users,
+  Smartphone,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { cn } from '@/lib/utils';
 import { motion, useReducedMotion } from 'framer-motion';
 
+const SOLUTION_PRODUCTS = [
+  {
+    id: 'flipintro',
+    name: 'Flipintro',
+    badge: 'Digital Identity & Networking',
+    icon: Smartphone,
+    tagline: 'Smart Digital Profile & Instant Business Sharing',
+    description:
+      'A modern digital introduction and smart business profile platform built for professionals and enterprise teams to share credentials, portfolios, and contact details seamlessly.',
+    highlights: [
+      'Instant QR & link-based digital profile sharing',
+      'Centralized corporate team branding & directory control',
+      'Lead capture & direct contact sync for sales teams',
+    ],
+    enquiryTopic: 'Flipintro',
+  },
+  {
+    id: 'hrms',
+    name: 'HRMS',
+    badge: 'Workforce & People Operations',
+    icon: Users,
+    tagline: 'End-to-End Human Resource Management System',
+    description:
+      'A unified HR operations platform designed to streamline employee onboarding, attendance, leave workflows, compliance tracking, and performance management across growing organizations.',
+    highlights: [
+      'Employee lifecycle, onboarding & role-based self-service',
+      'Attendance, leave & payroll-ready compliance workflows',
+      'KPI tracking, appraisals & centralized HR reporting',
+    ],
+    enquiryTopic: 'HRMS Product',
+  },
+] as const;
+
 export const Solutions: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { openEnquiry } = useEnquiryModal();
 
   const iconMap: Record<string, React.ElementType> = {
     CloudCog,
@@ -59,7 +97,10 @@ export const Solutions: React.FC = () => {
         ariaLabel="Solutions navigation"
         ctaLabel="Consult Our Architects"
         ctaHref="/contact"
-        items={SOLUTIONS.map((sol) => ({ id: sol.slug, label: sol.title }))}
+        items={[
+          ...SOLUTIONS.map((sol) => ({ id: sol.slug, label: sol.title })),
+          { id: 'products', label: 'Products' },
+        ]}
       />
 
       {/* Alternating 2-Column Zig-Zag Solution Showcases */}
@@ -75,8 +116,8 @@ export const Solutions: React.FC = () => {
             key={sol.id}
             id={sol.slug}
             className={cn(
-              'py-20 sm:py-24 lg:py-28 border-b border-slate-200/80 scroll-mt-16 overflow-hidden',
-              isEven ? 'bg-cygnusa-ether-slate' : 'bg-white'
+              'py-20 sm:py-24 lg:py-28 scroll-mt-16 overflow-hidden',
+              isEven ? 'bg-gradient-to-b from-white via-cygnusa-ether/55 to-white' : 'bg-white'
             )}
           >
             <Container>
@@ -193,13 +234,19 @@ export const Solutions: React.FC = () => {
                   </div>
 
                   <div className="pt-2 flex flex-wrap items-center gap-5">
-                    <Link
-                      to="/contact"
-                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cygnusa-sky to-cygnusa-cosmic hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry({
+                          topic: 'Architecture & Solutions Consultation',
+                          source: `Solution: ${sol.title}`,
+                        })
+                      }
+                      className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-cygnusa-sky to-cygnusa-cosmic hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cygnusa-sky/20 transition-all duration-200 cursor-pointer"
                     >
                       <span>Discuss Your Architecture</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
-                    </Link>
+                    </button>
 
                     {relatedServices.length > 0 && (
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
@@ -221,6 +268,96 @@ export const Solutions: React.FC = () => {
           </section>
         );
       })}
+
+      {/* Proprietary Products Section within Solutions (Flipintro & HRMS) */}
+      <section
+        id="products"
+        className="py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-white via-cygnusa-ether/55 to-white scroll-mt-16"
+      >
+        <Container className="space-y-12">
+          <div className="max-w-2xl mx-auto text-center space-y-3">
+            <SectionEyebrow>CYGNUSA Products</SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight leading-snug">
+              Ready-to-Deploy <span className="text-cygnusa-sky">Enterprise Products</span>
+            </h2>
+            <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
+              Purpose-built software products engineered by CYGNUSA to modernize business networking and workforce operations.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {SOLUTION_PRODUCTS.map((product, idx) => {
+              const ProductIcon = product.icon;
+              return (
+                <motion.div
+                  key={product.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative overflow-hidden rounded-3xl bg-white border border-cygnusa-border hover:border-cygnusa-sky/60 p-8 sm:p-10 shadow-subtle hover:shadow-2xl transition-all duration-300 flex flex-col justify-between space-y-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cygnusa-sky via-cygnusa-cosmic to-cygnusa-gold scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                  />
+
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-md shadow-cygnusa-sky/20">
+                        <ProductIcon className="w-6 h-6" />
+                      </div>
+                      <span className="px-3.5 py-1 rounded-full bg-cygnusa-ether border border-cygnusa-sky/25 text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading">
+                        {product.badge}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="text-2xl font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-cygnusa-sky font-heading">
+                        {product.tagline}
+                      </p>
+                      <p className="text-sm text-cygnusa-mist font-sans leading-relaxed pt-1">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2.5 pt-2 border-t border-slate-100">
+                      {product.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-cygnusa-void font-sans"
+                        >
+                          <Check className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry({
+                          topic: product.enquiryTopic,
+                          source: `Solutions Product: ${product.name}`,
+                        })
+                      }
+                      className="group/btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs sm:text-sm font-semibold shadow-md shadow-cygnusa-sky/20 transition-all duration-200 cursor-pointer"
+                    >
+                      <span>Enquire About {product.name}</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover/btn:translate-x-1" />
+                    </button>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
 
       <ContactCTASection />
     </>

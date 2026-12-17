@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
-import { ArrowRight, Cloud, Database, Globe, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Cloud, Globe, Play, ShieldCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 const TRUST_INDICATORS = [
   { icon: ShieldCheck, label: 'ISO 27001, 20000-1 & 9001 Certified' },
@@ -10,41 +11,9 @@ const TRUST_INDICATORS = [
   { icon: Globe, label: 'Global Delivery Model' },
 ] as const;
 
-const LAPTOP_SERVICE_ICONS = [
-  {
-    id: 'cloud',
-    title: 'Cloud Infrastructure',
-    icon: Cloud,
-    href: '/services/managed-it-cloud',
-    offsetClass: 'mt-0',
-    emergeOffset: { x: 40, y: 70 },
-    delay: 0.25,
-    floatDuration: 5.8,
-  },
-  {
-    id: 'cybersecurity',
-    title: 'Cybersecurity',
-    icon: ShieldCheck,
-    href: '/services/security-compliance',
-    offsetClass: 'mt-7',
-    emergeOffset: { x: 0, y: 75 },
-    delay: 0.4,
-    floatDuration: 6.8,
-  },
-  {
-    id: 'data',
-    title: 'Data Solutions',
-    icon: Database,
-    href: '/solutions',
-    offsetClass: 'mt-0',
-    emergeOffset: { x: -40, y: 70 },
-    delay: 0.55,
-    floatDuration: 7.6,
-  },
-] as const;
-
 export const HeroSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { openEnquiry } = useEnquiryModal();
 
   return (
     <section className="relative bg-cygnusa-cosmic text-white pt-28 pb-24 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32 overflow-hidden">
@@ -137,13 +106,14 @@ export const HeroSection: React.FC = () => {
 
             {/* CTA Buttons */}
             <div className="pt-3 flex flex-wrap items-center gap-5 sm:gap-6">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-sm font-semibold font-sans tracking-wide shadow-lg shadow-cygnusa-sky/25 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/60"
+              <button
+                type="button"
+                onClick={() => openEnquiry({ source: 'Hero Banner CTA' })}
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-sm font-semibold font-sans tracking-wide shadow-lg shadow-cygnusa-sky/25 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/60 cursor-pointer"
               >
                 <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
-              </Link>
+              </button>
 
               <Link
                 to="/services"
@@ -164,92 +134,25 @@ export const HeroSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column (Desktop): Staggered Horizontal Glass Icon Nodes Emerging from Laptop */}
-          <div className="hidden lg:block lg:col-span-5 relative min-h-[380px]">
-            <div className="absolute bottom-[132px] -left-24 flex items-start gap-5">
-              {LAPTOP_SERVICE_ICONS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.id}
-                    initial={
-                      prefersReducedMotion
-                        ? false
-                        : {
-                            opacity: 0,
-                            x: item.emergeOffset.x,
-                            y: item.emergeOffset.y,
-                            scale: 0.65,
-                          }
-                    }
-                    animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                    transition={{
-                      duration: 0.65,
-                      delay: prefersReducedMotion ? 0 : item.delay,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className={item.offsetClass}
-                  >
-                    <motion.div
-                      animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
-                      transition={{
-                        duration: item.floatDuration,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                        delay: item.delay,
-                      }}
-                    >
-                      <Link
-                        to={item.href}
-                        aria-label={item.title}
-                        title={item.title}
-                        className="group relative flex items-center justify-center w-14 h-14 rounded-2xl bg-cygnusa-cosmic-navy/65 hover:bg-cygnusa-sky/25 backdrop-blur-md border border-cygnusa-sky/35 hover:border-cygnusa-sky/80 text-cygnusa-sky hover:text-white shadow-[0_0_20px_rgba(14,165,233,0.2)] hover:shadow-[0_0_26px_rgba(14,165,233,0.4)] hover:-translate-y-1 transition-all duration-200"
-                      >
-                        <Icon className="w-6 h-6" />
-                        <span className="pointer-events-none absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-cygnusa-cosmic-navy/90 border border-cygnusa-sky/35 px-3 py-1 text-[11px] font-medium font-sans text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 shadow-lg">
-                          {item.title}
-                        </span>
-                      </Link>
-                    </motion.div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+          {/* Right Column (Desktop): Clean Breathing Room for Integrated Banner Visual */}
+          <div className="hidden lg:block lg:col-span-5 relative min-h-[380px]" />
 
-          {/* Mobile & Tablet Photography + Clean Non-Overlapping Icon Row */}
+          {/* Mobile & Tablet Banner Visual */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden space-y-4"
+            className="lg:hidden"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/10]">
+            <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/9] bg-cygnusa-cosmic-navy">
               <img
                 src="/images/hero/enterprise-banner.webp"
-                alt="Enterprise IT infrastructure engineer working inside a modern data center"
-                className="w-full h-full object-cover object-center"
+                alt="CYGNUSA cloud, cybersecurity, and engineering team"
+                className="w-full h-full object-cover object-right"
                 loading="eager"
                 decoding="async"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/50 via-cygnusa-sky/10 to-transparent pointer-events-none" />
-            </div>
-
-            <div className="flex items-center justify-center gap-4">
-              {LAPTOP_SERVICE_ICONS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.id}
-                    to={item.href}
-                    aria-label={item.title}
-                    title={item.title}
-                    className="flex items-center justify-center w-12 h-12 rounded-xl bg-cygnusa-cosmic-navy/70 backdrop-blur-md border border-cygnusa-sky/35 text-cygnusa-sky hover:text-white hover:border-cygnusa-sky/75 shadow-[0_0_16px_rgba(14,165,233,0.18)] transition-all"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </Link>
-                );
-              })}
+              <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/45 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </div>

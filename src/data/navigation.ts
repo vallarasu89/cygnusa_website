@@ -609,6 +609,32 @@ export const NAVIGATION_DATA: NavItem[] = [
           linkHref: '/solutions#ai-and-automation',
         },
       },
+      {
+        id: 'products',
+        title: 'Products (Flipintro & HRMS)',
+        heading: 'CYGNUSA Enterprise Software Products',
+        description:
+          'Ready-to-deploy products including Flipintro for smart digital networking and HRMS for end-to-end workforce operations.',
+        links: [
+          {
+            title: 'Flipintro',
+            description: 'Smart digital business profile & instant enterprise networking platform.',
+            href: '/solutions#products',
+          },
+          {
+            title: 'HRMS',
+            description: 'End-to-end employee lifecycle, attendance, compliance & performance management.',
+            href: '/solutions#products',
+          },
+        ],
+        featureCard: {
+          title: 'Explore Flipintro & HRMS',
+          description: 'Purpose-built CYGNUSA products designed for modern teams and growing organizations.',
+          image: '/images/pillars/product-engineering.webp',
+          linkText: 'View Products',
+          linkHref: '/solutions#products',
+        },
+      },
     ],
   },
   {

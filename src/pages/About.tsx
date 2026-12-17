@@ -156,7 +156,7 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. SPLIT 50/50 EDITORIAL HERO (Hitachi Reference + CYGNUSA Light UI)  */}
       {/* ===================================================================== */}
-      <section className="bg-white border-b border-cygnusa-border">
+      <section className="bg-white">
         <Container className="py-8 md:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Editorial Visual (6 cols) */}
@@ -229,7 +229,7 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. ALTERNATING EDITORIAL ROWS: STORY & GLOBAL FOOTPRINT (on White)    */}
       {/* ===================================================================== */}
-      <section id="global" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-32">
+      <section id="global" className="bg-white py-16 md:py-24 scroll-mt-32">
         <Container className="space-y-20 md:space-y-28">
           {/* Row 1: Image Left, Text Right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -249,7 +249,7 @@ export const About: React.FC = () => {
                 Founding Vision &amp; Purpose
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
-                Bridging strategic advisory with technical execution
+                Bridging strategic advisory with <span className="text-cygnusa-sky">technical execution</span>
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
                 Founded in 2020 by veteran enterprise technologists, CYGNUSA Technologies was created to eliminate the common disconnect in IT outsourcing: consulting firms that deliver static slide decks without execution, or software shops that write code without understanding business goals.
@@ -274,7 +274,7 @@ export const About: React.FC = () => {
                 Global Delivery Footprint
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.25]">
-                Chennai Global HQ &amp; IIT Guwahati R&amp;D Hub
+                Chennai Global HQ &amp; <span className="text-cygnusa-sky">IIT Guwahati R&amp;D Hub</span>
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
                 We embed senior technology leadership directly into executive teams. From our global engineering headquarters in Chennai and academic R&amp;D center in IIT Guwahati, we support high-growth SMBs and established enterprises across North America, Europe, the Middle East, and Asia-Pacific.
@@ -316,7 +316,7 @@ export const About: React.FC = () => {
           <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
             <SectionEyebrow variant="dark">Operating Methodology</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
-              The Advise — Build — Run Framework
+              The <span className="text-cygnusa-sky">Advise — Build — Run</span> Framework
             </h2>
             <p className="text-sm text-slate-300 font-sans">
               Continuity from early strategic alignment all the way to 24/7 production maintenance and continuous optimization.
@@ -392,7 +392,7 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 5. GUIDING VALUES: C-Y-G-N-U-S-A BENTO GRID (on Ether White)          */}
       {/* ===================================================================== */}
-      <section id="values" className="bg-cygnusa-ether py-16 md:py-24 border-b border-cygnusa-border scroll-mt-32">
+      <section id="values" className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-16 md:py-24 scroll-mt-32">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Title Cell */}
@@ -405,7 +405,7 @@ export const About: React.FC = () => {
             >
               <SectionEyebrow align="left">Guiding Principles</SectionEyebrow>
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-                The CYGNUSA Guiding Values
+                The CYGNUSA <span className="text-cygnusa-sky">Guiding Values</span>
               </h2>
               <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
                 Our culture, engineering standards, and client partnerships are anchored in the CYGNUSA acronym.
@@ -466,12 +466,12 @@ export const About: React.FC = () => {
       {/* ===================================================================== */}
       {/* 7. EXECUTIVE ASSURANCE QUOTE + 4 KPI METRIC STRIP (on White)          */}
       {/* ===================================================================== */}
-      <section id="impact" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-32">
+      <section id="impact" className="bg-white py-16 md:py-24 scroll-mt-32">
         <Container className="space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5 space-y-5">
               <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-                Innovating with Technology, Delivering with Strategy
+                Innovating with Technology, <span className="text-cygnusa-sky">Delivering with Strategy</span>
               </h2>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
                 From strategic architecture blueprints to 24/7 managed operations, our team is accountable for measurable commercial outcomes.
@@ -545,7 +545,7 @@ export const About: React.FC = () => {
               Accredited Standards &amp; Governance
             </SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
-              Certified Enterprise Quality &amp; Security
+              Certified Enterprise <span className="text-cygnusa-sky">Quality &amp; Security</span>
             </h2>
             <p className="text-sm text-slate-300 font-sans">
               We adhere to internationally audited frameworks to ensure maximum data protection, service reliability, and engineering discipline.

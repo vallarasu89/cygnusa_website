@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { Container } from '@/components/layout/Container';
@@ -204,6 +204,7 @@ function createProceduralEarthCanvas(mode: 'day' | 'night'): HTMLCanvasElement {
 }
 
 export const InteractiveGlobe3D: React.FC = () => {
+  const { openEnquiry } = useEnquiryModal();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
@@ -631,110 +632,113 @@ export const InteractiveGlobe3D: React.FC = () => {
         </div>
 
         <p className="text-cygnusa-mist text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
-          Headquartered in Chennai (T. Nagar &amp; Ambattur), CYGNUSA delivers dedicated engineering pods, 24/7 cloud operations, and Virtual CTO advisory across three continents.
+          Headquartered in Chennai, CYGNUSA delivers dedicated engineering pods, managed IT &amp; cloud operations, and Virtual CTO advisory across 8 global regions.
         </p>
       </div>
 
-      {/* Main White Command Stage: Globe Left + Spotlight & 2-Col Hub Grid Right */}
-      <div className="rounded-3xl bg-white border border-cygnusa-border shadow-card p-6 sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column: 3D Real-World Earth Viewport (6 cols) */}
+      {/* Globe Left + Spotlight & 2-Col Hub Grid Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left Column: 3D Real-World Earth Viewport (6 cols) */}
+        <div
+          onDoubleClick={toggleAutoRotate}
+          className="lg:col-span-6 relative w-full aspect-square max-w-[520px] mx-auto flex items-center justify-center select-none"
+        >
           <div
-            onDoubleClick={toggleAutoRotate}
-            title="Double-click to resume auto-rotation"
-            className="lg:col-span-6 relative w-full aspect-square max-w-[520px] mx-auto flex items-center justify-center select-none"
-          >
+            className="absolute inset-8 rounded-full bg-radial from-sky-100/70 via-transparent to-transparent blur-2xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <canvas
+            ref={canvasRef}
+            id="globe"
+            className="w-full h-full cursor-grab active:cursor-grabbing relative z-10"
+            style={{ touchAction: 'pan-y' }}
+            aria-label="Interactive 3D Real World Earth demonstrating CYGNUSA global delivery"
+          />
+          <div className="absolute -bottom-1 text-center w-full pointer-events-none z-20">
+            <span className="text-[11px] uppercase tracking-wider text-cygnusa-mist bg-cygnusa-ether-slate px-4 py-1.5 rounded-full border border-cygnusa-border shadow-subtle">
+              Drag to explore · Double-click to resume rotation
+            </span>
+          </div>
+        </div>
+
+        {/* Right Column: Active Spotlight + Compact 2x4 Region Grid (6 cols) */}
+        <div className="lg:col-span-6 space-y-5">
+          {/* Active Region Spotlight Card */}
+          <div className="rounded-2xl bg-cygnusa-void text-white p-6 border border-slate-800 shadow-lg space-y-3 relative overflow-hidden">
             <div
-              className="absolute inset-8 rounded-full bg-radial from-sky-100/70 via-transparent to-transparent blur-2xl pointer-events-none"
+              className="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-cygnusa-sky/15 blur-2xl pointer-events-none"
               aria-hidden="true"
             />
-            <canvas
-              ref={canvasRef}
-              id="globe"
-              className="w-full h-full cursor-grab active:cursor-grabbing relative z-10"
-              style={{ touchAction: 'pan-y' }}
-              aria-label="Interactive 3D Real World Earth demonstrating CYGNUSA global delivery"
-            />
-            <div className="absolute -bottom-1 text-center w-full pointer-events-none z-20">
-              <span className="text-[11px] uppercase tracking-wider text-cygnusa-mist bg-cygnusa-ether-slate px-4 py-1.5 rounded-full border border-cygnusa-border shadow-subtle">
-                Drag to explore · Double-click to resume rotation
+            <div className="flex items-center justify-between gap-3 relative z-10">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
+                <MapPin className="w-3.5 h-3.5 text-cygnusa-gold" />
+                <span>{activeRegion.role}</span>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-cygnusa-gold text-cygnusa-void text-[11px] font-bold font-heading shrink-0">
+                {activeRegion.code}
               </span>
+            </div>
+
+            <div className="relative z-10 space-y-1">
+              <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
+                {activeRegion.name}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 font-sans">
+                Focus Industries &amp; Operations: <span className="text-white font-medium">{activeRegion.customers}</span>
+              </p>
+            </div>
+
+            <div className="pt-2 relative z-10">
+              <button
+                type="button"
+                onClick={() =>
+                  openEnquiry({
+                    topic: 'General Strategic IT Inquiry',
+                    source: `Global Delivery: ${activeRegion.name}`,
+                  })
+                }
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-cygnusa-gold text-white hover:text-cygnusa-void text-xs font-bold transition-all duration-200 border border-white/15 hover:border-cygnusa-gold cursor-pointer"
+              >
+                <span>Connect with {activeRegion.name} Team</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Active Spotlight + Compact 2x4 Region Grid (6 cols) */}
-          <div className="lg:col-span-6 space-y-5">
-            {/* Active Region Spotlight Card */}
-            <div className="rounded-2xl bg-cygnusa-void text-white p-6 border border-slate-800 shadow-lg space-y-3 relative overflow-hidden">
-              <div
-                className="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-cygnusa-sky/15 blur-2xl pointer-events-none"
-                aria-hidden="true"
-              />
-              <div className="flex items-center justify-between gap-3 relative z-10">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
-                  <MapPin className="w-3.5 h-3.5 text-cygnusa-gold" />
-                  <span>{activeRegion.role}</span>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-cygnusa-gold text-cygnusa-void text-[11px] font-bold font-heading shrink-0">
-                  {activeRegion.code}
-                </span>
-              </div>
-
-              <div className="relative z-10 space-y-1">
-                <h3 className="text-xl sm:text-2xl font-bold font-heading text-white">
-                  {activeRegion.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 font-sans">
-                  Focus Industries &amp; Operations: <span className="text-white font-medium">{activeRegion.customers}</span>
-                </p>
-              </div>
-
-              <div className="pt-2 relative z-10">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 hover:bg-cygnusa-gold text-white hover:text-cygnusa-void text-xs font-bold transition-all duration-200 border border-white/15 hover:border-cygnusa-gold"
+          {/* Compact 2-Column Region Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="tablist">
+            {REGIONS.map((region, idx) => {
+              const isSelected = selectedIdx === idx;
+              return (
+                <button
+                  key={region.name}
+                  type="button"
+                  onClick={() => handleSelectRegion(idx)}
+                  title={isSelected ? 'Click again or double click to resume rotation' : `Focus on ${region.name}`}
+                  className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected
+                    ? 'bg-cygnusa-ether border-cygnusa-cosmic shadow-sm'
+                    : 'bg-cygnusa-ether-slate/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-sky/50'
+                    }`}
                 >
-                  <span>Connect with {activeRegion.name} Team</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Compact 2-Column Region Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="tablist">
-              {REGIONS.map((region, idx) => {
-                const isSelected = selectedIdx === idx;
-                return (
-                  <button
-                    key={region.name}
-                    type="button"
-                    onClick={() => handleSelectRegion(idx)}
-                    title={isSelected ? 'Click again or double click to resume rotation' : `Focus on ${region.name}`}
-                    className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected
-                      ? 'bg-cygnusa-ether border-cygnusa-cosmic shadow-sm'
-                      : 'bg-cygnusa-ether-slate/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-sky/50'
+                  <div className="min-w-0 pr-2">
+                    <div className="font-heading font-bold text-sm text-cygnusa-void truncate">
+                      {region.name}
+                    </div>
+                    <div className="text-[11px] text-cygnusa-mist truncate font-sans">
+                      {region.role}
+                    </div>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 border ${isSelected
+                      ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic'
+                      : 'bg-white text-cygnusa-cosmic border-cygnusa-border'
                       }`}
                   >
-                    <div className="min-w-0 pr-2">
-                      <div className="font-heading font-bold text-sm text-cygnusa-void truncate">
-                        {region.name}
-                      </div>
-                      <div className="text-[11px] text-cygnusa-mist truncate font-sans">
-                        {region.role}
-                      </div>
-                    </div>
-                    <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 border ${isSelected
-                        ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic'
-                        : 'bg-white text-cygnusa-cosmic border-cygnusa-border'
-                        }`}
-                    >
-                      {region.code}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                    {region.code}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -744,7 +748,7 @@ export const InteractiveGlobe3D: React.FC = () => {
 
 export const InteractiveGlobeSection: React.FC = () => {
   return (
-    <section id="global-presence" className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 md:py-28 overflow-hidden scroll-mt-24 relative border-t border-cygnusa-sky/15">
+    <section id="global-presence" className="bg-white py-20 md:py-28 overflow-hidden scroll-mt-24 relative">
       <div id="section-global" className="scroll-mt-24" />
       <div id="global" className="scroll-mt-24" />
       <Container>

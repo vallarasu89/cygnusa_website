@@ -27,7 +27,7 @@ export const InsightsSection: React.FC = () => {
     .slice(0, 3);
 
   return (
-    <section id="insights" className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-20 sm:py-24 lg:py-32 scroll-mt-24 relative">
+    <section id="insights" className="bg-[#F4F9FF] py-20 sm:py-24 lg:py-32 scroll-mt-24 relative">
       <div id="section-insights" className="scroll-mt-24" />
       <Container>
         {/* Centered Heading: "This just in" */}

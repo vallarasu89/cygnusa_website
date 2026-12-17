@@ -24,6 +24,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { cn } from '@/lib/utils';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 interface ServiceVspConfig {
   heroKicker: string;
@@ -221,6 +222,7 @@ const DEFAULT_VSP_CONFIG: ServiceVspConfig = {
 export const ServiceDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [activeTab, setActiveTab] = useState<number>(0);
+  const { openEnquiry } = useEnquiryModal();
 
   useEffect(() => {
     setActiveTab(0);
@@ -316,12 +318,12 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. "RUN ON JUST ONE" — 4-COLUMN VALUE PILLAR STRIP                    */}
       {/* ===================================================================== */}
-      <section id="methodology" className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+      <section id="methodology" className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-16 md:py-24 scroll-mt-24">
         <Container>
           <Reveal className="max-w-2xl mx-auto text-center mb-14 space-y-3">
             <SectionEyebrow>Unified Methodology</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
-              Built for reliability, speed, and scale
+              Built for reliability, <span className="text-cygnusa-sky">speed, and scale</span>
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans">
               Four foundational pillars powering every CYGNUSA {service.title} engagement.
@@ -357,12 +359,12 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. INTERACTIVE TABBED PLATFORM SPOTLIGHT (Ether White #F0F9FF)        */}
       {/* ===================================================================== */}
-      <section id="spotlight" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+      <section id="spotlight" className="bg-white py-16 md:py-24 scroll-mt-24">
         <Container>
           <Reveal className="max-w-2xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>The Power of One Partner</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
-              Modernize mission-critical operations
+              Modernize <span className="text-cygnusa-sky">mission-critical operations</span>
             </h2>
           </Reveal>
 
@@ -443,11 +445,16 @@ export const ServiceDetail: React.FC = () => {
 
                   <div className="pt-2 flex justify-center sm:justify-start">
                     <Button
-                      href="/contact"
+                      onClick={() =>
+                        openEnquiry({
+                          topic: service.title,
+                          source: 'Service Technical Walkthrough',
+                        })
+                      }
                       variant="primary"
                       size="md"
                       withArrow
-                      className="w-full sm:w-auto justify-center bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white"
+                      className="w-full sm:w-auto justify-center bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white cursor-pointer"
                     >
                       Schedule a technical walkthrough
                     </Button>
@@ -462,12 +469,12 @@ export const ServiceDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 4. PORTFOLIO & ENGAGEMENT TIERS COMPARISON (Pure White)               */}
       {/* ===================================================================== */}
-      <section id="portfolio" className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+      <section id="portfolio" className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-16 md:py-24 scroll-mt-24">
         <Container>
           <div className="max-w-2xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>Engagement Portfolio</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
-              {service.title} Engagement Models
+              {service.title} <span className="text-cygnusa-sky">Engagement Models</span>
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans">
               Flexible delivery tiers calibrated to your operational scale and internal team maturity.
@@ -532,11 +539,16 @@ export const ServiceDetail: React.FC = () => {
 
                 <div className="flex justify-center">
                   <Button
-                    href="/contact"
+                    onClick={() =>
+                      openEnquiry({
+                        topic: service.title,
+                        source: `Service Tier: ${tier.name}`,
+                      })
+                    }
                     variant={tier.highlight ? 'primary' : 'outline'}
                     size="md"
                     className={cn(
-                      'w-auto px-6',
+                      'w-auto px-6 cursor-pointer',
                       tier.highlight
                         ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
                         : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
@@ -612,24 +624,28 @@ export const ServiceDetail: React.FC = () => {
                 ISO-Audited Assurance
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white leading-[1.65]">
-                Enterprise-grade SLAs backed by 25+ years of leadership
+                Enterprise-grade SLAs backed by <span className="text-cygnusa-sky">25+ years</span> of leadership
               </h2>
               <p className="text-sm text-slate-300 font-sans leading-relaxed">
                 Every {service.title} engagement is governed by ISO/IEC 27001:2022, ISO 20000-1, and ISO 9001 quality standards.
               </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
               {config.stats.map((stat, idx) => (
                 <Reveal
                   key={idx}
                   delay={idx * 0.08}
-                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-2xl p-6 space-y-2 hover:-translate-y-1 transition-transform duration-300"
+                  className="relative overflow-hidden bg-white/[0.04] border border-white/10 hover:border-cygnusa-sky/40 rounded-2xl p-6 space-y-2.5 hover:-translate-y-1 transition-all duration-300"
                 >
-                  <span className="block text-3xl sm:text-4xl font-bold font-heading text-cygnusa-gold">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cygnusa-sky/80 via-cygnusa-gold/70 to-transparent"
+                  />
+                  <span className="block text-xl sm:text-2xl font-bold font-heading text-cygnusa-sky leading-tight">
                     {stat.value}
                   </span>
-                  <p className="text-xs text-slate-200 font-sans leading-relaxed">
+                  <p className="text-xs text-slate-300 font-sans leading-relaxed">
                     {stat.label}
                   </p>
                 </Reveal>
@@ -643,7 +659,7 @@ export const ServiceDetail: React.FC = () => {
       {/* 6. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
       {/* ===================================================================== */}
       {relatedCases.length > 0 && (
-        <section id="spotlight" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+        <section id="spotlight" className="bg-white py-16 md:py-24 scroll-mt-24">
           <Container>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div className="space-y-2">
@@ -651,7 +667,7 @@ export const ServiceDetail: React.FC = () => {
                   Resources &amp; Insights
                 </SectionEyebrow>
                 <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal">
-                  Related Case Studies
+                  Related <span className="text-cygnusa-sky">Case Studies</span>
                 </h2>
               </div>
               <Link

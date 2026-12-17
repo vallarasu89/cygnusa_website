@@ -119,7 +119,7 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       {/* 1. SPLIT 50/50 LIGHT EDITORIAL HERO                                   */}
       {/* ===================================================================== */}
-      <section className="relative bg-gradient-to-br from-white via-cygnusa-ether/40 to-white border-b border-cygnusa-border overflow-hidden">
+      <section className="relative bg-gradient-to-b from-white via-cygnusa-ether/40 to-white overflow-hidden">
         <Container className="py-12 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
@@ -162,11 +162,11 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. ECOSYSTEM STATEMENT + 4-PILLAR CARDS (Pure White)                  */}
       {/* ===================================================================== */}
-      <section className="bg-white py-16 md:py-20 border-b border-cygnusa-border">
+      <section className="bg-white py-16 md:py-20">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal leading-snug">
-              CYGNUSA + Global Cloud, Security &amp; Hardware Leaders deliver resilient performance and scale.
+              CYGNUSA + Global Cloud, Security &amp; Hardware Leaders deliver <span className="text-cygnusa-sky">resilient performance and scale.</span>
             </h2>
             <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed">
               Instead of juggling fragmented vendor contracts and reseller markups, growing enterprises rely on CYGNUSA as their unified technology partner—combining vendor-neutral architecture with authorized Tier-1 procurement.
@@ -212,13 +212,13 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       {/* 3. 3-COLUMN JOINT BENEFITS BENTO GRID (Ether White)                   */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/70 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-16 md:py-24">
         <Container>
           {/* Centered Section Heading */}
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
             <SectionEyebrow align="center">Ecosystem Value</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-              Clear, tangible benefits of our joint solutions
+              Clear, tangible benefits of our <span className="text-cygnusa-sky">joint solutions</span>
             </h2>
             <p className="text-sm text-cygnusa-mist font-sans leading-relaxed">
               Reduce licensing overhead, accelerate deployment timelines, and eliminate multi-vendor finger-pointing.
@@ -273,12 +273,12 @@ export const Partners: React.FC = () => {
       {/* ===================================================================== */}
       {/* 4. 3-COLUMN JOINT SOLUTIONS + CENTERED DARK CALLOUT BANNER (White)    */}
       {/* ===================================================================== */}
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-white py-16 md:py-24">
         <Container className="space-y-16">
           <div className="max-w-2xl mx-auto text-center space-y-3">
             <SectionEyebrow>What We Offer</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
-              Solutions that help organizations simplify complexity, secure operations, and reduce risk
+              Solutions that help organizations simplify complexity, secure operations, and <span className="text-cygnusa-sky">reduce risk</span>
             </h2>
           </div>
 
@@ -368,7 +368,7 @@ export const Partners: React.FC = () => {
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-4">
             <SectionEyebrow variant="dark">Resources</SectionEyebrow>
             <h2 className="text-2xl sm:text-[28px] lg:text-3xl font-bold font-heading text-white tracking-normal">
-              Partner Frameworks &amp; Insights
+              Partner Frameworks &amp; <span className="text-cygnusa-sky">Insights</span>
             </h2>
 
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-2">

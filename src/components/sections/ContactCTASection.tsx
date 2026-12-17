@@ -1,409 +1,159 @@
 import React, { useState } from 'react';
 import { Container } from '@/components/layout/Container';
-import { Button } from '@/components/common/Button';
-import { SearchableDropdown } from '@/components/common/SearchableDropdown';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Reveal } from '@/components/common/Reveal';
-import { Mail, Phone, MapPin, CheckCircle2, ChevronDown } from 'lucide-react';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
+import { ArrowRight, Mail, Phone, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const HOME_FAQS = [
   {
     q: 'How does CYGNUSA’s Virtual CTO engagement work?',
-    a: 'You get dedicated fractional executive technology leadership—covering multi-cloud architecture, ISO 27001 readiness, vendor governance, and engineering roadmaps—at a fraction of full-time C-suite cost.',
+    a: 'Our Virtual CTO service embeds senior technology leadership into your business—covering technology roadmaps, architecture, vendor & cost optimization, security governance, and board-level advisory without the cost and rigidity of a full-time CTO.',
   },
   {
-    q: 'Can you audit and reduce our existing AWS, Azure, or GCP spend?',
-    a: 'Yes. Our Cloud FinOps & Infrastructure team typically identifies 30%–60% in cloud OpEx savings within the first 30 days through rightsizing, reserved capacity planning, and workload optimization.',
+    q: 'Can you help optimize our existing cloud and software spend?',
+    a: 'Yes. Through our Virtual CTO advisory, Managed IT & Cloud Services, and Authorised Software Reseller practice, we audit licensing, optimize infrastructure utilization, and eliminate redundant technology spend.',
   },
   {
-    q: 'How quickly can CYGNUSA onboard a mid-market team?',
-    a: 'Initial discovery and architecture baseline audits begin within 5 business days of kickoff, with full 24/7 NOC/SOC monitoring or engineering sprints operational within 2–3 weeks.',
+    q: 'How does CYGNUSA support ongoing IT operations and security?',
+    a: 'We provide SLA-driven Managed IT & Cloud Services, Endpoint Detection & Response (EDR), anti-ransomware protection, continuous monitoring, and backup & disaster recovery for predictable IT operations.',
   },
   {
-    q: 'Do you support ISO 27001 and enterprise compliance readiness?',
-    a: 'Yes. We implement Zero-Trust access controls, automated vulnerability scanning, managed EDR, and audit-ready documentation tailored to ISO/IEC 27001:2022 and SOC 2 requirements.',
+    q: 'What international quality and security standards does CYGNUSA follow?',
+    a: 'CYGNUSA Technologies is certified under ISO/IEC 27001 (Information Security), ISO/IEC 20000-1:2018 (IT Service Management), and ISO 9001:2015 (Quality Management).',
   },
 ];
 
 export const ContactCTASection: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    interest: '',
-    message: '',
-  });
-
-  const [errors, setErrors] = useState<{
-    name?: string;
-    email?: string;
-    company?: string;
-    interest?: string;
-    message?: string;
-  }>({});
-
-  const validate = () => {
-    const nextErrors: typeof errors = {};
-    if (formData.name.trim().length < 2) {
-      nextErrors.name = 'Full name must be at least 2 characters';
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      nextErrors.email = 'Please enter a valid work email address';
-    }
-    if (!formData.company.trim()) {
-      nextErrors.company = 'Company name is required';
-    }
-    if (!formData.interest.trim()) {
-      nextErrors.interest = 'Please select a primary focus';
-    }
-    if (formData.message.trim().length < 10) {
-      nextErrors.message = 'Please provide at least 10 characters describing your project';
-    }
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setSubmitted(true);
-  };
+  const { openEnquiry } = useEnquiryModal();
 
   return (
     <section
       id="contact"
-      className="bg-gradient-to-b from-cygnusa-ether via-sky-50/80 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 relative overflow-hidden scroll-mt-24"
+      className="bg-[#F4F9FF] py-20 sm:py-24 lg:py-28 relative overflow-hidden scroll-mt-24"
     >
       <div id="section-contact" className="scroll-mt-24" />
 
       <Container className="relative z-10 space-y-20">
-        {/* Split Modern CTA Card (Dark Navy Left + White Form Right) */}
+        {/* Clean Popup-Triggered Pre-Footer CTA Banner */}
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* Left Dark Executive Card */}
-            <div className="group lg:col-span-6 bg-gradient-to-br from-cygnusa-void via-cygnusa-cosmic-navy to-cygnusa-void text-white rounded-2xl p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden border border-cygnusa-sky/20 shadow-2xl transition-all duration-300">
-              <div
-                className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-cygnusa-sky/10 blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cygnusa-cosmic-navy via-cygnusa-void to-cygnusa-cosmic border border-cygnusa-sky/25 p-8 sm:p-12 lg:p-16 text-white shadow-2xl">
+            <div
+              className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-cygnusa-sky/15 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-cygnusa-gold/10 blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
 
-              <div className="space-y-6 relative z-10 text-left">
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+              <div className="max-w-2xl space-y-4">
                 <SectionEyebrow align="left" variant="dark">
-                  Start a conversation
+                  Technology Partner. Not Just a Vendor.
                 </SectionEyebrow>
-                <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-white tracking-tight leading-[1.2]">
-                  Ready to modernize your{' '}
-                  <span className="text-cygnusa-sky">enterprise infrastructure?</span>
+                <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold font-heading text-white leading-[1.2] tracking-tight">
+                  Ready to strengthen your{' '}
+                  <span className="text-cygnusa-sky">technology ecosystem?</span>
                 </h2>
-                <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-relaxed max-w-lg">
-                  Connect with CYGNUSA&apos;s senior technology team to evaluate your infrastructure, review cloud costs, or plan an upcoming engineering sprint.
+                <p className="text-sm sm:text-base text-cygnusa-ether/80 font-sans leading-relaxed">
+                  We don&apos;t just support technology—we strengthen businesses. Connect with our senior leadership team for Virtual CTO advisory, managed IT &amp; cloud, security, or custom software engineering.
                 </p>
-
-                <ul className="space-y-3 pt-2">
-                  {[
-                    'Complimentary 45-minute architecture & FinOps review',
-                    'Direct access to Virtual CTO & principal cloud engineers',
-                    'Actionable 90-day modernization roadmap',
-                  ].map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-center gap-3 text-xs sm:text-sm text-cygnusa-ether/90 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cygnusa-sky/40 rounded-xl px-4 py-3.5 transition-all duration-200 cursor-default"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-cygnusa-sky shrink-0" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <div className="pt-6 mt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300 relative z-10">
-                <a
-                  href="mailto:sales@cygnusa.in"
-                  className="flex items-center gap-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-lg px-3.5 py-2.5 hover:text-cygnusa-gold transition-colors"
+              <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openEnquiry({ source: 'Pre-Footer CTA Banner' })}
+                  className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-sm font-semibold font-sans tracking-wide shadow-lg shadow-cygnusa-sky/25 transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
-                  <Mail className="w-4 h-4 text-cygnusa-sky shrink-0" />
-                  <span className="truncate">sales@cygnusa.in</span>
-                </a>
-                <a
-                  href="tel:+919884081174"
-                  className="flex items-center gap-2.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-lg px-3.5 py-2.5 hover:text-cygnusa-gold transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-cygnusa-sky shrink-0" />
-                  <span>+91-98840 81174</span>
-                </a>
-                <div className="sm:col-span-2 flex items-start gap-2.5 text-slate-400 px-1 pt-1 leading-relaxed">
-                  <MapPin className="w-4 h-4 text-cygnusa-sky shrink-0 mt-0.5" />
-                  <span>Chennai (Global HQ) • IIT Guwahati (R&amp;D Hub)</span>
+                  <span>Book a Consultation</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
+                </button>
+
+                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-4 text-xs text-cygnusa-ether/85">
+                  <a
+                    href="mailto:sales@cygnusa.in"
+                    className="inline-flex items-center gap-1.5 hover:text-cygnusa-sky transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-cygnusa-sky" />
+                    <span>sales@cygnusa.in</span>
+                  </a>
+                  <span className="text-white/25" aria-hidden="true">•</span>
+                  <a
+                    href="tel:+919884081174"
+                    className="inline-flex items-center gap-1.5 hover:text-cygnusa-sky transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-cygnusa-sky" />
+                    <span>+91-98840-81174</span>
+                  </a>
                 </div>
               </div>
-            </div>
-
-            {/* Right Clean White Quick-Inquiry Form */}
-            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 bg-white rounded-2xl flex flex-col justify-center">
-              {submitted ? (
-                <div className="text-center py-10 space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-cygnusa-green/15 text-cygnusa-green flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold font-heading text-cygnusa-void">
-                    Consultation Request Received
-                  </h3>
-                  <p className="text-sm text-cygnusa-mist max-w-sm mx-auto">
-                    Thank you, {formData.name}. Our principal architecture team will reach out within one business day.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({
-                        name: '',
-                        email: '',
-                        company: '',
-                        interest: '',
-                        message: '',
-                      });
-                    }}
-                    className="text-xs font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky underline"
-                  >
-                    Send another inquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold font-heading text-cygnusa-void">
-                      Book a Free Consultation
-                    </h3>
-                    <p className="text-xs sm:text-sm text-cygnusa-mist mt-1">
-                      Share your priorities and we&apos;ll pair you with the right specialist.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="home-cta-name" className="block text-xs font-semibold text-cygnusa-void mb-1.5">
-                        Full Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="home-cta-name"
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => {
-                          setFormData({ ...formData, name: e.target.value });
-                          if (errors.name) setErrors({ ...errors, name: undefined });
-                        }}
-                        placeholder="Arjun Mehta"
-                        aria-invalid={Boolean(errors.name)}
-                        className={cn(
-                          'w-full rounded-lg border px-3.5 py-2.5 text-sm text-cygnusa-void placeholder:text-slate-400 focus:outline-none focus:border-cygnusa-sky focus:ring-2 focus:ring-cygnusa-sky/15 transition-all',
-                          errors.name ? 'border-red-500' : 'border-cygnusa-border'
-                        )}
-                      />
-                      {errors.name && (
-                        <span className="text-xs text-red-500 mt-1 block">
-                          {errors.name}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <label htmlFor="home-cta-email" className="block text-xs font-semibold text-cygnusa-void mb-1.5">
-                        Work Email <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="home-cta-email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                          if (errors.email) setErrors({ ...errors, email: undefined });
-                        }}
-                        placeholder="name@company.com"
-                        aria-invalid={Boolean(errors.email)}
-                        className={cn(
-                          'w-full rounded-lg border px-3.5 py-2.5 text-sm text-cygnusa-void placeholder:text-slate-400 focus:outline-none focus:border-cygnusa-sky focus:ring-2 focus:ring-cygnusa-sky/15 transition-all',
-                          errors.email ? 'border-red-500' : 'border-cygnusa-border'
-                        )}
-                      />
-                      {errors.email && (
-                        <span className="text-xs text-red-500 mt-1 block">
-                          {errors.email}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="home-cta-company" className="block text-xs font-semibold text-cygnusa-void mb-1.5">
-                        Company <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="home-cta-company"
-                        type="text"
-                        value={formData.company}
-                        onChange={(e) => {
-                          setFormData({ ...formData, company: e.target.value });
-                          if (errors.company) setErrors({ ...errors, company: undefined });
-                        }}
-                        placeholder="Enterprise Ltd."
-                        aria-invalid={Boolean(errors.company)}
-                        className={cn(
-                          'w-full rounded-lg border px-3.5 py-2.5 text-sm text-cygnusa-void placeholder:text-slate-400 focus:outline-none focus:border-cygnusa-sky focus:ring-2 focus:ring-cygnusa-sky/15 transition-all',
-                          errors.company ? 'border-red-500' : 'border-cygnusa-border'
-                        )}
-                      />
-                      {errors.company && (
-                        <span className="text-xs text-red-500 mt-1 block">
-                          {errors.company}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <label htmlFor="home-cta-interest" className="block text-xs font-semibold text-cygnusa-void mb-1.5">
-                        Primary Focus <span className="text-red-500">*</span>
-                      </label>
-                      <SearchableDropdown
-                        id="home-cta-interest"
-                        value={formData.interest}
-                        onChange={(val) => {
-                          setFormData({ ...formData, interest: val });
-                          if (errors.interest) setErrors({ ...errors, interest: undefined });
-                        }}
-                        options={[
-                          { value: 'Multi-Cloud & FinOps', label: 'Multi-Cloud & FinOps' },
-                          { value: 'Virtual CTO Advisory', label: 'Virtual CTO Advisory' },
-                          { value: 'Cybersecurity & ISO 27001', label: 'Cybersecurity & ISO 27001' },
-                          { value: 'Software Engineering', label: 'Software Engineering' },
-                        ]}
-                        placeholder="Select options"
-                        searchPlaceholder="Search input"
-                        error={Boolean(errors.interest)}
-                      />
-                      {errors.interest && (
-                        <span className="text-xs text-red-500 mt-1 block">
-                          {errors.interest}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="home-cta-message" className="block text-xs font-semibold text-cygnusa-void mb-1.5">
-                      Project Brief <span className="text-red-500">*</span>
-                    </label>
-                    <textarea
-                      id="home-cta-message"
-                      rows={3}
-                      value={formData.message}
-                      onChange={(e) => {
-                        setFormData({ ...formData, message: e.target.value });
-                        if (errors.message) setErrors({ ...errors, message: undefined });
-                      }}
-                      placeholder="Tell us about your cloud environment, security goals, or timeline..."
-                      aria-invalid={Boolean(errors.message)}
-                      className={cn(
-                        'w-full rounded-lg border px-3.5 py-2.5 text-sm text-cygnusa-void placeholder:text-slate-400 focus:outline-none focus:border-cygnusa-sky focus:ring-2 focus:ring-cygnusa-sky/15 transition-all resize-none',
-                        errors.message ? 'border-red-500' : 'border-cygnusa-border'
-                      )}
-                    />
-                    {errors.message && (
-                      <span className="text-xs text-red-500 mt-1 block">
-                        {errors.message}
-                      </span>
-                    )}
-                  </div>
-
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    withArrow
-                    className="w-full font-bold shadow-sm"
-                  >
-                    Request Free Consultation
-                  </Button>
-                </form>
-              )}
             </div>
           </div>
         </Reveal>
 
-        {/* Enterprise FAQ Accordion */}
-        <Reveal className="max-w-3xl mx-auto">
-          <div className="text-center mb-8 space-y-2">
-            <SectionEyebrow>Frequently Asked Questions</SectionEyebrow>
-            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-normal">
-              Answers for technology &amp; business leaders
-            </h3>
-          </div>
+        {/* Frequently Asked Questions */}
+        <Reveal delay={0.1}>
+          <div className="max-w-3xl mx-auto space-y-8">
+            <div className="text-center space-y-2.5">
+              <SectionEyebrow>Quick Answers</SectionEyebrow>
+              <h3 className="text-2xl sm:text-3xl font-bold font-heading text-cygnusa-void tracking-tight">
+                Frequently Asked Questions
+              </h3>
+            </div>
 
-          <div className="space-y-3">
-            {HOME_FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className={cn(
-                    'bg-white rounded-xl border transition-all duration-300 overflow-hidden',
-                    isOpen
-                      ? 'border-cygnusa-sky/50 shadow-card'
-                      : 'border-cygnusa-border shadow-subtle hover:border-cygnusa-sky/30'
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 py-4.5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors duration-200 cursor-pointer"
+            <div className="space-y-3">
+              {HOME_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className={cn(
+                      'rounded-2xl border bg-white transition-all duration-200 overflow-hidden',
+                      isOpen
+                        ? 'border-cygnusa-sky/50 shadow-md'
+                        : 'border-cygnusa-border hover:border-cygnusa-sky/30'
+                    )}
                   >
-                    <span className="text-sm sm:text-base font-semibold font-heading text-cygnusa-void">
-                      {faq.q}
-                    </span>
-                    <span
-                      className={cn(
-                        'w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors duration-300',
-                        isOpen ? 'bg-cygnusa-sky/10 text-cygnusa-sky' : 'bg-slate-100 text-cygnusa-cosmic'
-                      )}
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                     >
+                      <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void">
+                        {faq.q}
+                      </span>
                       <ChevronDown
                         className={cn(
-                          'w-4 h-4 transition-transform duration-300 ease-out',
+                          'w-4 h-4 text-cygnusa-sky shrink-0 transition-transform duration-200',
                           isOpen && 'rotate-180'
                         )}
                       />
-                    </span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          height: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-                          opacity: { duration: 0.25, ease: 'easeOut' },
-                        }}
-                        className="overflow-hidden"
-                      >
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
                         <motion.div
-                          initial={{ y: -6 }}
-                          animate={{ y: 0 }}
-                          exit={{ y: -6 }}
-                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                          className="px-6 pb-5 pt-1 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed border-t border-cygnusa-border/40"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
                         >
-                          {faq.a}
+                          <div className="px-6 pb-5 text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed border-t border-slate-100 pt-3">
+                            {faq.a}
+                          </div>
                         </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
       </Container>

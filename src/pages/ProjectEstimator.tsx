@@ -114,7 +114,7 @@ export const ProjectEstimator: React.FC = () => {
         </Container>
       </section>
 
-      <section className="bg-cygnusa-ether/60 py-14 md:py-20 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-14 md:py-20">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Configurator (8 cols) */}

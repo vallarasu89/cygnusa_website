@@ -9,6 +9,7 @@ import { X, ChevronDown, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { cn } from '@/lib/utils';
 import { handleSectionLinkNavigation } from '@/lib/scrollUtils';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { openEnquiry } = useEnquiryModal();
   const [expandedNavId, setExpandedNavId] = useState<string | null>(null);
   const [navData, setNavData] = useState<NavItem[]>(NAVIGATION_DATA);
   const location = useLocation();
@@ -180,11 +182,13 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
         {/* Mobile Drawer Footer with Contact Info & CTA */}
         <div className="p-6 border-t border-cygnusa-border bg-slate-50 space-y-4">
           <Button
-            href="/contact"
             variant="primary"
             size="lg"
-            className="w-full text-center"
-            onClick={onClose}
+            className="w-full text-center cursor-pointer"
+            onClick={() => {
+              onClose();
+              openEnquiry({ source: 'Mobile Menu CTA' });
+            }}
           >
             Contact Sales
           </Button>

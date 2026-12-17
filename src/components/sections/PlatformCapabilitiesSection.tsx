@@ -58,7 +58,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="capabilities" className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-20 sm:py-24 lg:py-32 scroll-mt-24">
+    <section id="capabilities" className="bg-white py-20 sm:py-24 lg:py-32 scroll-mt-24">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Editorial Intro */}

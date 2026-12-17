@@ -28,7 +28,7 @@ export const CaseStudiesSection: React.FC = () => {
   return (
     <section
       id="case-studies"
-      className="bg-gradient-to-b from-white via-cygnusa-ether/30 to-white py-16 md:py-24 scroll-mt-24 relative"
+      className="bg-white py-16 md:py-24 scroll-mt-24 relative"
     >
       <div id="section-case-studies" className="scroll-mt-24" />
       <Container>

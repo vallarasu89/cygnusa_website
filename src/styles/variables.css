@@ -1,9 +1,9 @@
 :root {
   /* CYGNUSA Primary Brand Tokens (30% / Main Identity) */
-  --color-cygnusa-sky: #0EA5E9;
-  --color-cygnusa-sky-rgb: 14 165 233;
-  --color-cygnusa-sky-hover: #0284C7;
-  --color-cygnusa-sky-hover-rgb: 2 132 199;
+  --color-cygnusa-sky: #099EE2;
+  --color-cygnusa-sky-rgb: 9 158 226;
+  --color-cygnusa-sky-hover: #0784BE;
+  --color-cygnusa-sky-hover-rgb: 7 132 190;
   --color-cosmic-deep: #1E3A8A;
   --color-cosmic-deep-rgb: 30 58 138;
   --color-cosmic-navy: #0A1E4A;
@@ -18,10 +18,10 @@
   --color-ether-slate-rgb: 248 250 252;
   --color-surface-white: #FFFFFF;
   --color-surface-white-rgb: 255 255 255;
-  --color-silver-mist: #64748B;
-  --color-silver-mist-rgb: 100 116 139;
-  --color-mist-light: #94A3B8;
-  --color-mist-light-rgb: 148 163 184;
+  --color-silver-mist: #475569;
+  --color-silver-mist-rgb: 71 85 105;
+  --color-mist-light: #64748B;
+  --color-mist-light-rgb: 100 116 139;
   --color-border-subtle: #E2E8F0;
   --color-border-subtle-rgb: 226 232 240;
 

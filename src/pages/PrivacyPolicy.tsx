@@ -14,11 +14,11 @@ export const PrivacyPolicy: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
 
-      <section className="bg-white py-14 md:py-20 border-b border-cygnusa-border">
+      <section className="bg-white py-14 md:py-20">
         <Container>
           <div className="max-w-3xl mx-auto space-y-6">
             <h1 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void">
-              Privacy Policy &amp; Data Governance
+              Privacy Policy &amp; <span className="text-cygnusa-sky">Data Governance</span>
             </h1>
             <p className="text-xs text-cygnusa-mist">
               Last Updated: November 2026 | CYGNUSA Technologies Private Limited (CIN: U72900TN2020PTC135633)

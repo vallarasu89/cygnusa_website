@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 export interface SubNavItem {
   id: string;
@@ -23,6 +24,8 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
   ctaLabel = 'Talk to Us',
   ctaHref = '/contact',
 }) => {
+  const { openEnquiry } = useEnquiryModal();
+  const isEnquiryCta = ctaHref === '/contact';
   const sentinelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const isClickScrollingRef = useRef(false);
@@ -159,13 +162,24 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
               </button>
             )}
 
-            <Link
-              to={ctaHref}
-              className="group hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cygnusa-cosmic hover:bg-cygnusa-sky text-white text-sm font-semibold shadow-sm transition-all shrink-0"
-            >
-              <span>{ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </Link>
+            {isEnquiryCta ? (
+              <button
+                type="button"
+                onClick={() => openEnquiry({ topic: ctaLabel, source: 'Sub-Nav CTA' })}
+                className="group hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cygnusa-cosmic hover:bg-cygnusa-sky text-white text-sm font-semibold shadow-sm transition-all shrink-0 cursor-pointer"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </button>
+            ) : (
+              <Link
+                to={ctaHref}
+                className="group hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-cygnusa-cosmic hover:bg-cygnusa-sky text-white text-sm font-semibold shadow-sm transition-all shrink-0"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </div>
         </Container>
       </nav>

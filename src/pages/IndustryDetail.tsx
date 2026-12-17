@@ -72,7 +72,7 @@ export const IndustryDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. TAILORED SOLUTIONS & VERIFIED METRICS (Ether White)                */}
       {/* ===================================================================== */}
-      <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-28 border-b border-cygnusa-sky/15">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-20 sm:py-24 lg:py-28">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Solutions List (7 cols) */}

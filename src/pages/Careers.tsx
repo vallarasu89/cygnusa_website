@@ -39,7 +39,7 @@ export const Careers: React.FC = () => {
         secondaryCta={{ label: 'About CYGNUSA', href: '/about' }}
       />
 
-      <section className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-28 border-b border-cygnusa-sky/15">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-20 sm:py-24 lg:py-28">
         <Container className="space-y-12">
           <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CULTURE_VALUES.map((val, idx) => (

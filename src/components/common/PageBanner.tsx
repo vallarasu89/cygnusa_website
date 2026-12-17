@@ -3,6 +3,7 @@ import { Container } from '@/components/layout/Container';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 export interface PageBannerProps {
   eyebrow: string;
@@ -31,8 +32,10 @@ export const PageBanner: React.FC<PageBannerProps> = ({
   primaryCta,
   secondaryCta,
 }) => {
+  const { openEnquiry } = useEnquiryModal();
+  const isPrimaryEnquiry = primaryCta?.href === '/contact';
   return (
-    <section className="bg-white border-b border-cygnusa-border">
+    <section className="bg-white">
       <Container className="py-10 md:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Editorial Visual (6 cols) */}
@@ -64,11 +67,16 @@ export const PageBanner: React.FC<PageBannerProps> = ({
               <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 {primaryCta && (
                   <Button
-                    href={primaryCta.href}
+                    href={isPrimaryEnquiry ? undefined : primaryCta.href}
+                    onClick={
+                      isPrimaryEnquiry
+                        ? () => openEnquiry({ topic: `${title} ${highlight || ''}`.trim(), source: 'Page Banner' })
+                        : undefined
+                    }
                     variant="primary"
                     size="lg"
                     withArrow
-                    className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-bold shadow-sm"
+                    className="rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white px-7 py-3 text-sm font-bold shadow-sm cursor-pointer"
                   >
                     {primaryCta.label}
                   </Button>

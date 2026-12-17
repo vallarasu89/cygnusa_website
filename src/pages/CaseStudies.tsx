@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
@@ -27,6 +28,7 @@ const FILTER_OPTIONS = [
 
 export const CaseStudies: React.FC = () => {
   const [selectedCase, setSelectedCase] = useState<CaseStudyItem | null>(null);
+  const { openEnquiry } = useEnquiryModal();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const filteredStudies = useMemo(() => {
@@ -66,7 +68,7 @@ export const CaseStudies: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. FILTERABLE 2-COLUMN EDITORIAL CASE STUDIES                         */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/60 py-14 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-14 md:py-24">
         <Container className="space-y-10">
           {/* Sticky Industry Filter Bar */}
           <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-b border-cygnusa-border/70 flex flex-wrap items-center gap-2">
@@ -251,11 +253,18 @@ export const CaseStudies: React.FC = () => {
                 ))}
               </div>
               <Button
-                href="/contact"
+                onClick={() => {
+                  const title = selectedCase.title;
+                  setSelectedCase(null);
+                  openEnquiry({
+                    topic: 'Software & Product Engineering',
+                    source: `Case Study: ${title}`,
+                  });
+                }}
                 variant="primary"
                 size="sm"
                 withArrow
-                className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white shrink-0"
+                className="bg-cygnusa-cosmic hover:bg-cygnusa-void text-white shrink-0 cursor-pointer"
               >
                 Build a Similar Solution
               </Button>

@@ -36,7 +36,7 @@ export const Contact: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. MAIN CONTACT GRID (Ether White Canvas)                             */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/60 py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-16 md:py-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left: Contact Details & Office Addresses (5 cols) */}

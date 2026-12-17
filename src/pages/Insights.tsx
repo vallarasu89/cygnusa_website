@@ -112,7 +112,7 @@ export const Insights: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. FILTER BAR & EDITORIAL ARTICLES GRID (Ether White)                 */}
       {/* ===================================================================== */}
-      <section className="bg-cygnusa-ether/60 py-14 md:py-20 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-14 md:py-20">
         <Container>
           {/* Category Filters + Search */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-cygnusa-border shadow-subtle mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">

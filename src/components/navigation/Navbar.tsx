@@ -11,8 +11,10 @@ import { Search, Menu, ArrowRight, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { scrollToTargetElement } from '@/lib/scrollUtils';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 export const Navbar: React.FC = () => {
+  const { openEnquiry } = useEnquiryModal();
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -231,13 +233,14 @@ export const Navbar: React.FC = () => {
 
               {/* Enterprise CTA Button */}
               <div className="hidden sm:block">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 active:scale-[0.98]"
+                <button
+                  type="button"
+                  onClick={() => openEnquiry({ source: 'Header Talk to Us' })}
+                  className="group inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs md:text-sm font-semibold font-sans tracking-wide whitespace-nowrap shrink-0 shadow-sm transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
                   <span>Talk to Us</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
-                </Link>
+                </button>
               </div>
 
               {/* Mobile Hamburger Toggle */}

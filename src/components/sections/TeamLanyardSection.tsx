@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  RotateCw,
+  User,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
@@ -40,98 +40,88 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     specialties: ['Enterprise IT Strategy', 'Global Delivery Leadership', 'Advise-Build-Run Model'],
   },
   {
-    id: 'karthik-s',
-    name: 'Karthik S.',
-    role: 'Principal Cloud & DevOps Architect',
-    department: 'Cloud & Infrastructure',
+    id: 'lokesh-b',
+    name: 'Lokesh B',
+    role: 'Manager',
+    department: 'Management',
     empId: 'CYG-002',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    experience: '12+ Years in Multi-Cloud',
+    avatarUrl: '',
+    experience: 'Delivery & Operations',
     location: 'Chennai HQ',
-    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
-    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
+    bio: 'Leads project delivery, client coordination, and engineering operations across CYGNUSA web, mobile, and enterprise software engagements.',
+    specialties: ['Delivery Management', 'Client Operations', 'Agile Governance'],
   },
   {
-    id: 'karthik-s212',
-    name: 'Karthik S.',
-    role: 'Principal Cloud & DevOps Architect',
-    department: 'Cloud & Infrastructure',
-    empId: 'CYG-002',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    experience: '12+ Years in Multi-Cloud',
-    location: 'Chennai HQ',
-    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
-    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
-  },
-  {
-    id: 'karthik-s212',
-    name: 'Karthik S.',
-    role: 'Principal Cloud & DevOps Architect',
-    department: 'Cloud & Infrastructure',
-    empId: 'CYG-002',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    experience: '12+ Years in Multi-Cloud',
-    location: 'Chennai HQ',
-    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
-    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
-  }, {
-    id: 'karthik-s121',
-    name: 'Karthik S.',
-    role: 'Principal Cloud & DevOps Architect',
-    department: 'Cloud & Infrastructure',
-    empId: 'CYG-002',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    experience: '12+ Years in Multi-Cloud',
-    location: 'Chennai HQ',
-    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
-    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
-  }, {
-    id: 'karthik-s1221',
-    name: 'Karthik S.',
-    role: 'Principal Cloud & DevOps Architect',
-    department: 'Cloud & Infrastructure',
-    empId: 'CYG-002',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    experience: '12+ Years in Multi-Cloud',
-    location: 'Chennai HQ',
-    bio: 'Leads AWS, Azure, and GCP architecture, Kubernetes orchestration, FinOps cost optimization, and 24/7 NOC reliability engineering.',
-    specialties: ['AWS & Azure', 'Kubernetes', 'FinOps Governance'],
-  },
-  {
-    id: 'priya-n',
-    name: 'Priya N.',
-    role: 'Lead Full-Stack & Product Engineer',
-    department: 'Software Engineering',
+    id: 'vallarasu-k',
+    name: 'Vallarasu K',
+    role: 'Web Application Developer',
+    department: 'Web Engineering',
     empId: 'CYG-003',
-    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-    experience: '10+ Years in Web & Mobile',
+    avatarUrl: '',
+    experience: 'Web Applications',
     location: 'Chennai HQ',
-    bio: 'Specializes in scalable React, Node.js, and cloud-native enterprise platforms, delivering high-availability web and mobile applications.',
-    specialties: ['React & TypeScript', 'Cloud-Native APIs', 'Mobile Platforms'],
+    bio: 'Engineers responsive, high-performance enterprise web applications and modern frontend architectures.',
+    specialties: ['React & TypeScript', 'Web Applications', 'UI Engineering'],
   },
   {
-    id: 'arjun-v',
-    name: 'Arjun V.',
-    role: 'Cybersecurity & Compliance Lead',
-    department: 'Security & Compliance',
+    id: 'pravin-kumar-r',
+    name: 'Pravin Kumar R',
+    role: 'Full Stack Developer',
+    department: 'Full Stack Engineering',
     empId: 'CYG-004',
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-    experience: '11+ Years in InfoSec',
+    avatarUrl: '',
+    experience: 'Full Stack Systems',
     location: 'Chennai HQ',
-    bio: 'Drives ISO/IEC 27001:2022 readiness, endpoint detection & response (EDR), zero-trust hardening, and continuous security monitoring.',
-    specialties: ['ISO 27001:2022', 'Zero-Trust Security', 'EDR & Hardening'],
+    bio: 'Builds end-to-end scalable web platforms, backend APIs, and database architectures for enterprise clients.',
+    specialties: ['Frontend & APIs', 'Database Design', 'Cloud Deployment'],
   },
   {
-    id: 'divya-m',
-    name: 'Divya M.',
-    role: 'AI & Automation Specialist',
-    department: 'AI & Data Engineering',
+    id: 'praveen-kumar-s',
+    name: 'Praveen Kumar S',
+    role: 'Mobile App Developer',
+    department: 'Mobile Engineering',
     empId: 'CYG-005',
-    avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
-    experience: '8+ Years in AI & Data',
+    avatarUrl: '/team/praveen-kumar-s.webp',
+    experience: 'iOS & Android Apps',
     location: 'Chennai HQ',
-    bio: 'Designs practical AI integrations, workflow automation, intelligent chatbots, and decision intelligence dashboards for growing enterprises.',
-    specialties: ['AI Integration', 'Workflow Automation', 'Decision Dashboards'],
+    bio: 'Develops cross-platform and native mobile applications engineered for reliability and seamless user experiences.',
+    specialties: ['Mobile Apps', 'iOS & Android', 'API Integration'],
+  },
+  {
+    id: 'jaasir-ahamed',
+    name: 'Jaasir Ahamed',
+    role: 'Full Stack Developer',
+    department: 'Full Stack Engineering',
+    empId: 'CYG-006',
+    avatarUrl: '/team/jaasir-ahamed.webp',
+    experience: 'Full Stack Systems',
+    location: 'Chennai HQ',
+    bio: 'Architects and delivers full-stack enterprise applications, REST services, and data-driven portals.',
+    specialties: ['Full Stack Web', 'Backend Services', 'System Integration'],
+  },
+  {
+    id: 'aravindhan-s',
+    name: 'Aravindhan S',
+    role: 'Junior Web Application Developer',
+    department: 'Web Engineering',
+    empId: 'CYG-007',
+    avatarUrl: '/team/aravindhan-s.webp',
+    experience: 'Web Development',
+    location: 'Chennai HQ',
+    bio: 'Supports modern web application development, responsive UI implementation, and quality testing.',
+    specialties: ['Web UI', 'Frontend Components', 'QA Support'],
+  },
+  {
+    id: 'madhan-kumar',
+    name: 'Madhan Kumar',
+    role: 'Software Trainee',
+    department: 'Software Engineering',
+    empId: 'CYG-008',
+    avatarUrl: '',
+    experience: 'Engineering Trainee',
+    location: 'Chennai HQ',
+    bio: 'Contributes to software development sprints, application testing, and engineering delivery workflows.',
+    specialties: ['Software Engineering', 'Web Technologies', 'Testing'],
   },
 ];
 
@@ -210,7 +200,7 @@ export const TeamLanyardSection: React.FC = () => {
                 Office of the Founder &amp; Managing Director
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
-                Visionary Leadership &amp; Strategic Governance
+                Visionary Leadership &amp; <span className="text-cygnusa-sky">Strategic Governance</span>
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed max-w-md">
@@ -338,7 +328,7 @@ export const TeamLanyardSection: React.FC = () => {
                 Official Access Credentials
               </SectionEyebrow>
               <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold font-heading text-slate-950 tracking-normal leading-[1.65]">
-                Engineering &amp; Technical Specialists
+                Engineering &amp; <span className="text-cygnusa-sky">Technical Specialists</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed max-w-2xl mx-auto">
                 Interact with the live 3D swinging lanyard badge in the center, and rotate across specialist access credentials in the 3D gallery.
@@ -346,17 +336,17 @@ export const TeamLanyardSection: React.FC = () => {
             </div>
 
             {/* Department Filter Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2 max-w-4xl mx-auto">
               {departments.map((dept) => (
                 <button
                   key={dept}
                   type="button"
                   onClick={() => setActiveFilter(dept)}
                   className={cn(
-                    'px-3.5 py-1.5 rounded-[5px] text-xs font-semibold transition-all duration-200 border cursor-pointer select-none',
+                    'px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 border cursor-pointer select-none',
                     activeFilter === dept
-                      ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-xs'
-                      : 'bg-white text-slate-600 border-slate-200 hover:border-cygnusa-cosmic/50 hover:bg-slate-50'
+                      ? 'bg-cygnusa-sky text-white border-cygnusa-sky shadow-sm shadow-cygnusa-sky/25'
+                      : 'bg-white text-cygnusa-mist border-cygnusa-border hover:border-cygnusa-sky/50 hover:text-cygnusa-cosmic'
                   )}
                 >
                   {dept === 'All' ? 'All Specialists' : dept}
@@ -370,39 +360,8 @@ export const TeamLanyardSection: React.FC = () => {
           {/* Box around cards removed per user request: clean seamless layout       */}
           {/* ===================================================================== */}
           <div
-            className="relative w-full overflow-hidden select-none py-2 sm:py-4 min-h-[500px] sm:min-h-[540px] flex flex-col justify-between"
+            className="relative w-full overflow-hidden select-none py-2 sm:py-4 min-h-[470px] sm:min-h-[510px] flex flex-col justify-between"
           >
-            {/* Top Bar: Status + Interaction hint + Reset Button */}
-            <div className="relative z-30 flex items-center justify-between w-full pb-3 border-b border-slate-200/80">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-bold text-slate-800 tracking-wider uppercase font-heading">
-                  OFFICIAL 3D LANYARD BADGE • {selectedMember.name}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 sm:gap-3">
-                <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600 border border-slate-200 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cygnusa-sky animate-ping" />
-                  Drag to swing • Click badge to flip
-                </span>
-
-                <span className="text-xs font-mono text-slate-500 font-semibold">
-                  {filteredTeam.findIndex((m) => m.id === selectedMember.id) + 1} / {filteredTeam.length}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectMember(filteredTeam[0].id)}
-                  title="Reset to first specialist"
-                  aria-label="Reset to first specialist"
-                  className="p-1.5 rounded-full bg-white border border-slate-200 hover:border-cygnusa-sky text-slate-600 hover:text-cygnusa-sky transition-colors cursor-pointer shadow-2xs"
-                >
-                  <RotateCw className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
             {/* 3D Cover Flow Arc Stage (Mouse Drag + Touch Swipe + Click-to-Flip) */}
             <div
               onPointerDown={(e) => {
@@ -445,7 +404,7 @@ export const TeamLanyardSection: React.FC = () => {
 
                 const spacing = 320;
                 const translateX = offset * spacing;
-                const translateZ = isCenter ? 25 : -80 - Math.abs(offset) * 45;
+                const translateZ = isCenter ? 0 : -80 - Math.abs(offset) * 45;
                 const rotateY = isCenter ? 0 : offset < 0 ? 25 : -25;
                 const scale = isCenter ? 1 : Math.max(0.78, 0.92 - Math.abs(offset) * 0.12);
                 const opacity = isVisible
@@ -453,7 +412,6 @@ export const TeamLanyardSection: React.FC = () => {
                     ? 1
                     : Math.max(0.55, 0.85 - Math.abs(offset) * 0.2)
                   : 0;
-                const blur = 0;
                 const zIndex = isCenter ? 40 : 30 - Math.abs(offset) * 5;
 
                 return (
@@ -474,14 +432,15 @@ export const TeamLanyardSection: React.FC = () => {
                     aria-label={`Select ${member.name} - ${member.role}`}
                     style={{
                       left: '50%',
-                      transform: `translateX(calc(-50% + ${translateX}px)) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                      transform: isCenter
+                        ? 'translateX(-50%)'
+                        : `translateX(calc(-50% + ${translateX}px)) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                       opacity,
-                      filter: `blur(${blur}px)`,
                       zIndex,
                       pointerEvents: isVisible && !isCenter ? 'auto' : 'none',
                       transition:
-                        'transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms cubic-bezier(0.22, 1, 0.36, 1), filter 550ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      willChange: 'transform, opacity, filter',
+                        'transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      willChange: isCenter ? 'auto' : 'transform, opacity',
                     }}
                     className={cn(
                       'absolute top-2 sm:top-3 flex flex-col items-center select-none text-left bg-transparent border-0 p-0',
@@ -522,13 +481,21 @@ export const TeamLanyardSection: React.FC = () => {
                         >
                           <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-9 h-2 rounded-full bg-slate-300/90 border border-slate-400/50 shadow-inner" />
 
-                          <div className="relative flex-1 bg-slate-200 overflow-hidden">
-                            <img
-                              src={member.avatarUrl}
-                              alt={member.name}
-                              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-105"
-                              loading="lazy"
-                            />
+                          <div className="relative flex-1 bg-gradient-to-br from-cygnusa-ether via-sky-50 to-slate-100 overflow-hidden flex items-center justify-center">
+                            {member.avatarUrl ? (
+                              <img
+                                src={member.avatarUrl}
+                                alt={member.name}
+                                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-105"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="flex flex-col items-center justify-center gap-2 p-4">
+                                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-lg shadow-cygnusa-sky/20 ring-4 ring-white">
+                                  <User className="w-10 h-10" />
+                                </div>
+                              </div>
+                            )}
                           </div>
 
                           <div className="relative bg-cygnusa-cosmic-navy text-white px-4 pt-4 pb-4 text-center z-10">

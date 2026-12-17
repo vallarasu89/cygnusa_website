@@ -24,10 +24,12 @@ import {
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 export const Services: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const prefersReducedMotion = useReducedMotion();
+  const { openEnquiry } = useEnquiryModal();
 
   const iconMap: Record<string, React.ElementType> = {
     Compass,
@@ -68,7 +70,7 @@ export const Services: React.FC = () => {
         secondaryCta={{ label: 'Explore Solutions', href: '/solutions' }}
       />
 
-      <section className="bg-cygnusa-ether/60 py-10 border-b border-cygnusa-border">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-10">
         <Container>
           {/* Key Value Strip */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -132,7 +134,7 @@ export const Services: React.FC = () => {
       </section>
 
       {/* Category Filter Pills Bar */}
-      <section className="bg-cygnusa-ether py-8 border-b border-cygnusa-sky/15">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/50 to-white py-8">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
@@ -291,12 +293,18 @@ export const Services: React.FC = () => {
                       <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                     </Link>
 
-                    <Link
-                      to="/contact"
-                      className="text-xs sm:text-sm font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry({
+                          topic: service.title,
+                          source: 'Services Overview Scope Call',
+                        })
+                      }
+                      className="text-xs sm:text-sm font-semibold text-cygnusa-cosmic hover:text-cygnusa-sky transition-colors cursor-pointer"
                     >
                       Request Scope Call →
-                    </Link>
+                    </button>
                   </div>
                 </motion.div>
               </div>
@@ -318,7 +326,7 @@ export const Services: React.FC = () => {
               // ENGAGEMENT ARCHITECTURE
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-normal">
-              The Advise-Build-Run Lifecycle
+              The <span className="text-cygnusa-sky">Advise-Build-Run</span> Lifecycle
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
               Every CYGNUSA service practice operates under a three-phase institutional delivery methodology, ensuring audit-grade security, rapid execution, and seamless ongoing operations.

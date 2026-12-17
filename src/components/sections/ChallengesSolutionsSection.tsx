@@ -120,7 +120,7 @@ export const ChallengesSolutionsSection: React.FC = () => {
   return (
     <section
       id="solutions"
-      className="bg-gradient-to-br from-cygnusa-ether via-sky-50/75 to-cygnusa-ether-slate py-20 sm:py-24 lg:py-32 scroll-mt-24 relative border-y border-cygnusa-sky/15"
+      className="bg-[#F4F9FF] py-20 sm:py-24 lg:py-32 scroll-mt-24 relative"
     >
       <div id="section-solutions" className="scroll-mt-24" />
 

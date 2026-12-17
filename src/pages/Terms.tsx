@@ -15,11 +15,11 @@ export const Terms: React.FC = () => {
 
       <Breadcrumbs items={[{ label: 'Terms of Service' }]} />
 
-      <section className="bg-white py-16 md:py-24 border-b border-cygnusa-border">
+      <section className="bg-white py-16 md:py-24">
         <Container className="max-w-3xl space-y-6">
           <Reveal className="space-y-4">
             <h1 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-normal">
-              Terms of Service
+              Terms of <span className="text-cygnusa-sky">Service</span>
             </h1>
             {/* TODO(content): Replace draft notice with approved legal Terms of Service */}
             <div className="rounded-2xl border border-cygnusa-border bg-cygnusa-ether p-6 text-sm text-cygnusa-void font-sans">
