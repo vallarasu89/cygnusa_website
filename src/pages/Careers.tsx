@@ -6,6 +6,7 @@ import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import careersHeroImg from '@/assets/images/careers-hero.jpg';
 
 const CULTURE_VALUES = [
   'Communicating honestly',
@@ -33,7 +34,7 @@ export const Careers: React.FC = () => {
         title="Join the team"
         highlight="building what's next."
         description="Our culture is built on communicating honestly, staying young and agile, giving, guiding, and growing our people, never compromising on quality, unlearning and relearning, being socially responsible, and always striving for excellence."
-        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+        image={careersHeroImg}
         imageAlt="CYGNUSA Engineering Culture"
         primaryCta={{ label: 'Get in Touch', href: '/contact' }}
         secondaryCta={{ label: 'About CYGNUSA', href: '/about' }}

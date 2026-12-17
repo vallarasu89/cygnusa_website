@@ -1,3 +1,14 @@
+import manufacturingImg from '@/assets/images/industry-manufacturing.jpg';
+import energyImg from '@/assets/images/industry-energy.jpg';
+import aviationImg from '@/assets/images/industry-aviation.jpg';
+import retailImg from '@/assets/images/industry-retail.jpg';
+import professionalServicesImg from '@/assets/images/industry-professional-services.jpg';
+import smbImg from '@/assets/images/industry-smb.jpg';
+import evFueltechImg from '@/assets/images/industry-ev-fueltech.jpg';
+import edutechImg from '@/assets/images/industry-edutech.jpg';
+import governmentImg from '@/assets/images/industry-government.jpg';
+import fintechImg from '@/assets/images/industry-fintech.jpg';
+
 export interface IndustryItem {
   id: string;
   slug: string;
@@ -7,6 +18,7 @@ export interface IndustryItem {
   keySolutions: string[];
   metrics: { label: string; value: string }[];
   caseStudySlugs: string[];
+  imageUrl?: string;
 }
 
 export const INDUSTRIES: IndustryItem[] = [
@@ -28,6 +40,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Source Errors', value: 'Reduced' },
     ],
     caseStudySlugs: ['apac-dice-app'],
+    imageUrl: manufacturingImg,
   },
   {
     id: 'ind-2',
@@ -47,6 +60,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Governance', value: 'Centralized' },
     ],
     caseStudySlugs: ['gofuel-ecosystem'],
+    imageUrl: energyImg,
   },
   {
     id: 'ind-3',
@@ -66,6 +80,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Handover', value: 'Automated' },
     ],
     caseStudySlugs: ['loyalty-enrollment-platform', 'aviation-ecommerce-platform'],
+    imageUrl: aviationImg,
   },
   {
     id: 'ind-4',
@@ -85,6 +100,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Visibility', value: 'Real-Time' },
     ],
     caseStudySlugs: ['sop-management-system'],
+    imageUrl: retailImg,
   },
   {
     id: 'ind-5',
@@ -104,6 +120,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Compliance', value: 'ISO 27001' },
     ],
     caseStudySlugs: ['performance-management-system'],
+    imageUrl: professionalServicesImg,
   },
   {
     id: 'ind-6',
@@ -123,6 +140,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Security', value: 'ISO Certified' },
     ],
     caseStudySlugs: ['mobile-lms-platform', 'gofuel-ecosystem'],
+    imageUrl: smbImg,
   },
   {
     id: 'ind-7',
@@ -142,6 +160,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Models', value: 'Rental & 3PL' },
     ],
     caseStudySlugs: ['gofuel-ecosystem', 'ev-fleet-management-platform'],
+    imageUrl: evFueltechImg,
   },
   {
     id: 'ind-8',
@@ -161,6 +180,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Access', value: 'Subscription' },
     ],
     caseStudySlugs: ['mobile-lms-platform', 'ai-web-mobile-lms-platform'],
+    imageUrl: edutechImg,
   },
   {
     id: 'ind-9',
@@ -180,6 +200,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Compliance', value: 'ISO 27001' },
     ],
     caseStudySlugs: ['passenger-feedback-digitization', 'managed-it-cloud-operations'],
+    imageUrl: governmentImg,
   },
   {
     id: 'ind-10',
@@ -199,6 +220,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Workflows', value: 'Controlled' },
     ],
     caseStudySlugs: ['digital-gold-staking-platform', 'managed-website-services'],
+    imageUrl: fintechImg,
   },
   {
     id: 'ind-11',

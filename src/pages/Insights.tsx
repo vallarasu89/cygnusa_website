@@ -11,14 +11,21 @@ import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi'
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import GooeyNav from '@/components/common/GooeyNav';
+import insightsHeroImg from '@/assets/images/insights-hero.jpg';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
+import finopsTcoInsightImg from '@/assets/images/finops-tco-insight.jpg';
+import iso27001InsightImg from '@/assets/images/iso-27001-insight.jpg';
+import roadmapCanvasInsightImg from '@/assets/images/roadmap-canvas-insight.jpg';
 
 const ARTICLE_IMAGES = [
-  'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+  virtualCtoInsightImg,
+  pragmaticAiInsightImg,
+  zeroTrustInsightImg,
+  finopsTcoInsightImg,
+  iso27001InsightImg,
+  roadmapCanvasInsightImg,
 ];
 
 export const Insights: React.FC = () => {
@@ -103,7 +110,7 @@ export const Insights: React.FC = () => {
         title="Insights & Executive"
         highlight="Perspectives."
         description="In-depth analyses, technology frameworks, and strategic guidance on Virtual CTO leadership, enterprise cybersecurity, cloud FinOps governance, and practical AI adoption."
-        image={featuredInsight?.imageUrl || ARTICLE_IMAGES[0]}
+        image={insightsHeroImg}
         imageAlt={featuredInsight?.title || 'CYGNUSA Insights'}
         primaryCta={{ label: 'Book a Free Consultation', href: '/contact' }}
         secondaryCta={{ label: 'Explore Case Studies', href: '/case-studies' }}
