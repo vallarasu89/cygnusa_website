@@ -8,6 +8,8 @@ import evFueltechImg from '@/assets/images/industry-ev-fueltech.jpg';
 import edutechImg from '@/assets/images/industry-edutech.jpg';
 import governmentImg from '@/assets/images/industry-government.jpg';
 import fintechImg from '@/assets/images/industry-fintech.jpg';
+import technologyImg from '@/assets/images/industry-technology.jpg';
+import customerExperienceImg from '@/assets/images/industry-customer-experience.jpg';
 
 export interface IndustryItem {
   id: string;
@@ -240,6 +242,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Scale', value: 'Global' },
     ],
     caseStudySlugs: ['ai-communication-collaboration-platform', 'ai-recruitment-platform'],
+    imageUrl: technologyImg,
   },
   {
     id: 'ind-12',
@@ -259,5 +262,6 @@ export const INDUSTRIES: IndustryItem[] = [
       { label: 'Security', value: 'Monitored' },
     ],
     caseStudySlugs: ['managed-website-services'],
+    imageUrl: customerExperienceImg,
   },
 ];

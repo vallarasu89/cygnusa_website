@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
+import servicesHeroImg from '@/assets/images/services-hero.jpg';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
@@ -64,7 +65,7 @@ export const Services: React.FC = () => {
         title="Enterprise Technology"
         highlight="Engineered to Scale."
         description="We deliver structured technology consulting, modern software engineering, and 24/7 managed infrastructure operations tailored to fast-growth SMBs and established enterprises worldwide."
-        image="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80"
+        image={servicesHeroImg}
         imageAlt="CYGNUSA Enterprise Technology Services"
         primaryCta={{ label: 'Book a Consultation', href: '/contact' }}
         secondaryCta={{ label: 'Explore Solutions', href: '/solutions' }}

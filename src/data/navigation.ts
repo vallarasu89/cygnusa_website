@@ -1,3 +1,26 @@
+import featuredPartnershipsImg from '@/assets/images/featured-partnerships.jpg';
+import featuredCloudNeutralityImg from '@/assets/images/featured-cloud-neutrality.jpg';
+import featuredTier1ProcurementImg from '@/assets/images/featured-tier1-procurement.jpg';
+import featuredIndustriesImg from '@/assets/images/featured-industries.jpg';
+import featuredFuelLogisticsImg from '@/assets/images/featured-fuel-logistics.jpg';
+import featuredAviationGroundImg from '@/assets/images/featured-aviation-ground.jpg';
+import featuredCommerceReliabilityImg from '@/assets/images/featured-commerce-reliability.jpg';
+import featuredFirmsPrecisionImg from '@/assets/images/featured-firms-precision.jpg';
+import featuredLevelingPlayingFieldImg from '@/assets/images/featured-leveling-playing-field.jpg';
+import featuredUnifiedGrowthImg from '@/assets/images/featured-unified-growth.jpg';
+import featuredCommercialVelocityImg from '@/assets/images/featured-commercial-velocity.jpg';
+import featuredEliminateTechDebtImg from '@/assets/images/featured-eliminate-tech-debt.jpg';
+import featuredIpOwnershipImg from '@/assets/images/featured-ip-ownership.jpg';
+import featuredItUtilityImg from '@/assets/images/featured-it-utility.jpg';
+import featuredSecureAiImg from '@/assets/images/featured-secure-ai.jpg';
+import featuredCyberResilienceImg from '@/assets/images/featured-cyber-resilience.jpg';
+import featuredEngineeredPerformanceImg from '@/assets/images/featured-engineered-performance.jpg';
+import featuredAiRoiImg from '@/assets/images/featured-ai-roi.jpg';
+import featuredEngineeringTalentImg from '@/assets/images/featured-engineering-talent.jpg';
+import featuredScaleOverheadImg from '@/assets/images/featured-scale-overhead.jpg';
+import featuredFractionalCtoImg from '@/assets/images/featured-fractional-cto.jpg';
+import featuredDeliveryGovernanceImg from '@/assets/images/featured-delivery-governance.jpg';
+
 export interface MegaMenuLink {
   title: string;
   description: string;
@@ -60,7 +83,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Technology Partner. Not Just a Vendor.',
           description: 'Delivering business-first technology consulting with 25+ years of battle-tested engineering leadership.',
-          image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+          image: featuredFirmsPrecisionImg,
           linkText: 'Discover Our Story',
           linkHref: '/about',
         },
@@ -117,7 +140,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Structured Delivery Governance',
           description: 'Eliminate project risk through transparent sprint milestones, daily standups, and rigorous QA.',
-          image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80',
+          image: featuredDeliveryGovernanceImg,
           linkText: 'Explore Our Methodology',
           linkHref: '/about#approach',
         },
@@ -148,7 +171,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Global Reach, Local Ownership',
           description: 'Around-the-clock development and 24/7 incident response across global timezones.',
-          image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+          image: featuredCommercialVelocityImg,
           linkText: 'View Global Presence',
           linkHref: '/about#global',
         },
@@ -179,7 +202,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Enterprise Trust & Compliance',
           description: 'Audit-ready frameworks designed to meet stringent global procurement standards.',
-          image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
+          image: featuredCyberResilienceImg,
           linkText: 'Review Certifications',
           linkHref: '/about#certifications',
         },
@@ -218,7 +241,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Fractional CTO. Enterprise Velocity.',
           description: 'Gain immediate access to 25+ years of senior technology leadership experience.',
-          image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
+          image: featuredFractionalCtoImg,
           linkText: 'Explore Virtual CTO',
           linkHref: '/services/virtual-cto',
         },
@@ -249,7 +272,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Zero-Downtime Infrastructure',
           description: 'SLA-backed cloud reliability and disaster recovery protecting your business 24/7.',
-          image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+          image: featuredUnifiedGrowthImg,
           linkText: 'Explore Managed IT',
           linkHref: '/services/managed-it-cloud',
         },
@@ -285,7 +308,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Enterprise Cyber Resilience',
           description: 'Safeguard your data, client relationships, and brand reputation from modern threats.',
-          image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
+          image: featuredCyberResilienceImg,
           linkText: 'Explore Security',
           linkHref: '/services/security-compliance',
         },
@@ -316,7 +339,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Engineered for Performance',
           description: 'From initial wireframes to production deployment, we build software that scales effortlessly.',
-          image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80',
+          image: featuredEngineeredPerformanceImg,
           linkText: 'Explore Engineering',
           linkHref: '/services/software-engineering',
         },
@@ -347,7 +370,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'AI Grounded in Business ROI',
           description: 'Deploy practical artificial intelligence solutions that deliver measurable productivity within 90 days.',
-          image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
+          image: featuredAiRoiImg,
           linkText: 'Explore AI Solutions',
           linkHref: '/services/ai-automation',
         },
@@ -378,7 +401,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Plug-and-Play Engineering Talent',
           description: 'Experienced developers aligned with your timezone, working directly inside your GitHub and Jira.',
-          image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+          image: featuredEngineeringTalentImg,
           linkText: 'Explore Staff Augmentation',
           linkHref: '/services/staff-augmentation',
         },
@@ -409,7 +432,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Scale Without Fixed Overhead',
           description: 'Eliminate transactional outsourcing risks with your own dedicated engineering center.',
-          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+          image: featuredScaleOverheadImg,
           linkText: 'Explore ODC Model',
           linkHref: '/services/offshore-development-center',
         },
@@ -440,7 +463,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Tier-1 Pricing & Consolidated Billing',
           description: 'Save on cloud and software subscriptions with a single trusted procurement partner.',
-          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+          image: featuredFuelLogisticsImg,
           linkText: 'Explore Software Reseller',
           linkHref: '/services/software-reseller',
         },
@@ -474,7 +497,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Unified Technology for Business Growth.',
           description: 'Architecting resilient cloud ecosystems that eliminate single points of failure.',
-          image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+          image: featuredUnifiedGrowthImg,
           linkText: 'View Cloud Solutions',
           linkHref: '/solutions#cloud-infrastructure',
         },
@@ -500,7 +523,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Commercial Velocity Through Technology',
           description: 'Align software engineering directly with revenue growth and operational efficiency.',
-          image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+          image: featuredCommercialVelocityImg,
           linkText: 'View Transformation',
           linkHref: '/solutions#digital-transformation',
         },
@@ -526,7 +549,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Eliminate Technical Debt',
           description: 'Modernize aging applications without disrupting live business operations.',
-          image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
+          image: featuredEliminateTechDebtImg,
           linkText: 'View Modernization',
           linkHref: '/solutions#application-modernisation',
         },
@@ -552,7 +575,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: '100% Intellectual Property Ownership',
           description: 'Tailored enterprise software designed around your competitive business advantages.',
-          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+          image: featuredIpOwnershipImg,
           linkText: 'View Enterprise Apps',
           linkHref: '/solutions#enterprise-applications',
         },
@@ -578,7 +601,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'IT as an Agile Utility',
           description: 'Eliminate capital expenses and management headaches with unified ITaaS.',
-          image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
+          image: featuredItUtilityImg,
           linkText: 'View ITaaS',
           linkHref: '/solutions#it-as-a-service',
         },
@@ -604,7 +627,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Secure & Practical AI',
           description: 'Drive operational productivity without risking corporate data sovereignty.',
-          image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80',
+          image: featuredSecureAiImg,
           linkText: 'View AI Solutions',
           linkHref: '/solutions#ai-and-automation',
         },
@@ -664,7 +687,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Technology Across Industries',
           description: 'Proven enterprise technology deployments across mission-critical manufacturing ecosystems.',
-          image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
+          image: featuredIndustriesImg,
           linkText: 'Explore Manufacturing',
           linkHref: '/industries/manufacturing',
         },
@@ -690,7 +713,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Zero-Discrepancy Fuel Logistics',
           description: 'Engineered for high-hazard regulatory compliance and multi-state fuel fulfillment.',
-          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+          image: featuredFuelLogisticsImg,
           linkText: 'Explore Energy',
           linkHref: '/industries/energy-utilities',
         },
@@ -716,7 +739,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Aviation Ground Reliability',
           description: 'Zero-latency software coordinating apron crews and passenger experiences.',
-          image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
+          image: featuredAviationGroundImg,
           linkText: 'Explore Aviation',
           linkHref: '/industries/aviation',
         },
@@ -742,7 +765,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'High-Volume Commerce Reliability',
           description: 'Unify retail supply chains with high-availability transaction engines.',
-          image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=800&q=80',
+          image: featuredCommerceReliabilityImg,
           linkText: 'Explore Retail',
           linkHref: '/industries/retail-distribution',
         },
@@ -768,7 +791,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Operational Precision for Firms',
           description: 'Eliminate billing leakage and protect client confidentiality with modern IT.',
-          image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+          image: featuredFirmsPrecisionImg,
           linkText: 'Explore Professional Services',
           linkHref: '/industries/professional-services',
         },
@@ -794,7 +817,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Leveling the Playing Field',
           description: 'Giving growing enterprises the technology firepower previously reserved for Fortune 500s.',
-          image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+          image: featuredEngineeringTalentImg,
           linkText: 'Explore SMB Solutions',
           linkHref: '/industries/smb-enterprises',
         },
@@ -911,7 +934,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'On the Technology Frontier',
           description: 'Stay ahead of emerging enterprise cloud and AI architectural patterns.',
-          image: '/customers/watertec.png',
+          image: featuredTier1ProcurementImg,
           linkText: 'Read Tech Updates',
           linkHref: '/insights',
         },
@@ -971,7 +994,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Building Strong Technology Partnerships.',
           description: 'Certified enterprise engineering backed by global technology leaders.',
-          image: '/customers/stellantis.png',
+          image: featuredPartnershipsImg,
           linkText: 'Inquire About Partnerships',
           linkHref: '/contact',
         },
@@ -1002,7 +1025,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Cloud Neutrality & Optimization',
           description: 'Objective, vendor-neutral cloud architectures designed for your financial bottom line.',
-          image: '/customers/tvs.png',
+          image: featuredCloudNeutralityImg,
           linkText: 'Talk to Cloud Experts',
           linkHref: '/contact',
         },
@@ -1028,7 +1051,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Tier-1 Procurement Advantage',
           description: 'Direct channel discounts and single-invoice billing for enterprise IT hardware.',
-          image: '/customers/watertec.png',
+          image: featuredTier1ProcurementImg,
           linkText: 'Request Hardware Quote',
           linkHref: '/contact',
         },

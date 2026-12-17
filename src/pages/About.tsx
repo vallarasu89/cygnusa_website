@@ -13,6 +13,13 @@ import {
 } from 'lucide-react';
 import { TeamLanyardSection } from '@/components/sections/TeamLanyardSection';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import aboutHeroImg from '@/assets/images/about-hero.jpg';
+import aboutFoundingVisionImg from '@/assets/images/about-founding-vision.jpg';
+import aboutGlobalFootprintImg from '@/assets/images/about-global-footprint.jpg';
+import aboutPhaseAdviseImg from '@/assets/images/about-phase-advise.jpg';
+import aboutPhaseBuildImg from '@/assets/images/about-phase-build.jpg';
+import aboutPhaseRunImg from '@/assets/images/about-phase-run.jpg';
+import aboutPhaseGovernImg from '@/assets/images/about-phase-govern.jpg';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { cn } from '@/lib/utils';
@@ -66,8 +73,7 @@ export const About: React.FC = () => {
         'Fractional C-suite guidance, cloud architecture blueprints, vendor evaluations, and audit-grade cybersecurity roadmaps without full-time executive overhead.',
       ctaLabel: 'Explore Virtual CTO Advisory',
       ctaHref: '/services/virtual-cto',
-      image:
-        'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80',
+      image: aboutPhaseAdviseImg,
     },
     {
       step: '02 · Product Engineering',
@@ -76,8 +82,7 @@ export const About: React.FC = () => {
         'Production TypeScript microservices, mobile apps, cross-platform workflows, and secure private RAG AI integrations with automated zero-downtime CI/CD.',
       ctaLabel: 'Explore Software Engineering',
       ctaHref: '/services/software-engineering',
-      image:
-        'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80',
+      image: aboutPhaseBuildImg,
     },
     {
       step: '03 · Cloud Operations',
@@ -86,8 +91,7 @@ export const About: React.FC = () => {
         'Contractual 99.9% uptime SLAs, proactive cloud FinOps cost governance, multi-region disaster recovery, and continuous observability.',
       ctaLabel: 'Explore Managed IT & Cloud',
       ctaHref: '/services/managed-it-cloud',
-      image:
-        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+      image: aboutPhaseRunImg,
     },
     {
       step: '04 · Audit & Compliance',
@@ -96,8 +100,7 @@ export const About: React.FC = () => {
         'End-to-end VAPT, zero-trust identity controls, and continuous compliance evidence mapped to ISO 27001, SOC 2, and DPDP Act standards.',
       ctaLabel: 'Explore Security & Compliance',
       ctaHref: '/services/security-compliance',
-      image:
-        'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80',
+      image: aboutPhaseGovernImg,
     },
   ];
 
@@ -163,7 +166,7 @@ export const About: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-ether aspect-[4/3] lg:aspect-[16/12] shadow-card">
                 <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+                  src={aboutHeroImg}
                   alt="CYGNUSA Engineering Leadership Team"
                   className="w-full h-full object-cover object-center"
                   loading="eager"
@@ -236,7 +239,7 @@ export const About: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden bg-cygnusa-ether border border-cygnusa-border shadow-card aspect-[4/3] group">
                 <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                  src={aboutFoundingVisionImg}
                   alt="CYGNUSA Global Engineering Headquarters"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -294,7 +297,7 @@ export const About: React.FC = () => {
             <div className="lg:col-span-6 order-1 lg:order-2">
               <div className="relative rounded-2xl overflow-hidden bg-cygnusa-ether border border-cygnusa-border shadow-card aspect-[4/3] group">
                 <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                  src={aboutGlobalFootprintImg}
                   alt="Global Enterprise Architecture Operations"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
