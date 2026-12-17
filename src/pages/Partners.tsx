@@ -18,6 +18,13 @@ import {
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
+import twoStrengthsImg from '@/assets/images/two-strengths.jpg';
+import multiCloudFinopsImg from '@/assets/images/multi-cloud-finops.jpg';
+import enterpriseCybersecurityImg from '@/assets/images/enterprise-cybersecurity.jpg';
+import softwareHardwareImg from '@/assets/images/software-hardware-channels.jpg';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
 
 export const Partners: React.FC = () => {
   const [resourceFilter, setResourceFilter] = useState<'all' | 'cloud' | 'security'>('all');
@@ -61,8 +68,7 @@ export const Partners: React.FC = () => {
       title: 'Multi-Cloud & FinOps Architecture',
       description:
         'AWS, Microsoft Azure, and Google Cloud migrations engineered for 99.9% uptime, automated IaC, and 30%+ cloud cost savings.',
-      image:
-        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+      image: multiCloudFinopsImg,
       href: '/services/managed-it-cloud',
       linkText: 'Explore Cloud Practice',
     },
@@ -70,8 +76,7 @@ export const Partners: React.FC = () => {
       title: 'Enterprise Cybersecurity Alliances',
       description:
         'End-to-end EDR/XDR, next-gen firewalls, and ISO 27001 / SOC 2 compliance backed by CrowdStrike, SentinelOne, and Fortinet.',
-      image:
-        'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80',
+      image: enterpriseCybersecurityImg,
       href: '/services/security-compliance',
       linkText: 'Explore Security Practice',
     },
@@ -79,17 +84,16 @@ export const Partners: React.FC = () => {
       title: 'Authorized Software & Hardware Channels',
       description:
         'Direct Tier-1 procurement for Microsoft Enterprise Licensing, Dell servers, Lenovo workstations, and Cisco networking.',
-      image:
-        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+      image: softwareHardwareImg,
       href: '/services/software-hardware-reseller',
       linkText: 'Explore Procurement',
     },
   ];
 
   const resourceImages = [
-    'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+    virtualCtoInsightImg,
+    pragmaticAiInsightImg,
+    zeroTrustInsightImg,
   ];
 
   const filteredResources = INSIGHTS.filter((item) => {
@@ -125,7 +129,7 @@ export const Partners: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-void aspect-[16/11] shadow-card">
                 <img
-                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80"
+                  src={twoStrengthsImg}
                   alt="CYGNUSA Global Technology Partner Ecosystem"
                   className="w-full h-full object-cover"
                   loading="eager"

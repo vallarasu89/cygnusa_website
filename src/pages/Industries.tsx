@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
+import industriesHeroImg from '@/assets/images/industries-hero.jpg';
 
 const INDUSTRY_IMAGES: Record<string, string> = {
   manufacturing:
@@ -62,7 +63,7 @@ export const Industries: React.FC = () => {
         title="Technology Tailored"
         highlight="Across Industries."
         description="We engineer mission-critical solutions addressing strict regulatory mandates, explosive-safety standards, and specialized operational workflows across global commercial verticals."
-        image="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+        image={industriesHeroImg}
         imageAlt="CYGNUSA Global Industries"
         primaryCta={{ label: 'Book a Free Consultation', href: '/contact' }}
         secondaryCta={{ label: 'View Client Outcomes', href: '/case-studies' }}
@@ -77,7 +78,7 @@ export const Industries: React.FC = () => {
             {INDUSTRIES.map((ind, idx) => {
               const Icon = iconMap[ind.slug] || Building;
               const imgUrl =
-                INDUSTRY_IMAGES[ind.slug] || INDUSTRY_IMAGES.manufacturing;
+                ind.imageUrl || INDUSTRY_IMAGES[ind.slug] || INDUSTRY_IMAGES.manufacturing;
               const highlight = ind.metrics[0];
 
               return (
