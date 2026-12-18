@@ -35,9 +35,9 @@
   --font-weight-bold: 700;
 
   /* Line Heights */
-  --line-height-heading: 1.65;
-  --line-height-subheading: 1.55;
-  --line-height-body: 1.75;
+  /* --line-height-heading: 1.65; */
+  /* --line-height-subheading: 1.55; */
+  /* --line-height-body: 1.75; */
 
   /* Spacing */
   --section-spacing: 5rem;
@@ -48,7 +48,7 @@ body {
   font-family: var(--font-primary);
   color: var(--color-body);
   background-color: var(--color-background);
-  line-height: var(--line-height-body);
+  /* line-height: var(--line-height-body); */
 }
 
 h1,
@@ -58,7 +58,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  line-height: var(--line-height-heading);
+
   letter-spacing: 0;
 }
 
@@ -76,4 +76,15 @@ p {
 .bg-enterprise-dots {
   background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+@keyframes softFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

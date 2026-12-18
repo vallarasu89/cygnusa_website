@@ -126,7 +126,7 @@ export const CompanyAchievementsSection: React.FC = () => {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className="bg-cygnusa-cosmic-navy/60 border border-white/10 rounded-xl p-6 hover:border-cygnusa-sky/50 transition-colors"
             >
-              <div className="text-3xl sm:text-4xl font-bold font-heading text-white tracking-normal">
+              <div className="text-3xl sm:text-[36px] font-bold font-heading text-white tracking-normal">
                 <AnimatedCounter
                   target={stat.target}
                   suffix={stat.suffix}

@@ -126,7 +126,7 @@ export const InsightDetail: React.FC = () => {
                 {article.bannerEyebrow || article.category}
               </SectionEyebrow>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[38px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.35]">
+              <h1 className="text-2xl sm:text-[36px] lg:text-[38px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.35]">
                 {article.title}
               </h1>
 

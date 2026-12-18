@@ -104,7 +104,7 @@ export const ProjectEstimator: React.FC = () => {
             <SectionEyebrow align="left" variant="dark">
               Request for Quotation (RFQ)
             </SectionEyebrow>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading tracking-normal leading-[1.65]">
+            <h1 className="text-3xl sm:text-[36px] lg:text-[42px] font-bold font-heading tracking-normal leading-[1.65]">
               Project Scope &amp; Quotation Builder
             </h1>
             <p className="text-sm sm:text-base text-slate-300 font-sans leading-relaxed">

@@ -39,7 +39,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
       <Container className="py-10 md:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Editorial Visual (6 cols) */}
-          <Reveal className="lg:col-span-6">
+          <Reveal direction="left" className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden border border-cygnusa-border bg-cygnusa-ether aspect-[4/3] lg:aspect-[16/12] shadow-card">
               <img
                 src={image}
@@ -51,10 +51,10 @@ export const PageBanner: React.FC<PageBannerProps> = ({
           </Reveal>
 
           {/* Right Narrative (6 cols) */}
-          <Reveal delay={0.1} className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
+          <Reveal direction="right" delay={0.1} className="lg:col-span-6 text-center lg:text-left space-y-5 px-2 sm:px-6">
             <SectionEyebrow align="left">{eyebrow}</SectionEyebrow>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-normal">
+            <h1 className="text-[30px] sm:text-[36px] lg:text-[40px] font-bold font-heading text-cygnusa-void leading-[1.2] tracking-normal">
               {title}{' '}
               {highlight && <span className="text-cygnusa-sky">{highlight}</span>}
             </h1>

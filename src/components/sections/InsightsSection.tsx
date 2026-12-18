@@ -33,7 +33,7 @@ export const InsightsSection: React.FC = () => {
         {/* Centered Heading: "This just in" */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-14 lg:mb-16">
           <SectionEyebrow>NEWS, UPDATES &amp; INSIGHTS</SectionEyebrow>
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void tracking-tight">
+          <h2 className="text-3xl sm:text-[36px] font-bold font-heading text-cygnusa-void tracking-tight">
             This <span className="text-cygnusa-sky">just in</span>
           </h2>
         </div>

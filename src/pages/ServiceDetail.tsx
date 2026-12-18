@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useParams, Navigate, Link, useLocation } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { getServiceSchema } from '@/seo/schema';
 import { Container } from '@/components/layout/Container';
@@ -14,12 +15,12 @@ import {
   Layers,
   Award,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
-import { EditorialCaseCard } from '@/components/common/EditorialCaseCard';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { SectionSubNav } from '@/components/common/SectionSubNav';
@@ -221,6 +222,16 @@ const DEFAULT_VSP_CONFIG: ServiceVspConfig = {
 
 export const ServiceDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [hash, slug]);
   const [activeTab, setActiveTab] = useState<number>(0);
   const { openEnquiry } = useEnquiryModal();
 
@@ -260,7 +271,7 @@ export const ServiceDetail: React.FC = () => {
   });
 
   // Interactive tabs for "The power of a unified practice"
-  const platformTabs = service.keyCapabilities.slice(0, 4).map((cap, idx) => ({
+  const platformTabs = service.keyCapabilities.map((cap, idx) => ({
     label: cap.split('&')[0].split('(')[0].trim(),
     fullTitle: cap,
     description:
@@ -373,29 +384,37 @@ export const ServiceDetail: React.FC = () => {
             <div className="lg:col-span-5 flex flex-col gap-3">
               {platformTabs.map((tab, idx) => {
                 const isActive = activeTab === idx;
+                const TabIcon = [ShieldCheck, Award, Layers, Zap, CheckCircle2][idx % 5];
                 return (
                   <Reveal key={idx} delay={idx * 0.06}>
                     <button
                       type="button"
                       onClick={() => setActiveTab(idx)}
                       className={cn(
-                        'w-full text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-start gap-4',
+                        'relative w-full text-left p-5 rounded-2xl border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex items-start gap-4 hover:translate-x-1.5',
                         isActive
-                          ? 'bg-white border-cygnusa-sky shadow-card ring-1 ring-cygnusa-sky/20'
+                          ? 'border-transparent translate-x-1.5'
                           : 'bg-white/60 border-cygnusa-border hover:bg-white hover:border-cygnusa-cosmic/40'
                       )}
                     >
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeCapabilityHighlight"
+                          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                          className="absolute inset-0 rounded-2xl bg-white border border-cygnusa-sky shadow-card ring-1 ring-cygnusa-sky/20 pointer-events-none"
+                        />
+                      )}
                       <span
                         className={cn(
-                          'w-9 h-9 rounded-full text-xs font-bold font-heading flex items-center justify-center shrink-0 transition-colors',
+                          'relative z-10 w-9 h-9 rounded-full text-xs font-bold font-heading flex items-center justify-center shrink-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
                           isActive
-                            ? 'bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white shadow-sm shadow-cygnusa-sky/25'
+                            ? 'bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white shadow-sm shadow-cygnusa-sky/25 scale-105'
                             : 'bg-cygnusa-ether text-cygnusa-cosmic border border-cygnusa-border'
                         )}
                       >
-                        0{idx + 1}
+                        <TabIcon className="w-4 h-4" />
                       </span>
-                      <div className="space-y-1">
+                      <div className="relative z-10 space-y-1">
                         <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void block">
                           {tab.label}
                         </span>
@@ -411,7 +430,7 @@ export const ServiceDetail: React.FC = () => {
 
             {/* Right: Dark Cosmic Spotlight Card */}
             <Reveal delay={0.12} className="lg:col-span-7">
-              <div className="h-full bg-cygnusa-void text-white rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col justify-between">
+              <div className="h-full bg-cygnusa-void text-white rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col justify-between transition-all duration-500 ease-out">
                 <div className="relative h-52 sm:h-60 bg-slate-900 overflow-hidden">
                   <img
                     src={platformTabs[activeTab].image}
@@ -425,23 +444,32 @@ export const ServiceDetail: React.FC = () => {
                 </div>
 
                 <div className="p-5 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug">
-                      {platformTabs[activeTab].fullTitle}
-                    </h3>
-                    <p className="text-sm text-slate-300 font-sans leading-relaxed">
-                      {platformTabs[activeTab].description}
-                    </p>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
-                        Challenge Addressed
-                      </span>
-                      <p className="text-xs sm:text-sm text-slate-200 font-sans">
-                        {platformTabs[activeTab].challengeSolved}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeTab}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="space-y-4"
+                    >
+                      <h3 className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug">
+                        {platformTabs[activeTab].fullTitle}
+                      </h3>
+                      <p className="text-sm text-slate-300 font-sans leading-relaxed">
+                        {platformTabs[activeTab].description}
                       </p>
-                    </div>
-                  </div>
+
+                      <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                          Challenge Addressed
+                        </span>
+                        <p className="text-xs sm:text-sm text-slate-200 font-sans">
+                          {platformTabs[activeTab].challengeSolved}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
 
                   <div className="pt-2 flex justify-center sm:justify-start">
                     <Button
@@ -487,9 +515,9 @@ export const ServiceDetail: React.FC = () => {
                 key={idx}
                 delay={idx * 0.08}
                 className={cn(
-                  'group relative overflow-hidden rounded-2xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl',
+                  'group relative overflow-hidden rounded-2xl border p-6 sm:p-8 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl',
                   tier.highlight
-                    ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-xl'
+                    ? 'bg-cygnusa-void text-white border-slate-800 shadow-xl'
                     : 'bg-white text-cygnusa-void border-cygnusa-border shadow-subtle'
                 )}
               >
@@ -502,7 +530,8 @@ export const ServiceDetail: React.FC = () => {
                 <div className="space-y-4">
                   <div className="space-y-1">
                     {tier.highlight && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-gold font-heading block">
+                      <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-sky-300 font-heading">
+                        <span className="w-2 h-2 rounded-full bg-cygnusa-sky animate-pulse" />
                         Recommended Tier
                       </span>
                     )}
@@ -528,7 +557,7 @@ export const ServiceDetail: React.FC = () => {
                         <Check
                           className={cn(
                             'w-4 h-4 shrink-0 mt-0.5',
-                            tier.highlight ? 'text-cygnusa-gold' : 'text-cygnusa-green'
+                            tier.highlight ? 'text-cygnusa-sky' : 'text-cygnusa-green'
                           )}
                         />
                         <span>{spec}</span>
@@ -550,7 +579,7 @@ export const ServiceDetail: React.FC = () => {
                     className={cn(
                       'w-auto px-6 cursor-pointer',
                       tier.highlight
-                        ? 'bg-cygnusa-gold hover:bg-amber-400 text-cygnusa-void font-bold'
+                        ? 'bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-bold'
                         : 'border-cygnusa-cosmic text-cygnusa-cosmic hover:bg-cygnusa-cosmic hover:text-white'
                     )}
                   >
@@ -572,8 +601,9 @@ export const ServiceDetail: React.FC = () => {
               });
             };
             return (
-              <div className="mt-12 pt-8 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <span className="text-xs font-semibold uppercase tracking-wider text-cygnusa-mist font-heading shrink-0">
+              <div className="mt-12 p-5 sm:p-6 rounded-2xl bg-white/80 border border-cygnusa-border shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cygnusa-void font-heading shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-cygnusa-sky" />
                   Supported Platforms &amp; Standards
                 </span>
                 <div className="flex items-center gap-2 min-w-0 max-w-full sm:max-w-[65%]">
@@ -592,8 +622,9 @@ export const ServiceDetail: React.FC = () => {
                     {service.techStack.map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-3.5 py-1 bg-cygnusa-ether border border-cygnusa-border hover:bg-cygnusa-sky hover:border-cygnusa-sky hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-cygnusa-sky/20 text-xs rounded-full text-cygnusa-void font-sans font-medium transition-all duration-200 shrink-0 cursor-default"
+                        className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-cygnusa-ether/70 border border-cygnusa-border hover:bg-cygnusa-sky hover:border-cygnusa-sky hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-cygnusa-sky/20 text-xs rounded-full text-cygnusa-void font-sans font-semibold transition-all duration-200 shrink-0 cursor-default"
                       >
+                        <span className="w-1.5 h-1.5 rounded-full bg-cygnusa-sky group-hover:bg-white transition-colors" />
                         {tech}
                       </span>
                     ))}
@@ -679,17 +710,136 @@ export const ServiceDetail: React.FC = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-              {relatedCases.map((cs) => (
-                <EditorialCaseCard
-                  key={cs.id}
-                  cs={cs}
-                  imageUrl={
-                    cs.imageUrl ||
-                    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'
-                  }
-                />
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              {/* Left: Featured Dark Navy Spotlight Case Study (6 cols) */}
+              {relatedCases[0] && (
+                <Reveal className="lg:col-span-6 flex">
+                  <Link
+                    to={`/case-studies#${relatedCases[0].id}`}
+                    className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <img
+                      src={
+                        relatedCases[0].imageUrl ||
+                        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'
+                      }
+                      alt={relatedCases[0].title}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 group-hover:opacity-50 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/80 to-cygnusa-void/30" />
+
+                    <div className="relative z-10 mt-auto pt-12 space-y-4">
+                      <span className="text-xs font-bold uppercase tracking-wider text-sky-300 font-heading block">
+                        {relatedCases[0].client}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.65]">
+                        {relatedCases[0].title}
+                      </h3>
+                      <p className="text-sm text-slate-200 font-sans leading-relaxed line-clamp-3">
+                        {relatedCases[0].solution}
+                      </p>
+                      <div className="pt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs font-bold transition-colors">
+                        <span>Read Case Study</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              )}
+
+              {/* Right: 2 Stacked Horizontal Case Study Cards (6 cols) when >= 3, or 2nd Spotlight Card when 2 */}
+              {relatedCases.length === 2 && relatedCases[1] && (
+                <Reveal delay={0.08} className="lg:col-span-6 flex">
+                  <Link
+                    to={`/case-studies#${relatedCases[1].id}`}
+                    className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
+                  >
+                    <img
+                      src={
+                        relatedCases[1].imageUrl ||
+                        'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'
+                      }
+                      alt={relatedCases[1].title}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-105 group-hover:opacity-50 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/80 to-cygnusa-void/30" />
+
+                    <div className="relative z-10 mt-auto pt-12 space-y-4">
+                      <span className="text-xs font-bold uppercase tracking-wider text-sky-300 font-heading block">
+                        {relatedCases[1].client}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white group-hover:text-cygnusa-sky transition-colors leading-[1.65]">
+                        {relatedCases[1].title}
+                      </h3>
+                      <p className="text-sm text-slate-200 font-sans leading-relaxed line-clamp-3">
+                        {relatedCases[1].solution}
+                      </p>
+                      <div className="pt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs font-bold transition-colors">
+                        <span>Read Case Study</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              )}
+
+              {relatedCases.length >= 3 && (
+                <div className="lg:col-span-6 flex flex-col gap-6">
+                  {relatedCases.slice(1, 3).map((cs, idx) => (
+                    <Reveal key={cs.id} delay={0.08 + idx * 0.08} className="flex-1 flex">
+                      <Link
+                        to={`/case-studies#${cs.id}`}
+                        className="group flex-1 w-full grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden bg-cygnusa-ether-slate border border-cygnusa-border shadow-subtle hover:shadow-card-hover hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300"
+                      >
+                        <div className="sm:col-span-5 relative min-h-[190px] bg-slate-950 overflow-hidden">
+                          <img
+                            src={
+                              cs.imageUrl ||
+                              'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80'
+                            }
+                            alt={cs.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+
+                        <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-3 bg-white">
+                          <div className="space-y-2">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading block truncate">
+                              {cs.client}
+                            </span>
+                            <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-[1.65]">
+                              {cs.title}
+                            </h3>
+                            <p className="text-xs text-cygnusa-mist font-sans leading-relaxed line-clamp-2">
+                              {cs.solution}
+                            </p>
+                          </div>
+
+                          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            {cs.metrics?.[0] ? (
+                              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cygnusa-void">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-cygnusa-sky shrink-0" />
+                                <span className="truncate">
+                                  {cs.metrics[0].value} {cs.metrics[0].label}
+                                </span>
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-cygnusa-cosmic group-hover:text-cygnusa-sky shrink-0">
+                              <span>Read</span>
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
             </div>
           </Container>
         </section>

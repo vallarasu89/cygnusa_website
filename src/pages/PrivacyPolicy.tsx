@@ -17,7 +17,7 @@ export const PrivacyPolicy: React.FC = () => {
       <section className="bg-white py-14 md:py-20">
         <Container>
           <div className="max-w-3xl mx-auto space-y-6">
-            <h1 className="text-3xl sm:text-4xl font-bold font-heading text-cygnusa-void">
+            <h1 className="text-3xl sm:text-[36px] font-bold font-heading text-cygnusa-void">
               Privacy Policy &amp; <span className="text-cygnusa-sky">Data Governance</span>
             </h1>
             <p className="text-xs text-cygnusa-mist">

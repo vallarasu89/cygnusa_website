@@ -325,7 +325,7 @@ export const Services: React.FC = () => {
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-cygnusa-sky block">
               // ENGAGEMENT ARCHITECTURE
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-normal">
+            <h2 className="text-3xl sm:text-[36px] font-bold font-heading tracking-normal">
               The <span className="text-cygnusa-sky">Advise-Build-Run</span> Lifecycle
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">

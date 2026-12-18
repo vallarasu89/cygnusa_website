@@ -124,8 +124,8 @@ export const Solutions: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 {/* Visual Showcase Mockup (Alternates Left / Right) */}
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: isEven ? -32 : 32, y: 12 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className={cn(
@@ -134,12 +134,20 @@ export const Solutions: React.FC = () => {
                   )}
                 >
                   {/* Layered Architectural Card Mockup */}
-                  <div className="relative w-full max-w-[460px] py-4">
+                  <div className="group relative w-full max-w-[460px] py-4">
                     {/* Back Dark Photo Layer */}
-                    <div
+                    <motion.div
                       aria-hidden="true"
+                      whileHover={{
+                        zIndex: 20,
+                        scale: 1.06,
+                        rotate: 0,
+                        y: -10,
+                        x: isEven ? -12 : 12,
+                      }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                       className={cn(
-                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60',
+                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 cursor-pointer',
                         isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
                       )}
                     >
@@ -147,12 +155,14 @@ export const Solutions: React.FC = () => {
                         src={sol.imageUrl}
                         alt=""
                         loading="lazy"
-                        className="w-full h-full object-cover opacity-45"
+                        className="w-full h-full object-cover opacity-45 hover:opacity-95 transition-opacity duration-500"
                       />
-                    </div>
+                    </motion.div>
 
                     {/* Front Elevated Solution Card */}
-                    <div
+                    <motion.div
+                      whileHover={{ y: -8, scale: 1.02 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                       className={cn(
                         'relative z-10 w-full sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
                         isEven ? 'ml-auto' : 'mr-auto'
@@ -190,14 +200,14 @@ export const Solutions: React.FC = () => {
                           ))}
                         </ul>
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
                 </motion.div>
 
                 {/* Content Side (Alternates Right / Left) */}
                 <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: isEven ? -32 : 32, y: 12 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
                   className={cn(

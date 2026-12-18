@@ -202,17 +202,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Strategic IT Roadmapping',
             description: 'Aligning software and infrastructure investments directly with commercial business goals.',
-            href: '/services/virtual-cto',
+            href: '/services/virtual-cto#spotlight',
           },
           {
             title: 'Vendor & SaaS Cost Optimization',
             description: 'Rightsizing software licenses, renegotiating contracts, and eliminating redundant tools.',
-            href: '/services/virtual-cto',
+            href: '/services/virtual-cto#spotlight',
           },
           {
             title: 'Board & Investor Tech Due Diligence',
             description: 'Audit-ready technical blueprints and compliance documentation for funding rounds.',
-            href: '/services/virtual-cto',
+            href: '/services/virtual-cto#spotlight',
           },
         ],
         featureCard: {
@@ -220,7 +220,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Gain immediate access to 25+ years of senior technology leadership experience.',
           image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Virtual CTO',
-          linkHref: '/services/virtual-cto',
+          linkHref: '/services/virtual-cto#spotlight',
         },
       },
       {
@@ -233,17 +233,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Multi-Cloud Architecture (AWS / Azure)',
             description: 'Designing fault-tolerant, elastic cloud environments that eliminate downtime risks.',
-            href: '/services/managed-it-cloud',
+            href: '/services/managed-it-cloud#spotlight',
           },
           {
             title: '24/7 Proactive NOC Monitoring',
             description: 'Continuous monitoring and rapid incident response for mission-critical infrastructure.',
-            href: '/services/managed-it-cloud',
+            href: '/services/managed-it-cloud#spotlight',
           },
           {
             title: 'FinOps Cloud Spend Rightsizing',
             description: 'Continuous cost governance and rightsizing across cloud workloads.',
-            href: '/services/managed-it-cloud',
+            href: '/services/managed-it-cloud#spotlight',
           },
         ],
         featureCard: {
@@ -251,7 +251,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'SLA-backed cloud reliability and disaster recovery protecting your business 24/7.',
           image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Managed IT',
-          linkHref: '/services/managed-it-cloud',
+          linkHref: '/services/managed-it-cloud#spotlight',
         },
       },
       {
@@ -264,22 +264,22 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Vulnerability Assessment & Pen Testing (VAPT)',
             description: 'Comprehensive ethical hacking across web, mobile apps, and internal network infrastructure.',
-            href: '/services/security-compliance',
+            href: '/services/security-compliance#spotlight',
           },
           {
             title: 'ISO 27001 & SOC 2 Certification Readiness',
             description: 'Structured sprints to prepare your policies and evidence for external audits.',
-            href: '/services/security-compliance',
+            href: '/services/security-compliance#spotlight',
           },
           {
             title: 'Endpoint Detection & Response (EDR)',
             description: 'Deploying enterprise telemetry (CrowdStrike / SentinelOne) to halt ransomware threats.',
-            href: '/services/security-compliance',
+            href: '/services/security-compliance#spotlight',
           },
           {
             title: 'DPDP Act Compliance & Data Privacy',
             description: 'Digital Personal Data Protection Act readiness, consent governance, and regulatory privacy audits.',
-            href: '/services/security-compliance',
+            href: '/services/security-compliance#spotlight',
           },
         ],
         featureCard: {
@@ -287,7 +287,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Safeguard your data, client relationships, and brand reputation from modern threats.',
           image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Security',
-          linkHref: '/services/security-compliance',
+          linkHref: '/services/security-compliance#spotlight',
         },
       },
       {
@@ -300,17 +300,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Custom Web & SaaS Engineering',
             description: 'Clean TypeScript, React, and Node.js applications with automated CI/CD pipelines.',
-            href: '/services/software-engineering',
+            href: '/services/software-engineering#spotlight',
           },
           {
             title: 'Mobile App Development (iOS & Android)',
             description: 'High-performance React Native and Flutter mobile applications built for field operations.',
-            href: '/services/software-engineering',
+            href: '/services/software-engineering#spotlight',
           },
           {
             title: 'Legacy Modernization & Cloud Migration',
             description: 'Deconstructing brittle monolithic architectures into scalable microservices.',
-            href: '/services/software-engineering',
+            href: '/services/software-engineering#spotlight',
           },
         ],
         featureCard: {
@@ -318,7 +318,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'From initial wireframes to production deployment, we build software that scales effortlessly.',
           image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Engineering',
-          linkHref: '/services/software-engineering',
+          linkHref: '/services/software-engineering#spotlight',
         },
       },
       {
@@ -331,17 +331,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Private Enterprise RAG Knowledge Bases',
             description: 'Query company documentation safely without exposing proprietary IP to public models.',
-            href: '/services/ai-automation',
+            href: '/services/ai-automation#spotlight',
           },
           {
             title: 'Intelligent Document Processing (OCR)',
             description: 'Extracting structured data from complex contracts, invoices, and documents.',
-            href: '/services/ai-automation',
+            href: '/services/ai-automation#spotlight',
           },
           {
             title: 'Workflow Automation (n8n / Python)',
             description: 'Connecting disparate CRMs, ERPs, and billing platforms into seamless zero-touch flows.',
-            href: '/services/ai-automation',
+            href: '/services/ai-automation#spotlight',
           },
         ],
         featureCard: {
@@ -349,7 +349,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Deploy practical artificial intelligence solutions that deliver measurable productivity within 90 days.',
           image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore AI Solutions',
-          linkHref: '/services/ai-automation',
+          linkHref: '/services/ai-automation#spotlight',
         },
       },
       {
@@ -362,17 +362,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Full-Stack Developers (React & Node.js)',
             description: 'Senior engineers with proven track records in modern TypeScript and cloud development.',
-            href: '/services/staff-augmentation',
+            href: '/services/staff-augmentation#spotlight',
           },
           {
             title: 'DevOps & Cloud Specialists',
             description: 'Certified AWS and Azure architects automating your Terraform and Kubernetes workflows.',
-            href: '/services/staff-augmentation',
+            href: '/services/staff-augmentation#spotlight',
           },
           {
             title: 'Flexible Month-to-Month Contracts',
             description: 'Scale your engineering capacity up or down according to product roadmap demands.',
-            href: '/services/staff-augmentation',
+            href: '/services/staff-augmentation#spotlight',
           },
         ],
         featureCard: {
@@ -380,7 +380,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Experienced developers aligned with your timezone, working directly inside your GitHub and Jira.',
           image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Staff Augmentation',
-          linkHref: '/services/staff-augmentation',
+          linkHref: '/services/staff-augmentation#spotlight',
         },
       },
       {
@@ -393,17 +393,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Turnkey Facility & Hardware Setup',
             description: 'ISO 27001-certified offices, high-speed redundant links, and enterprise IT equipment.',
-            href: '/services/offshore-development-center',
+            href: '/services/offshore-development-center#spotlight',
           },
           {
             title: 'Full Statutory & Payroll Governance',
             description: 'Complete management of MCA, PF, ESI, and Indian employment compliance.',
-            href: '/services/offshore-development-center',
+            href: '/services/offshore-development-center#spotlight',
           },
           {
             title: 'Build-Operate-Transfer (BOT) Options',
             description: 'Seamless transition of full legal ownership to your company as your operations mature.',
-            href: '/services/offshore-development-center',
+            href: '/services/offshore-development-center#spotlight',
           },
         ],
         featureCard: {
@@ -411,7 +411,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Eliminate transactional outsourcing risks with your own dedicated engineering center.',
           image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore ODC Model',
-          linkHref: '/services/offshore-development-center',
+          linkHref: '/services/offshore-development-center#spotlight',
         },
       },
       {
@@ -424,17 +424,17 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Microsoft 365 & Azure Enterprise Licensing',
             description: 'Volume discount tiers, license rightsizing, and automated provisioning.',
-            href: '/services/software-reseller',
+            href: '/services/software-reseller#spotlight',
           },
           {
             title: 'Enterprise Cybersecurity Procurement',
             description: 'Authorized licensing for Sophos, Microsoft, Google, AWS, Adobe, and Zoho.',
-            href: '/services/software-reseller',
+            href: '/services/software-reseller#spotlight',
           },
           {
             title: 'Commercial Hardware Solutions',
             description: 'Pre-configured laptops, servers, and networking from HP, Lenovo, Zebra, and TP-Link.',
-            href: '/services/hardware-reseller',
+            href: '/services/hardware-reseller#spotlight',
           },
         ],
         featureCard: {
@@ -442,7 +442,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           description: 'Save on cloud and software subscriptions with a single trusted procurement partner.',
           image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
           linkText: 'Explore Software Reseller',
-          linkHref: '/services/software-reseller',
+          linkHref: '/services/software-reseller#spotlight',
         },
       },
     ],

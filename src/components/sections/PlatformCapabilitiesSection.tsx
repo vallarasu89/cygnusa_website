@@ -71,7 +71,7 @@ export const PlatformCapabilitiesSection: React.FC = () => {
           >
             <SectionEyebrow align="left">Platform Capabilities</SectionEyebrow>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
+            <h2 className="text-3xl sm:text-[36px] lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-tight leading-[1.2]">
               One <span className="text-cygnusa-sky">unified partner</span> for cloud, security, engineering &amp; advisory
             </h2>
 

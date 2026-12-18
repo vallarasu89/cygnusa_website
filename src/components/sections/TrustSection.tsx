@@ -136,7 +136,7 @@ export const TrustSection: React.FC = () => {
           {/* Centered Headline */}
           <div className="relative z-10 max-w-3xl mx-auto text-center mb-12 space-y-3">
             <SectionEyebrow>Trust isn&apos;t given, it&apos;s earned</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.2]">
               Leading enterprises rely on <span className="text-cygnusa-sky">CYGNUSA</span> for resilient, mission-critical infrastructure.
             </h2>
             <p className="text-xs sm:text-sm text-cygnusa-mist font-sans max-w-2xl mx-auto leading-relaxed">

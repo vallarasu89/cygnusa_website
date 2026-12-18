@@ -141,7 +141,7 @@ export const Partners: React.FC = () => {
               <SectionEyebrow align="left">
                 Technology Ecosystem
               </SectionEyebrow>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.4]">
+              <h1 className="text-3xl sm:text-[36px] lg:text-[42px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.4]">
                 Two Strengths. <span className="text-cygnusa-sky">One Solution.</span>
               </h1>
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl">

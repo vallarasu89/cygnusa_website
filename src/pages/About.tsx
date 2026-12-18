@@ -177,7 +177,7 @@ export const About: React.FC = () => {
                 About CYGNUSA Technologies
               </SectionEyebrow>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
+              <h1 className="text-3xl sm:text-[36px] lg:text-[40px] font-bold font-heading text-cygnusa-void tracking-normal leading-[1.65]">
                 Strategic Technology Partner.{' '}
                 <span className="text-cygnusa-sky">Not Just a Vendor.</span>
               </h1>
