@@ -25,6 +25,7 @@ const About = lazyNamed(() => import('@/pages/About'), 'About');
 const Services = lazyNamed(() => import('@/pages/Services'), 'Services');
 const ServiceDetail = lazyNamed(() => import('@/pages/ServiceDetail'), 'ServiceDetail');
 const Solutions = lazyNamed(() => import('@/pages/Solutions'), 'Solutions');
+const Products = lazyNamed(() => import('@/pages/Products'), 'Products');
 const Industries = lazyNamed(() => import('@/pages/Industries'), 'Industries');
 const IndustryDetail = lazyNamed(() => import('@/pages/IndustryDetail'), 'IndustryDetail');
 const CaseStudies = lazyNamed(() => import('@/pages/CaseStudies'), 'CaseStudies');
@@ -77,6 +78,7 @@ export const App: React.FC = () => {
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/solutions" element={<Solutions />} />
+              <Route path="/products" element={<Products />} />
               <Route path="/industries" element={<Industries />} />
               <Route path="/industries/:slug" element={<IndustryDetail />} />
               <Route path="/case-studies" element={<CaseStudies />} />

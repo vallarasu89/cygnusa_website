@@ -207,6 +207,37 @@ export const NAVIGATION_DATA: NavItem[] = [
           linkHref: '/about#certifications',
         },
       },
+      {
+        id: 'partners',
+        title: 'Partners & Alliances',
+        heading: 'Global Technology & Cloud Ecosystem',
+        description:
+          'We partner with leading enterprise technology providers to deliver certified solutions, volume licensing, and world-class architectures.',
+        links: [
+          {
+            title: 'Technology Partnerships',
+            description: 'Certified Microsoft, CrowdStrike, SentinelOne, Sophos, and Fortinet alliances.',
+            href: '/partners',
+          },
+          {
+            title: 'Cloud Ecosystem',
+            description: 'Enterprise cloud engineering across AWS, Microsoft Azure, and Google Cloud.',
+            href: '/partners',
+          },
+          {
+            title: 'Strategic Hardware & Licensing',
+            description: 'Authorized enterprise procurement for Dell, HP, Lenovo, and Cisco.',
+            href: '/partners',
+          },
+        ],
+        featureCard: {
+          title: 'Partner Ecosystem',
+          description: 'Explore our certified technology alliances and enterprise partner network.',
+          image: featuredCyberResilienceImg,
+          linkText: 'Explore Partners',
+          linkHref: '/partners',
+        },
+      },
     ],
   },
   {
@@ -968,95 +999,10 @@ export const NAVIGATION_DATA: NavItem[] = [
     ],
   },
   {
-    id: 'partners',
-    label: 'Partners',
-    href: '/partners',
-    hasMegaMenu: true,
-    categories: [
-      {
-        id: 'tech-partners',
-        title: 'Technology Partnerships',
-        heading: 'Premier Technology & Software Ecosystem',
-        description:
-          'We partner with leading global enterprise technology providers to deliver certified solutions, volume licensing discounts, and world-class architectures.',
-        links: [
-          {
-            title: 'Microsoft Solutions Partner',
-            description: 'Certified cloud solutions across Azure, Microsoft 365, and enterprise licensing.',
-            href: '/partners',
-          },
-          {
-            title: 'Cybersecurity Alliances',
-            description: 'Authorized deployment partners for CrowdStrike, SentinelOne, Sophos, and Fortinet.',
-            href: '/partners',
-          },
-        ],
-        featureCard: {
-          title: 'Building Strong Technology Partnerships.',
-          description: 'Certified enterprise engineering backed by global technology leaders.',
-          image: featuredPartnershipsImg,
-          linkText: 'Inquire About Partnerships',
-          linkHref: '/contact',
-        },
-      },
-      {
-        id: 'cloud-ecosystem',
-        title: 'Cloud Ecosystem',
-        heading: 'Certified Multi-Cloud Architects',
-        description:
-          'Delivering enterprise cloud migrations and FinOps governance across hyperscalers.',
-        links: [
-          {
-            title: 'Amazon Web Services (AWS)',
-            description: 'Well-Architected Framework reviews, ECS/EKS migrations, and serverless builds.',
-            href: '/partners',
-          },
-          {
-            title: 'Microsoft Azure',
-            description: 'Hybrid cloud environments, Active Directory federation, and Azure AI pipelines.',
-            href: '/partners',
-          },
-          {
-            title: 'Google Cloud Platform (GCP)',
-            description: 'Big data pipelines, Kubernetes engine deployments, and machine learning.',
-            href: '/partners',
-          },
-        ],
-        featureCard: {
-          title: 'Cloud Neutrality & Optimization',
-          description: 'Objective, vendor-neutral cloud architectures designed for your financial bottom line.',
-          image: featuredCloudNeutralityImg,
-          linkText: 'Talk to Cloud Experts',
-          linkHref: '/contact',
-        },
-      },
-      {
-        id: 'strategic-alliances',
-        title: 'Strategic Alliances',
-        heading: 'Global Hardware & Channel Alliances',
-        description:
-          'Direct authorized procurement channels for Dell Technologies, HP Enterprise, and Lenovo commercial systems.',
-        links: [
-          {
-            title: 'Enterprise Hardware Channels',
-            description: 'Pre-configured laptops, workstations, and rack servers with enterprise SLAs.',
-            href: '/services/software-hardware-reseller',
-          },
-          {
-            title: 'Network & Security Appliances',
-            description: 'Cisco, Fortinet, and Ubiquiti switches and firewall appliances.',
-            href: '/services/software-hardware-reseller',
-          },
-        ],
-        featureCard: {
-          title: 'Tier-1 Procurement Advantage',
-          description: 'Direct channel discounts and single-invoice billing for enterprise IT hardware.',
-          image: featuredTier1ProcurementImg,
-          linkText: 'Request Hardware Quote',
-          linkHref: '/contact',
-        },
-      },
-    ],
+    id: 'products',
+    label: 'Products',
+    href: '/products',
+    hasMegaMenu: false,
   },
   {
     id: 'careers',

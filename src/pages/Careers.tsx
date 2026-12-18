@@ -158,17 +158,16 @@ export const Careers: React.FC = () => {
 
       <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-20 sm:py-24 lg:py-28">
         <Container className="space-y-12">
-          <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Reveal className="flex flex-wrap items-center justify-center gap-3.5">
             {CULTURE_VALUES.map((val, idx) => (
               <div
                 key={idx}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:border-cygnusa-sky/50 hover:shadow-card hover:-translate-y-1 transition-all duration-200 text-center"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-cygnusa-border bg-white px-5 py-3 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:border-cygnusa-sky hover:bg-cygnusa-ether/40 hover:-translate-y-0.5 hover:shadow-card transition-all duration-200"
               >
-                <span className="relative z-10">{val}</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 inset-x-0 h-[2px] bg-cygnusa-sky scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
-                />
+                <span className="w-6 h-6 rounded-full bg-cygnusa-sky/10 text-cygnusa-sky text-[11px] font-bold flex items-center justify-center group-hover:bg-cygnusa-sky group-hover:text-white transition-colors">
+                  0{idx + 1}
+                </span>
+                <span>{val}</span>
               </div>
             ))}
           </Reveal>
