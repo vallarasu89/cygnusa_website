@@ -496,12 +496,13 @@
 
 #cygnusa-chatbot-root .cg-msg-avatar--user {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--cg-ether);
-  color: var(--cg-cosmic);
-  border: 1px solid #bae6fd;
+  background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
   display: grid;
   place-items: center;
 }
@@ -781,7 +782,7 @@
 }
 
 #cygnusa-chatbot-root .cg-panel__brand-footer strong {
-  color: var(--cg-cosmic);
+  color: var(--cg-sky, #0ea5e9);
   font-weight: 600;
 }
 

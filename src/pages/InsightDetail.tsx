@@ -14,6 +14,7 @@ import {
   User,
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 
@@ -273,8 +274,8 @@ export const InsightDetail: React.FC = () => {
                         {block}
                       </p>
                     );
-                  })}
-                </div>
+                })}
+              </div>
               )}
 
               {/* Topics Strip */}
