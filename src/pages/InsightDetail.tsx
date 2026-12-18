@@ -273,8 +273,8 @@ export const InsightDetail: React.FC = () => {
                         {block}
                       </p>
                     );
-                  })}
-                </div>
+                })}
+              </div>
               )}
 
               {/* Topics Strip */}

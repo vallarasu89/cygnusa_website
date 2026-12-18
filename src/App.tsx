@@ -66,8 +66,8 @@ export const App: React.FC = () => {
           <MainLayout>
             <Suspense
               fallback={
-                <div className="min-h-[60vh] flex items-center justify-center text-sm text-cygnusa-mist">
-                  Loading...
+                <div className="min-h-[60vh] flex items-center justify-center bg-white">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-cygnusa-sky border-t-transparent" />
                 </div>
               }
             >

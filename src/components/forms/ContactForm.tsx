@@ -317,7 +317,7 @@ export const ContactForm: React.FC = () => {
           <input
             type="file"
             accept=".pdf,.doc,.docx"
-            className="sr-only"
+            className="hidden"
             onChange={(e) => setAttachment(e.target.files?.[0] || null)}
           />
         </label>

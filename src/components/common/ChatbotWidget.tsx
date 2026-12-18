@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Copy,
   Check,
-  ExternalLink,
   Maximize2,
   Minimize2,
   RotateCcw,
@@ -436,26 +435,6 @@ export const ChatbotWidget: React.FC = () => {
                   )}
                 </div>
 
-                {msg.role === 'assistant' &&
-                  msg.id !== typingMessageId &&
-                  msg.sources &&
-                  msg.sources.length > 0 && (
-                  <div className="cg-sources">
-                    <div className="cg-sources__label">Verified Sources</div>
-                    {msg.sources.map((src, idx) => (
-                      <a
-                        key={`${msg.id}-src-${idx}`}
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        <span>{src.title || src.url}</span>
-                      </a>
-                    ))}
-                  </div>
-                )}
-
                 {msg.role === 'assistant' && msg.id !== 'welcome' && msg.id !== typingMessageId && (
                   <div className="cg-actions">
                     <button
@@ -494,8 +473,10 @@ export const ChatbotWidget: React.FC = () => {
               </div>
 
               {msg.role === 'user' && (
-                <div className="cg-msg-avatar--user">
-                  <User className="w-4 h-4" />
+                <div className="cg-msg-avatar--user" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
+                    <path d="M12 12a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm0 2c-3.87 0-7 2.13-7 4.75 0 .69.56 1.25 1.25 1.25h11.5c.69 0 1.25-.56 1.25-1.25C19 16.13 15.87 14 12 14Z" />
+                  </svg>
                 </div>
               )}
             </div>
