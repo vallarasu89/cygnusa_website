@@ -1,3 +1,5 @@
+import serviceVirtualCtoImg from '@/assets/images/service-virtual-cto.jpg';
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -29,8 +31,8 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Your Fractional CTO. Full-Scale Enterprise Impact.',
     heroSummary: 'We translate commercial business vision into executable technology roadmaps, optimize vendor and software expenses, govern security and compliance, and engineer scale-readiness for fast-growth SMBs.',
     iconName: 'Compass',
-    imageUrl: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: serviceVirtualCtoImg,
+    heroImage: serviceVirtualCtoImg,
     diagramUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
     accentType: 'violet', // Crown Violet: Premium & enterprise advisory, used sparingly
     businessChallenges: [

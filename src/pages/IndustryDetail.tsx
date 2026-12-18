@@ -37,7 +37,7 @@ export const IndustryDetail: React.FC = () => {
   }
 
   const heroImage =
-    INDUSTRY_IMAGES[industry.slug] || INDUSTRY_IMAGES.manufacturing;
+    industry.imageUrl || INDUSTRY_IMAGES[industry.slug] || INDUSTRY_IMAGES.manufacturing;
 
   const relatedCases = CASE_STUDIES.filter((cs) =>
     industry.caseStudySlugs.includes(cs.slug)

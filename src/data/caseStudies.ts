@@ -1,3 +1,7 @@
+import caseGofuelImg from '@/assets/images/case-gofuel.jpg';
+import caseSopManagementImg from '@/assets/images/case-sop-management.jpg';
+import casePerformanceManagementImg from '@/assets/images/case-performance-management.jpg';
+
 export interface CaseStudyItem {
   id: string;
   slug: string;
@@ -64,7 +68,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Governance', value: 'Centralized' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: caseGofuelImg,
   },
   {
     id: 'cs-3',
@@ -139,7 +143,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Outlets', value: 'Standardized' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: caseSopManagementImg,
   },
   {
     id: 'cs-6',
@@ -164,7 +168,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Reviews', value: 'Streamlined' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: casePerformanceManagementImg,
   },
   {
     id: 'cs-7',
