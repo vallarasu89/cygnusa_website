@@ -24,6 +24,7 @@ import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { cn } from '@/lib/utils';
 import { motion, useReducedMotion } from 'framer-motion';
+import solutionsHeroImg from '@/assets/images/solutions-hero.jpg';
 
 const SOLUTION_PRODUCTS = [
   {
@@ -86,7 +87,7 @@ export const Solutions: React.FC = () => {
         title="Unified Technology for"
         highlight="Business Growth."
         description="We design and implement resilient digital architectures that break down operational data silos, optimize infrastructure costs, and prepare enterprises for AI and multi-cloud scale."
-        image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+        image={solutionsHeroImg}
         imageAlt="CYGNUSA Architectural Solutions"
         primaryCta={{ label: 'Discuss Your Architecture', href: '/contact' }}
         secondaryCta={{ label: 'Explore Underlying Services', href: '/services' }}
