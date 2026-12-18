@@ -11,9 +11,9 @@ import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { cn } from '@/lib/utils';
+import caseStudiesHeroImg from '@/assets/images/case-studies-hero.jpg';
 
-const DEFAULT_CASE_IMAGE =
-  'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80';
+const DEFAULT_CASE_IMAGE = caseStudiesHeroImg;
 
 const FILTER_OPTIONS = [
   { label: 'All', value: 'all' },
@@ -59,7 +59,7 @@ export const CaseStudies: React.FC = () => {
         title="Measurable Impact Across"
         highlight="Global Industries"
         description="Every engagement is governed by strict SLAs, transparent engineering KPIs, and measurable business outcomes across manufacturing, aviation, energy, EdTech, and enterprise operations."
-        image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+        image={caseStudiesHeroImg}
         imageAlt="CYGNUSA Enterprise Case Studies"
         primaryCta={{ label: 'Start Your Project', href: '/contact' }}
         secondaryCta={{ label: 'Explore Services', href: '/services' }}

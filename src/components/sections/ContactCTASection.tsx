@@ -74,7 +74,7 @@ export const ContactCTASection: React.FC = () => {
                   <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
                 </button>
 
-                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-4 text-xs text-cygnusa-ether/85">
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-end gap-2 sm:gap-4 text-xs text-cygnusa-ether/85">
                   <a
                     href="mailto:sales@cygnusa.in"
                     className="inline-flex items-center gap-1.5 hover:text-cygnusa-sky transition-colors"
@@ -82,7 +82,7 @@ export const ContactCTASection: React.FC = () => {
                     <Mail className="w-3.5 h-3.5 text-cygnusa-sky" />
                     <span>sales@cygnusa.in</span>
                   </a>
-                  <span className="text-white/25" aria-hidden="true">•</span>
+                  <span className="hidden sm:inline text-white/25" aria-hidden="true">•</span>
                   <a
                     href="tel:+919884081174"
                     className="inline-flex items-center gap-1.5 hover:text-cygnusa-sky transition-colors"

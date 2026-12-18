@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
+import aravindhanImg from '@/assets/images/team-aravindhan.png';
+import lanyardOfficeBg from '@/assets/images/about-hero.jpg';
 import { Container } from '@/components/layout/Container';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import {
@@ -105,7 +107,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     role: 'Junior Web Application Developer',
     department: 'Web Engineering',
     empId: 'CYG-007',
-    avatarUrl: '/team/aravindhan-s.webp',
+    avatarUrl: aravindhanImg,
     experience: 'Web Development',
     location: 'Chennai HQ',
     bio: 'Supports modern web application development, responsive UI implementation, and quality testing.',
@@ -483,12 +485,22 @@ export const TeamLanyardSection: React.FC = () => {
 
                           <div className="relative flex-1 bg-gradient-to-br from-cygnusa-ether via-sky-50 to-slate-100 overflow-hidden flex items-center justify-center">
                             {member.avatarUrl ? (
-                              <img
-                                src={member.avatarUrl}
-                                alt={member.name}
-                                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-105"
-                                loading="lazy"
-                              />
+                              <>
+                                {member.id === 'aravindhan-s' && (
+                                  <img
+                                    src={lanyardOfficeBg}
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="absolute inset-0 w-full h-full object-cover blur-[3px] scale-110 brightness-90 pointer-events-none"
+                                  />
+                                )}
+                                <img
+                                  src={member.avatarUrl}
+                                  alt={member.name}
+                                  className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover/card:scale-105"
+                                  loading="lazy"
+                                />
+                              </>
                             ) : (
                               <div className="flex flex-col items-center justify-center gap-2 p-4">
                                 <div className="w-20 h-20 rounded-full bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-lg shadow-cygnusa-sky/20 ring-4 ring-white">

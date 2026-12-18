@@ -1,6 +1,19 @@
 import caseGofuelImg from '@/assets/images/case-gofuel.jpg';
 import caseSopManagementImg from '@/assets/images/case-sop-management.jpg';
 import casePerformanceManagementImg from '@/assets/images/case-performance-management.jpg';
+import industryManufacturingImg from '@/assets/images/featured-industries.jpg';
+import industryAviationImg from '@/assets/images/featured-aviation-ground.jpg';
+import industryEvFueltechImg from '@/assets/images/featured-fuel-logistics.jpg';
+import industryGovernmentImg from '@/assets/images/featured-delivery-governance.jpg';
+import caseAuditManagementImg from '@/assets/images/iso-27001-insight.jpg';
+import caseGoldStakingImg from '@/assets/images/industry-fintech.jpg';
+import caseSixthItechImg from '@/assets/images/case-sixth-itech.jpg';
+import caseCuriohhImg from '@/assets/images/case-curiohh.jpg';
+import caseDiyaLmsImg from '@/assets/images/case-diya-lms.jpg';
+import caseBuddyMentorImg from '@/assets/images/case-buddy-mentor.jpg';
+import caseSwiftHireImg from '@/assets/images/case-swift-hire.jpg';
+import caseManagedItImg from '@/assets/images/case-managed-it.jpg';
+import caseManagedWebsiteImg from '@/assets/images/case-managed-website.jpg';
 
 export interface CaseStudyItem {
   id: string;
@@ -43,7 +56,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Errors', value: 'Reduced' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: industryManufacturingImg,
   },
   {
     id: 'cs-2',
@@ -93,7 +106,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Handover', value: 'Automated' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: industryAviationImg,
   },
   {
     id: 'cs-4',
@@ -118,7 +131,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Scale', value: 'Growth-Ready' },
     ],
     featured: true,
-    imageUrl: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: industryEvFueltechImg,
   },
   {
     id: 'cs-5',
@@ -193,7 +206,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Resolution', value: 'Faster' },
     ],
     featured: false,
-    imageUrl: 'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: industryGovernmentImg,
   },
   {
     id: 'cs-8',
@@ -242,6 +255,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Visibility', value: 'Real-Time' },
     ],
     featured: false,
+    imageUrl: caseAuditManagementImg,
   },
   {
     id: 'cs-10',
@@ -266,6 +280,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Transparency', value: 'Complete' },
     ],
     featured: false,
+    imageUrl: caseGoldStakingImg,
   },
   {
     id: 'cs-11',
@@ -290,6 +305,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Access', value: 'Role-Based' },
     ],
     featured: false,
+    imageUrl: caseSixthItechImg,
   },
   {
     id: 'cs-12',
@@ -313,6 +329,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Tracking', value: 'Real-Time' },
       { label: 'Fulfilment', value: 'Streamlined' },
     ],
+    imageUrl: caseCuriohhImg,
     featured: false,
   },
   {
@@ -337,6 +354,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Delivery', value: 'Mobile-First' },
       { label: 'Content', value: 'Protected' },
     ],
+    imageUrl: caseDiyaLmsImg,
     featured: false,
   },
   {
@@ -362,6 +380,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Platforms', value: 'Web & Mobile' },
       { label: 'Insights', value: 'Data-Driven' },
     ],
+    imageUrl: caseBuddyMentorImg,
     featured: false,
   },
   {
@@ -386,6 +405,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'System', value: 'Integrated ATS' },
       { label: 'Workflow', value: 'Centralized' },
     ],
+    imageUrl: caseSwiftHireImg,
     featured: false,
   },
   {
@@ -410,6 +430,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Monitoring', value: 'Proactive' },
       { label: 'Operations', value: 'Scalable' },
     ],
+    imageUrl: caseManagedItImg,
     featured: false,
   },
   {
@@ -434,6 +455,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Updates', value: 'Faster Turnaround' },
       { label: 'Overhead', value: 'Reduced' },
     ],
+    imageUrl: caseManagedWebsiteImg,
     featured: false,
   },
 ];

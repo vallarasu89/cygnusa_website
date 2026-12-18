@@ -7,6 +7,7 @@ import { PageBanner } from '@/components/common/PageBanner';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Mail, Phone, Clock, ShieldCheck, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import contactHeroImg from '@/assets/images/featured-partnerships.jpg';
 
 export const Contact: React.FC = () => {
   return (
@@ -27,7 +28,7 @@ export const Contact: React.FC = () => {
         title="Connect with Our"
         highlight="Technical Team"
         description="Whether you are evaluating a Virtual CTO engagement, planning a cloud modernization sprint, or seeking audit-grade security compliance, our senior partners are ready to assist."
-        image="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80"
+        image={contactHeroImg}
         imageAlt="CYGNUSA Technical Leadership Consultation"
         primaryCta={{ label: 'Explore Services', href: '/services' }}
         secondaryCta={{ label: 'View Case Studies', href: '/case-studies' }}
