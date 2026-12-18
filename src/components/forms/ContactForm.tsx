@@ -314,7 +314,13 @@ export const ContactForm: React.FC = () => {
               ? `${attachment.name} (${Math.round(attachment.size / 1024)} KB)`
               : 'Attach RFP, architecture PDF, or spec (.pdf, .doc, .docx)'}
           </span>
-        )}
+          <input
+            type="file"
+            accept=".pdf,.doc,.docx"
+            className="hidden"
+            onChange={(e) => setAttachment(e.target.files?.[0] || null)}
+          />
+        </label>
       </div>
 
       {/* Message */}
