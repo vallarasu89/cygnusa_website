@@ -14,7 +14,6 @@ import {
   User,
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 

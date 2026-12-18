@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
+import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import careersHeroImg from '@/assets/images/careers-hero.jpg';
 import { fetchActiveJobOpenings, PublicJobOpening } from '@/lib/careersApi';
