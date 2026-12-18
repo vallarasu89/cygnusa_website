@@ -11,7 +11,6 @@ import {
   Loader2,
   Mail,
   PhoneCall,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';

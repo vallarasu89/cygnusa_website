@@ -8,7 +8,6 @@ import {
   Send,
   ThumbsDown,
   ThumbsUp,
-  User,
   X,
 } from 'lucide-react';
 import { CaRobotIcon, RobotMood } from './CaRobotIcon';
