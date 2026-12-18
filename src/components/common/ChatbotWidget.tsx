@@ -33,7 +33,7 @@ const API_BASE_URL =
 
 const SUGGESTED_PROMPTS = [
   'What services do you offer?',
-  'Tell me about your products.',
+  'What industries do you serve?',
   'What is IT as a Service?',
   'How can I contact CYGNUSA?',
 ];
