@@ -44,22 +44,22 @@ export const HeroSection: React.FC = () => {
         aria-hidden="true"
       >
         <img
-          src="/images/hero/enterprise-banner.webp"
+          src="/images/hero/hero-enterprise-rich.jpg"
           alt=""
-          className="w-full h-full object-cover object-[right_18%]"
+          className="w-full h-full object-cover object-right-bottom"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to right, transparent 15%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,1) 68%)',
+              'linear-gradient(to right, transparent 24%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,1) 70%)',
             maskImage:
-              'linear-gradient(to right, transparent 15%, rgba(0,0,0,0.45) 36%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,1) 68%)',
+              'linear-gradient(to right, transparent 24%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,1) 70%)',
           }}
           loading="eager"
           decoding="async"
         />
         {/* Reduced CYGNUSA sky-blue atmospheric overlay */}
         <div className="absolute inset-0 bg-gradient-to-tr from-cygnusa-sky/10 via-transparent to-transparent" />
-        {/* Light top & bottom edge blend */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#152C6B]/15 via-transparent via-25% to-cygnusa-cosmic/20" />
+        {/* Top navbar contrast & bottom edge blend */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A1E4A]/55 via-transparent via-30% to-cygnusa-cosmic/20" />
       </motion.div>
 
       <Container className="relative z-10">
@@ -146,7 +146,7 @@ export const HeroSection: React.FC = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/9] bg-cygnusa-cosmic-navy">
               <img
-                src="/images/hero/enterprise-banner.webp"
+                src="/images/hero/hero-enterprise-rich.jpg"
                 alt="CYGNUSA cloud, cybersecurity, and engineering team"
                 className="w-full h-full object-cover object-right"
                 loading="eager"

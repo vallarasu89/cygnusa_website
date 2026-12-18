@@ -108,12 +108,35 @@ export const CaseStudies: React.FC = () => {
                           : 'lg:order-2 lg:[clip-path:polygon(15%_0,100%_0,100%_100%,0_100%)]'
                       )}
                     >
-                      <img
-                        src={cs.imageUrl || DEFAULT_CASE_IMAGE}
-                        alt={cs.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      />
+                      {cs.id === 'cs-1' ? (
+                        <div className="w-full h-full min-h-[260px] p-4 sm:p-5 bg-gradient-to-br from-cygnusa-void to-slate-900 flex items-center justify-center gap-2.5">
+                          <img
+                            src="/images/case-studies/apac-dice-ui-1.png"
+                            alt={`${cs.title} UI 1`}
+                            loading="lazy"
+                            className="w-1/3 max-h-[260px] object-contain rounded-xl border border-white/15 shadow-lg group-hover:-translate-y-1 transition-transform duration-500"
+                          />
+                          <img
+                            src="/images/case-studies/apac-dice-ui-2.png"
+                            alt={`${cs.title} UI 2`}
+                            loading="lazy"
+                            className="w-1/3 max-h-[260px] object-contain rounded-xl border border-white/15 shadow-lg group-hover:translate-y-1 transition-transform duration-500"
+                          />
+                          <img
+                            src="/images/case-studies/apac-dice-ui-3.png"
+                            alt={`${cs.title} UI 3`}
+                            loading="lazy"
+                            className="w-1/3 max-h-[260px] object-contain rounded-xl border border-white/15 shadow-lg group-hover:-translate-y-1 transition-transform duration-500"
+                          />
+                        </div>
+                      ) : (
+                        <img
+                          src={cs.imageUrl || DEFAULT_CASE_IMAGE}
+                          alt={cs.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      )}
                     </div>
 
                     <div className={cn('lg:col-span-7 flex flex-col justify-between', isEven ? 'lg:order-2' : 'lg:order-1')}>
