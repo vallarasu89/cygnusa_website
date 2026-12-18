@@ -17,6 +17,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
+import iaasImg from '@/assets/images/Iinformation-technology.jpg';
+import vendorCostImg from '@/assets/images/service-detail-vendor-cost.jpg';
 
 const SOLUTIONS = [
   {
@@ -61,7 +63,7 @@ const SOLUTIONS = [
       'Elastic, enterprise-grade compute and bare-metal environments tailored for mission-critical workloads.',
     ctaHref: '/solutions',
     webinarLink: 'View Blueprint',
-    imageUrl: '/images/challenges/iaas.webp',
+    imageUrl: iaasImg,
   },
   {
     id: 'ai-analytics',
@@ -105,7 +107,7 @@ const SOLUTIONS = [
       'Transparent pricing & governance, fractional Virtual CTO engagements, and software license optimization.',
     ctaHref: '/services/virtual-cto',
     webinarLink: 'Explore Virtual CTO',
-    imageUrl: '/images/challenges/vendor-cost-optimization.webp',
+    imageUrl: vendorCostImg,
   },
 ] as const;
 

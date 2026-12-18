@@ -28,6 +28,8 @@ import { cn } from '@/lib/utils';
 import serviceDetailRoadmapImg from '@/assets/images/service-detail-roadmap.jpg';
 import serviceDetailVendorCostImg from '@/assets/images/service-detail-vendor-cost.jpg';
 import serviceDetailSecurityImg from '@/assets/images/service-detail-security.jpg';
+import serviceDetailCloudImg from '@/assets/images/multi-cloud-finops.jpg';
+import serviceDetailAdvisoryImg from '@/assets/images/virtual-cto-insight.jpg';
 
 interface ServiceVspConfig {
   heroKicker: string;
@@ -287,7 +289,11 @@ export const ServiceDetail: React.FC = () => {
           ? serviceDetailVendorCostImg
           : idx === 2
             ? serviceDetailSecurityImg
-            : service.heroImage,
+            : idx === 3
+              ? serviceDetailCloudImg
+              : idx === 4
+                ? serviceDetailAdvisoryImg
+                : service.heroImage,
   }));
 
   return (

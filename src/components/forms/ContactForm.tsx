@@ -110,14 +110,19 @@ export const ContactForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white border border-cygnusa-border rounded-xl p-6 sm:p-8 shadow-card space-y-5"
+      className="relative overflow-hidden bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-9 shadow-xl shadow-slate-900/5 space-y-6"
       noValidate
     >
-      <div className="border-b border-cygnusa-border/70 pb-4 mb-2 text-center">
-        <h3 className="text-xl font-bold font-heading text-cygnusa-void">
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cygnusa-sky via-cygnusa-cosmic to-cygnusa-sky" />
+
+      <div className="border-b border-slate-100 pb-5 mb-2 text-center">
+        <span className="inline-block px-3 py-1 rounded-full bg-cygnusa-sky/10 text-cygnusa-sky text-[10px] font-bold uppercase tracking-widest mb-2.5">
+          Executive Consultation
+        </span>
+        <h3 className="text-xl sm:text-2xl font-bold font-heading text-cygnusa-void tracking-tight">
           Schedule a Technology Consultation
         </h3>
-        <p className="text-xs sm:text-sm text-cygnusa-mist mt-1 font-sans">
+        <p className="text-xs sm:text-sm text-cygnusa-mist mt-1.5 font-sans max-w-md mx-auto">
           Tell us about your systems, goals, budget expectations, or upcoming project.
         </p>
       </div>
@@ -168,8 +173,8 @@ export const ContactForm: React.FC = () => {
             placeholder="e.g. John Doe"
             {...register('fullName')}
             aria-invalid={Boolean(errors.fullName)}
-            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
-              errors.fullName ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            className={`w-full px-4 py-3 text-sm bg-slate-50/70 border rounded-xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-cygnusa-sky/15 focus:border-cygnusa-sky transition-all ${
+              errors.fullName ? 'border-cygnusa-error' : 'border-slate-200'
             }`}
           />
           {errors.fullName && (
@@ -192,8 +197,8 @@ export const ContactForm: React.FC = () => {
             placeholder="e.g. john@company.com"
             {...register('email')}
             aria-invalid={Boolean(errors.email)}
-            className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
-              errors.email ? 'border-cygnusa-error' : 'border-cygnusa-border'
+            className={`w-full px-4 py-3 text-sm bg-slate-50/70 border rounded-xl focus:bg-white focus:outline-none focus:ring-4 focus:ring-cygnusa-sky/15 focus:border-cygnusa-sky transition-all ${
+              errors.email ? 'border-cygnusa-error' : 'border-slate-200'
             }`}
           />
           {errors.email && (
@@ -216,8 +221,12 @@ export const ContactForm: React.FC = () => {
           <input
             id="phone"
             type="tel"
+            inputMode="tel"
             placeholder="+91-98840 81174"
             {...register('phone')}
+            onInput={(e) => {
+              e.currentTarget.value = e.currentTarget.value.replace(/[^0-9+\-\s()]/g, '');
+            }}
             aria-invalid={Boolean(errors.phone)}
             className={`w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all ${
               errors.phone ? 'border-cygnusa-error' : 'border-cygnusa-border'
@@ -287,18 +296,14 @@ export const ContactForm: React.FC = () => {
           >
             Estimated Budget Range
           </label>
-          <select
+          <SearchableDropdown
             id="budgetRange"
-            {...register('budgetRange')}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-cygnusa-border rounded-[5px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/40 focus:border-cygnusa-sky transition-all text-cygnusa-void"
-          >
-            <option value="">Select budget range (optional)...</option>
-            {BUDGET_RANGES.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
+            value={watch('budgetRange') || ''}
+            onChange={(val: string) => setValue('budgetRange', val, { shouldValidate: true })}
+            options={BUDGET_RANGES.map((b) => ({ value: b, label: b }))}
+            placeholder="Select budget range (optional)..."
+            searchPlaceholder="Search budget range"
+          />
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { Container } from '@/components/layout/Container';
 import { ArrowRight, Cloud, Globe, Play, ShieldCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
+import homeHeroImg from '@/assets/images/home-hero.jpg';
 
 const TRUST_INDICATORS = [
   { icon: ShieldCheck, label: 'ISO 27001, 20000-1 & 9001 Certified' },
@@ -16,10 +17,10 @@ export const HeroSection: React.FC = () => {
   const { openEnquiry } = useEnquiryModal();
 
   return (
-    <section className="relative bg-cygnusa-cosmic text-white pt-28 pb-24 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32 overflow-hidden">
+    <section className="relative bg-cygnusa-cosmic text-white pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-20 lg:pb-14 overflow-hidden">
       {/* CYGNUSA Brand Base Gradient with Bright Sky Highlight */}
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#152C6B] via-cygnusa-cosmic to-cygnusa-sky/45 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-br from-[#091534] via-[#0F172A] to-[#0A1E4A]/90 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -44,7 +45,7 @@ export const HeroSection: React.FC = () => {
         aria-hidden="true"
       >
         <img
-          src="/images/hero/hero-enterprise-rich.jpg"
+          src={homeHeroImg}
           alt=""
           className="w-full h-full object-cover object-right-bottom"
           style={{
@@ -69,10 +70,10 @@ export const HeroSection: React.FC = () => {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-6 text-left"
+            className="lg:col-span-7 space-y-6 text-center lg:text-left"
           >
             {/* Eyebrow Heading */}
-            <div className="inline-flex items-center gap-3">
+            <div className="inline-flex items-center justify-center lg:justify-start gap-3">
               <span className="w-8 h-[2px] bg-cygnusa-sky rounded-full shrink-0" aria-hidden="true" />
               <span className="text-[11px] sm:text-xs font-semibold font-sans uppercase tracking-[0.2em] text-cygnusa-ether/90">
                 Enterprise Technology &amp; Cloud Infrastructure
@@ -105,7 +106,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="pt-3 flex flex-wrap items-center gap-5 sm:gap-6">
+            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6">
               <button
                 type="button"
                 onClick={() => openEnquiry({ source: 'Hero Banner CTA' })}
@@ -146,7 +147,7 @@ export const HeroSection: React.FC = () => {
           >
             <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/9] bg-cygnusa-cosmic-navy">
               <img
-                src="/images/hero/hero-enterprise-rich.jpg"
+                src={homeHeroImg}
                 alt="CYGNUSA cloud, cybersecurity, and engineering team"
                 className="w-full h-full object-cover object-right"
                 loading="eager"

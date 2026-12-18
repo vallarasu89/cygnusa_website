@@ -1,3 +1,16 @@
+import solCloudImg from '@/assets/images/multi-cloud-finops.jpg';
+import solCloudHeroImg from '@/assets/images/featured-cloud-neutrality.jpg';
+import solDigitalTransformImg from '@/assets/images/featured-commercial-velocity.jpg';
+import solDigitalTransformHeroImg from '@/assets/images/featured-unified-growth.jpg';
+import solAppModImg from '@/assets/images/featured-eliminate-tech-debt.jpg';
+import solAppModHeroImg from '@/assets/images/featured-engineered-performance.jpg';
+import solEnterpriseAppsImg from '@/assets/images/featured-ip-ownership.jpg';
+import solEnterpriseAppsHeroImg from '@/assets/images/featured-delivery-governance.jpg';
+import solItaasImg from '@/assets/images/featured-it-utility.jpg';
+import solItaasHeroImg from '@/assets/images/featured-scale-overhead.jpg';
+import solAiImg from '@/assets/images/featured-secure-ai.jpg';
+import solAiHeroImg from '@/assets/images/featured-ai-roi.jpg';
+
 export interface SolutionItem {
   id: string;
   slug: string;
@@ -22,8 +35,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Scalable multi-cloud architectures, automated provisioning, and disaster recovery blueprints engineered for high availability.',
     overview: 'We architect and govern resilient, elastic cloud infrastructures across AWS, Microsoft Azure, and private data centers. Our cloud solutions eliminate single points of failure, automate disaster recovery, and optimize infrastructure spend through continuous FinOps practices.',
     iconName: 'CloudCog',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solCloudImg,
+    heroImage: solCloudHeroImg,
     accentType: 'cyan', // Akasha Cyan: Cloud telemetry & data infrastructure
     statHighlight: { value: '99.9%', label: 'Uptime SLA' },
     challenges: [
@@ -45,8 +58,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'End-to-end modernization of core business processes, customer touchpoints, and operational data flows.',
     overview: 'Digital transformation is not about buying more software—it is about aligning technology with commercial velocity. We replace fragmented paper and spreadsheet workflows with cohesive web, mobile, and cloud platforms that give leadership real-time operational visibility.',
     iconName: 'RefreshCw',
-    imageUrl: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solDigitalTransformImg,
+    heroImage: solDigitalTransformHeroImg,
     accentType: 'sky', // Cygnusa Sky: Primary transformation identity
     statHighlight: { value: '3x', label: 'Feature Delivery Speed' },
     challenges: [
@@ -68,8 +81,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Deconstruct brittle legacy monoliths into cloud-native microservices, modern APIs, and containerized architectures.',
     overview: 'Accelerate feature delivery and eliminate technical debt. We refactor legacy applications into modular, cloud-native services using Docker, Kubernetes, and modern TypeScript frameworks without business disruption.',
     iconName: 'Layers',
-    imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solAppModImg,
+    heroImage: solAppModHeroImg,
     accentType: 'sky', // Cygnusa Sky: Primary architecture refactoring
     statHighlight: { value: '45%', label: 'Cloud Cost Reduction' },
     challenges: [
@@ -91,8 +104,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Custom and integrated ERP, CRM, inventory, and workforce management systems tailored to your unique workflows.',
     overview: 'When off-the-shelf software falls short of your specialized industry workflows, CYGNUSA designs and deploys custom enterprise applications that adapt to your exact business rules, supply chains, and compliance protocols.',
     iconName: 'Briefcase',
-    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solEnterpriseAppsImg,
+    heroImage: solEnterpriseAppsHeroImg,
     accentType: 'violet', // Crown Violet: Premium & enterprise systems, used sparingly
     statHighlight: { value: '100%', label: 'Traceability & Audit' },
     challenges: [
@@ -114,8 +127,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Predictable, subscription-based IT management combining helpdesk, hardware procurement, cloud, and security governance.',
     overview: 'Transform IT from a chaotic capital expense into an agile operational utility. With CYGNUSA ITaaS, SMBs get complete enterprise IT capabilities—from employee onboarding and hardware provisioning to 24/7 security and cloud maintenance—under one transparent monthly agreement.',
     iconName: 'Server',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solItaasImg,
+    heroImage: solItaasHeroImg,
     accentType: 'green', // Abundance Green on Ether White: SLA resolution and operational health
     statHighlight: { value: '<15m', label: 'Critical Response Time' },
     challenges: [
@@ -137,8 +150,8 @@ export const SOLUTIONS: SolutionItem[] = [
     shortDescription: 'Operationalize private AI models, automated ETL data pipelines, and workflow bots that eliminate administrative drag.',
     overview: 'Unlock enterprise intelligence without compromising data sovereignty. We build private, enterprise-grade AI assistants that query your internal document repositories, automate customer triage, and extract data from complex commercial documents in seconds.',
     iconName: 'Sparkles',
-    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80',
-    heroImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=80',
+    imageUrl: solAiImg,
+    heroImage: solAiHeroImg,
     accentType: 'cyan', // Akasha Cyan: Data vis, charts, infographic accents
     statHighlight: { value: '10x', label: 'Document Automation' },
     challenges: [

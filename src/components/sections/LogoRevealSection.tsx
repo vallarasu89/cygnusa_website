@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import defaultLogoBgImg from '@/assets/images/about-global-footprint.jpg';
 import {
   motion,
   useReducedMotion,
@@ -18,7 +19,7 @@ interface LogoRevealSectionProps {
 }
 
 export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
-  backgroundImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
+  backgroundImage = defaultLogoBgImg,
   logoMaskSvg = '/favicon.png',
   eyebrow = 'The CYGNUSA Promise',
   title = 'Innovating with Technology, Delivering with Strategy.',

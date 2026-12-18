@@ -2,18 +2,18 @@
 
 :root {
   /* Brand Colors */
-  --color-primary: #1E3A8A;
-  --color-secondary: #099EE2;
+  --color-primary: #0F2952;
+  --color-secondary: #00D1FF;
   --color-accent: #F59E0B;
 
   /* Text Colors */
-  --color-heading: #0F172A;
+  --color-heading: #0B1120;
   --color-body: #334155;
   --color-muted: #64748B;
 
   /* Background Colors */
   --color-background: #FFFFFF;
-  --color-surface: #F0F9FF;
+  --color-surface: #ECFEFF;
   --color-border: #E2E8F0;
 
   /* Font Family */

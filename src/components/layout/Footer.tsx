@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
                 href="https://www.linkedin.com/company/cygnusa-technologies"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:bg-cygnusa-sky hover:border-cygnusa-sky hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:text-white hover:shadow-lg hover:shadow-[#0A66C2]/30 hover:-translate-y-0.5 transition-all duration-200"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
                 href="https://www.instagram.com/cygnusatech"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:bg-cygnusa-sky hover:border-cygnusa-sky hover:text-white hover:-translate-y-0.5 transition-all duration-200"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center text-white/80 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:text-white hover:shadow-lg hover:shadow-pink-500/30 hover:-translate-y-0.5 transition-all duration-200"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />

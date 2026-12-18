@@ -1,21 +1,21 @@
 :root {
-  /* CYGNUSA Primary Brand Tokens (30% / Main Identity) */
-  --color-cygnusa-sky: #099EE2;
-  --color-cygnusa-sky-rgb: 9 158 226;
-  --color-cygnusa-sky-hover: #0784BE;
-  --color-cygnusa-sky-hover-rgb: 7 132 190;
-  --color-cosmic-deep: #1E3A8A;
-  --color-cosmic-deep-rgb: 30 58 138;
-  --color-cosmic-navy: #0A1E4A;
-  --color-cosmic-navy-rgb: 10 30 74;
-  --color-void-black: #0F172A;
-  --color-void-black-rgb: 15 23 42;
+  /* CYGNUSA Primary Brand Tokens (Deep Navy & Electric Cyan) */
+  --color-cygnusa-sky: #00D1FF;
+  --color-cygnusa-sky-rgb: 0 209 255;
+  --color-cygnusa-sky-hover: #00B4DB;
+  --color-cygnusa-sky-hover-rgb: 0 180 219;
+  --color-cosmic-deep: #0F2952;
+  --color-cosmic-deep-rgb: 15 41 82;
+  --color-cosmic-navy: #07132B;
+  --color-cosmic-navy-rgb: 7 19 43;
+  --color-void-black: #0B1120;
+  --color-void-black-rgb: 11 17 32;
 
   /* Secondary Neutrals & Surfaces (60% Neutral Canvas) */
-  --color-ether-white: #F0F9FF;
-  --color-ether-white-rgb: 240 249 255;
-  --color-ether-slate: #F8FAFC;
-  --color-ether-slate-rgb: 248 250 252;
+  --color-ether-white: #ECFEFF;
+  --color-ether-white-rgb: 236 254 255;
+  --color-ether-slate: #F1F5F9;
+  --color-ether-slate-rgb: 241 245 249;
   --color-surface-white: #FFFFFF;
   --color-surface-white-rgb: 255 255 255;
   --color-silver-mist: #475569;

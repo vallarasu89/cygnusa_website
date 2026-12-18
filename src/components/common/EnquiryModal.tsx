@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { SearchableDropdown } from '@/components/common/SearchableDropdown';
 import {
   AlertCircle,
   ArrowRight,
@@ -40,6 +41,7 @@ export const EnquiryModal: React.FC = () => {
     handleSubmit,
     reset,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
@@ -113,7 +115,7 @@ export const EnquiryModal: React.FC = () => {
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[100] flex items-start justify-center p-4 sm:pt-10 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="enquiry-modal-title"
@@ -129,29 +131,30 @@ export const EnquiryModal: React.FC = () => {
             aria-hidden="true"
           />
 
-          {/* Modal Card */}
+          {/* Top-Right Roll-Out Panel */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-xl rounded-3xl bg-white border border-cygnusa-border shadow-2xl overflow-hidden my-auto"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85, x: 80, y: -80, rotate: 1.5 }}
+            animate={{ opacity: 1, scale: 1, x: 0, y: 0, rotate: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.88, x: 60, y: -60, rotate: 1 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: 'top right' }}
+            className="relative z-10 w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-cygnusa-void"
           >
             {/* Header Strip */}
-            <div className="relative bg-gradient-to-r from-cygnusa-cosmic-navy via-cygnusa-cosmic to-[#152C6B] px-6 sm:px-8 py-6 text-white">
+            <div className="relative bg-cygnusa-void px-6 sm:px-8 py-6 text-white border-b-2 border-cygnusa-sky/40">
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-cygnusa-sky font-heading">
-                    <Sparkles className="w-3.5 h-3.5 text-cygnusa-gold" />
+                <div className="space-y-2">
+                  {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cygnusa-sky/15 border border-cygnusa-sky/30 text-[10px] font-bold uppercase tracking-[0.16em] text-cygnusa-sky font-heading">
+                    <Sparkles className="w-3 h-3 text-cygnusa-sky" />
                     <span>Quick Enterprise Enquiry</span>
-                  </div>
+                  </div> */}
                   <h2
                     id="enquiry-modal-title"
-                    className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug"
+                    className="text-xl sm:text-2xl font-bold font-heading text-white leading-snug tracking-tight"
                   >
                     Connect with CYGNUSA Leadership
                   </h2>
-                  <p className="text-xs text-cygnusa-ether/80 font-sans">
+                  <p className="text-xs sm:text-sm text-slate-300 font-sans">
                     Share your requirements below and our senior advisory team will respond promptly.
                   </p>
                 </div>
@@ -160,7 +163,7 @@ export const EnquiryModal: React.FC = () => {
                   type="button"
                   onClick={closeEnquiry}
                   aria-label="Close enquiry popup"
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-cygnusa-sky/20 border border-white/10 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -168,7 +171,7 @@ export const EnquiryModal: React.FC = () => {
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto">
+            <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto bg-slate-50/70">
               {submissionResult?.status === 'submitted' ? (
                 <div className="py-6 text-center space-y-5">
                   <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
@@ -267,8 +270,12 @@ export const EnquiryModal: React.FC = () => {
                       </label>
                       <input
                         type="tel"
+                        inputMode="tel"
                         placeholder="+91 98840 81174"
                         {...register('phone')}
+                        onInput={(e) => {
+                          e.currentTarget.value = e.currentTarget.value.replace(/[^0-9+\-\s()]/g, '');
+                        }}
                         className="w-full rounded-xl border border-cygnusa-border bg-white px-3.5 py-2.5 text-sm text-cygnusa-void placeholder:text-slate-400 focus:border-cygnusa-sky focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/20"
                       />
                       {errors.phone && (
@@ -296,20 +303,18 @@ export const EnquiryModal: React.FC = () => {
                     <label className="block text-xs font-semibold text-cygnusa-void mb-1.5">
                       Service or Product of Interest <span className="text-rose-500">*</span>
                     </label>
-                    <select
-                      {...register('service')}
-                      className="w-full rounded-xl border border-cygnusa-border bg-white px-3.5 py-2.5 text-sm text-cygnusa-void focus:border-cygnusa-sky focus:outline-none focus:ring-2 focus:ring-cygnusa-sky/20"
-                    >
-                      <option value="">Select a service or product...</option>
-                      {topic && !topicOptions.includes(topic) && (
-                        <option value={topic}>{topic}</option>
-                      )}
-                      {topicOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <SearchableDropdown
+                      id="enquiry-service"
+                      value={watch('service') || ''}
+                      onChange={(val: string) => setValue('service', val, { shouldValidate: true })}
+                      options={[
+                        ...(topic && !topicOptions.includes(topic) ? [{ value: topic, label: topic }] : []),
+                        ...topicOptions.map((opt) => ({ value: opt, label: opt })),
+                      ]}
+                      placeholder="Select a service or product..."
+                      searchPlaceholder="Search service or product"
+                      error={Boolean(errors.service)}
+                    />
                     {errors.service && (
                       <p className="mt-1 text-[11px] text-rose-600">{errors.service.message}</p>
                     )}
