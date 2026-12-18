@@ -8,7 +8,7 @@ interface SEOProps {
   canonical?: string;
   ogImage?: string;
   ogType?: string;
-  structuredData?: object;
+  structuredData?: object | object[];
 }
 
 export const SEO: React.FC<SEOProps> = ({
@@ -34,6 +34,8 @@ export const SEO: React.FC<SEOProps> = ({
       <title>{metaTitle}</title>
       <meta name="description" content={metaDescription} />
       <link rel="canonical" href={metaCanonical} />
+      <link rel="alternate" hrefLang="en" href={metaCanonical} />
+      <link rel="alternate" hrefLang="x-default" href={metaCanonical} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />

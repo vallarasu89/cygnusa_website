@@ -191,16 +191,12 @@ export const TrustSection: React.FC = () => {
                 {/* Inner Hexagon: Bottom Dark Navy to Top White Gradient */}
                 <div
                   style={{ clipPath: HEX_CLIP }}
-                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/85 to-white flex flex-col items-center justify-center p-6 overflow-hidden"
+                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-white flex flex-col items-center justify-center p-6 overflow-hidden"
                 >
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#04091A] via-cygnusa-cosmic/80 to-cygnusa-ether opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    aria-hidden="true"
-                  />
                   <img
                     src="/logos/cygnusa-emblem.png"
                     alt="CYGNUSA Technologies"
-                    className="relative z-10 w-28 h-28 xl:w-32 xl:h-32 object-contain drop-shadow-md select-none"
+                    className="relative z-10 w-28 h-28 xl:w-32 xl:h-32 object-contain drop-shadow-sm select-none"
                   />
                 </div>
               </div>
@@ -236,7 +232,7 @@ export const TrustSection: React.FC = () => {
             <div className="flex justify-center py-2">
               <div
                 style={{ clipPath: HEX_CLIP }}
-                className="w-36 h-40 bg-gradient-to-t from-cygnusa-void via-cygnusa-cosmic-navy/85 to-white flex items-center justify-center p-4 shadow-xl"
+                className="w-36 h-40 bg-white flex items-center justify-center p-4 shadow-xl border border-cygnusa-border"
               >
                 <img
                   src="/logos/cygnusa-emblem.png"

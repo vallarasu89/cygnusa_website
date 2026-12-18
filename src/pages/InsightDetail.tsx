@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
+import { getArticleSchema } from '@/seo/schema';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
@@ -85,6 +86,13 @@ export const InsightDetail: React.FC = () => {
         title={`${article.title} | CYGNUSA Insights`}
         description={article.excerpt}
         canonical={`https://www.cygnusa.in/insights/${article.slug}`}
+        ogType="article"
+        structuredData={getArticleSchema({
+          title: article.title,
+          description: article.excerpt,
+          url: `https://www.cygnusa.in/insights/${article.slug}`,
+          image: article.imageUrl || undefined,
+        })}
       />
 
       <Breadcrumbs

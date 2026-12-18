@@ -11,6 +11,23 @@ import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { cn } from '@/lib/utils';
+import accessCxLogo from '@/assets/Trustee Logos/Picture10.jpg';
+import tlcxLogo from '@/assets/Trustee Logos/tlcx-logo-fullcolor-1536x451.png';
+import holidaySeasonzLogo from '@/assets/Trustee Logos/Picture3.png';
+import ognitronLogo from '@/assets/Trustee Logos/Picture22.png';
+import agsLogo from '@/assets/Trustee Logos/Picture21.png';
+import yycLogo from '@/assets/Trustee Logos/Picture14.jpg';
+import diyaLogo from '@/assets/Trustee Logos/Picture8.png';
+
+const MANAGED_CLIENT_LOGOS = [
+  { name: 'AccessCX', src: accessCxLogo },
+  { name: 'TLCx', src: tlcxLogo },
+  { name: 'Holiday Seasonz', src: holidaySeasonzLogo },
+  { name: 'Ognitron', src: ognitronLogo },
+  { name: 'AGS Health', src: agsLogo },
+  { name: 'YYC Accounting', src: yycLogo },
+  { name: 'Diya Academy', src: diyaLogo },
+];
 import caseStudiesHeroImg from '@/assets/images/case-studies-hero.jpg';
 
 const DEFAULT_CASE_IMAGE = caseStudiesHeroImg;
@@ -97,23 +114,19 @@ export const CaseStudies: React.FC = () => {
                   <article
                     id={cs.slug}
                     className={cn(
-                      'group relative rounded-3xl border border-cygnusa-border/70 p-6 sm:p-10 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center',
-                      isEven ? 'bg-slate-50/80' : 'bg-white shadow-subtle'
+                      'group relative rounded-3xl p-8 sm:p-12 lg:p-14 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center',
+                      isEven ? 'bg-slate-50/80' : 'bg-white'
                     )}
                   >
 
                     <div
                       className={cn(
-                        'lg:col-span-5 min-h-[220px] lg:min-h-full bg-cygnusa-void overflow-hidden',
-                        isEven ? 'lg:order-1' : 'lg:order-2',
-                        cs.id !== 'cs-1' &&
-                          (isEven
-                            ? 'lg:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)]'
-                            : 'lg:[clip-path:polygon(15%_0,100%_0,100%_100%,0_100%)]')
+                        'lg:col-span-5 min-h-[240px] lg:min-h-full overflow-hidden rounded-2xl shadow-lg',
+                        isEven ? 'lg:order-1' : 'lg:order-2'
                       )}
                     >
                       {cs.id === 'cs-1' ? (
-                        <div className="relative w-full h-full min-h-[320px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
                           {/* Floating Status Pill */}
                           <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -155,6 +168,631 @@ export const CaseStudies: React.FC = () => {
                               alt={`${cs.title} Mobile 2`}
                               loading="lazy"
                               className="w-full h-[145px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.slug === 'performance-management-system' ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          {/* Ambient Glow */}
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(9,158,226,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>KRA &amp; KPI Portal</span>
+                          </div>
+
+                          {/* Back Browser Window: KRA & KPI Dashboard */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                pms.watertec.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/pms-ui-2.png"
+                              alt={`${cs.title} KRA & KPI Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Login Card */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[46%] max-w-[185px] rounded-xl border border-slate-200 bg-white shadow-[0_20px_40px_-10px_rgba(10,30,74,0.25)] overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/pms-ui-1.jpg"
+                              alt={`${cs.title} Login Portal`}
+                              loading="lazy"
+                              className="w-full h-[112px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Gold Staking') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                            <span>Gold Stake · Bullion Portal</span>
+                          </div>
+
+                          {/* Center Browser Window: Dashboard */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                portal.goldstake.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/gold-stake-1.jpg"
+                              alt={`${cs.title} Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Purchaser List (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/gold-stake-2.png"
+                              alt={`${cs.title} Purchaser List`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Preview Modal (Top Right) */}
+                          <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/gold-stake-3.jpg"
+                              alt={`${cs.title} Preview`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Sign In (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/gold-stake-4.jpg"
+                              alt={`${cs.title} Sign In`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Career Mentoring') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(9,158,226,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-cygnusa-sky animate-pulse" />
+                            <span>Buddy Mentor · Web &amp; Mobile LMS</span>
+                          </div>
+
+                          {/* Center Browser Window: Course Player */}
+                          <div className="relative w-[84%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.02] transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                lms.buddymentor.ai
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/buddy-mentor-1.jpg"
+                              alt={`${cs.title} Course Player`}
+                              loading="lazy"
+                              className="w-full h-[210px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Enrollments Web Card (Top Right) */}
+                          <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/buddy-mentor-3.jpg"
+                              alt={`${cs.title} Enrollments`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Left (Course Streams) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/buddy-mentor-7.jpg"
+                              alt={`${cs.title} Mobile Streams`}
+                              loading="lazy"
+                              className="w-full h-[135px] object-cover object-top"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Right (Certificate) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/buddy-mentor-4.jpg"
+                              alt={`${cs.title} Mobile Certificate`}
+                              loading="lazy"
+                              className="w-full h-[135px] object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Managed IT Services') || cs.title.includes('Managed Website Services') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-6 bg-slate-50/80 bg-enterprise-dots flex flex-col items-center justify-center gap-4 overflow-hidden">
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-cygnusa-sky animate-pulse" />
+                            <span>Enterprise Clients Served</span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3 w-full max-w-[340px]">
+                            {MANAGED_CLIENT_LOGOS.map((logo) => (
+                              <div
+                                key={logo.name}
+                                className="h-20 rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                              >
+                                <img
+                                  src={logo.src}
+                                  alt={logo.name}
+                                  loading="lazy"
+                                  className="max-h-11 w-auto object-contain"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : cs.title.includes('EV Fleet Management') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+                            <span>GoZap · EV Fleet &amp; Swap</span>
+                          </div>
+
+                          {/* Center Browser Window: Admin Dashboard */}
+                          <div className="relative w-[84%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.02] transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                admin.gozap.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/ev-fleet-5.jpg"
+                              alt={`${cs.title} Admin Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[200px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Left (Home / QR Scan) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ev-fleet-1.png"
+                              alt={`${cs.title} Mobile Home`}
+                              loading="lazy"
+                              className="w-full h-[140px] object-cover object-top"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Top Right (Map / Stations) */}
+                          <div className="absolute top-3 right-3 z-20 w-[22%] max-w-[85px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ev-fleet-2.png"
+                              alt={`${cs.title} Stations Map`}
+                              loading="lazy"
+                              className="w-full h-[130px] object-cover object-top"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Bottom Right (Swap Battery) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ev-fleet-4.png"
+                              alt={`${cs.title} Battery Swap`}
+                              loading="lazy"
+                              className="w-full h-[140px] object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Loyalty Enrollment') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
+                            <span>GSR · Airport Loyalty Portal</span>
+                          </div>
+
+                          {/* Center Browser Window: Enrollment Dashboard */}
+                          <div className="relative w-[84%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.02] transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                portal.gsrenrollment.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/loyalty-2.png"
+                              alt={`${cs.title} Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[200px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Left (Boarding Pass Scan) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/loyalty-4.png"
+                              alt={`${cs.title} Boarding Pass Scan`}
+                              loading="lazy"
+                              className="w-full h-[140px] object-cover object-top"
+                            />
+                          </div>
+
+                          {/* Floating Web Login (Top Right) */}
+                          <div className="absolute top-3 right-3 z-20 w-[36%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/loyalty-1.jpg"
+                              alt={`${cs.title} Web Portal`}
+                              loading="lazy"
+                              className="w-full h-[88px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Phone Bottom Right (Vistara Enrollment) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/loyalty-3.png"
+                              alt={`${cs.title} Mobile Enrollment`}
+                              loading="lazy"
+                              className="w-full h-[140px] object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Communication & Collaboration') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
+                            <span>ProMailNet · pmnChat</span>
+                          </div>
+
+                          {/* Fanned 4-Phone Collage */}
+                          <div className="relative flex items-center justify-center gap-2.5 pt-4">
+                            <div className="w-[92px] sm:w-[100px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/comm-3.jpg"
+                                alt={`${cs.title} Biometric`}
+                                loading="lazy"
+                                className="w-full h-[185px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="relative z-20 w-[104px] sm:w-[114px] rounded-[20px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/comm-2.jpg"
+                                alt={`${cs.title} Dashboard`}
+                                loading="lazy"
+                                className="w-full h-[210px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="relative z-10 w-[96px] sm:w-[104px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/comm-1.png"
+                                alt={`${cs.title} Group Call`}
+                                loading="lazy"
+                                className="w-full h-[195px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="hidden sm:block w-[92px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/comm-4.jpg"
+                                alt={`${cs.title} Video Call`}
+                                loading="lazy"
+                                className="w-full h-[185px] object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ) : cs.title.includes('HR Compliance Operations') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.1)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span>ENcomplianceHR · PF Portal</span>
+                          </div>
+
+                          {/* Center Browser Window: Dashboard */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                portal.encompliancehr.com
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/epf-1.png"
+                              alt={`${cs.title} Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Status & Archival Card (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[42%] max-w-[165px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/epf-2.png"
+                              alt={`${cs.title} Status & Archival`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating User Admin Card (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[42%] max-w-[165px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/epf-3.png"
+                              alt={`${cs.title} User Administration`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Passenger Feedback') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+                            <span>AAI · Chennai Airport QR</span>
+                          </div>
+
+                          {/* Fanned 4-Phone Collage */}
+                          <div className="relative flex items-center justify-center gap-2.5 pt-4">
+                            <div className="w-[92px] sm:w-[100px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/airport-feedback-4.png"
+                                alt={`${cs.title} Rating`}
+                                loading="lazy"
+                                className="w-full h-[185px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="relative z-20 w-[104px] sm:w-[114px] rounded-[20px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/airport-feedback-1.png"
+                                alt={`${cs.title} Improvement Areas`}
+                                loading="lazy"
+                                className="w-full h-[210px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="relative z-10 w-[96px] sm:w-[104px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/airport-feedback-2.png"
+                                alt={`${cs.title} Contact Info`}
+                                loading="lazy"
+                                className="w-full h-[195px] object-cover object-top"
+                              />
+                            </div>
+                            <div className="hidden sm:block w-[92px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/airport-feedback-3.png"
+                                alt={`${cs.title} Thank You`}
+                                loading="lazy"
+                                className="w-full h-[185px] object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ) : cs.title.includes('SOP Management System') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                            <span>SOP Audit · Retail Outlets</span>
+                          </div>
+
+                          {/* Center Browser Window: Consolidated Report */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                sop.cygnusa.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/sop-2.jpg"
+                              alt={`${cs.title} Consolidated Report`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Mobile Audits Card (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/sop-1.jpg"
+                              alt={`${cs.title} Mobile Audits`}
+                              loading="lazy"
+                              className="w-full h-[105px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Checklists & Reports Card (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/sop-3.jpg"
+                              alt={`${cs.title} Checklists & Reports`}
+                              loading="lazy"
+                              className="w-full h-[105px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Medical Exam Preparation') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                            <span>Diya Academy · Medical LMS</span>
+                          </div>
+
+                          {/* Center Browser Window: Academy Dashboard */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                portal.diyaacademy.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/diya-lms-4.jpg"
+                              alt={`${cs.title} Academy Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Subjects Card (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-3.jpg"
+                              alt={`${cs.title} Subjects`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Purchases Card (Top Right) */}
+                          <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-2.jpg"
+                              alt={`${cs.title} Purchases`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating App Version Control (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-1.jpg"
+                              alt={`${cs.title} App Version`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('Medical Exam Preparation') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                            <span>Diya Academy · Medical LMS</span>
+                          </div>
+
+                          {/* Center Browser Window: Academy Dashboard */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                admin.diyaacademy.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/diya-lms-4.jpg"
+                              alt={`${cs.title} Academy Dashboard`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Subjects Card (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-3.jpg"
+                              alt={`${cs.title} Subjects`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating App Version Control (Top Right) */}
+                          <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-1.jpg"
+                              alt={`${cs.title} App Version Control`}
+                              loading="lazy"
+                              className="w-full h-[90px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Purchases Card (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/diya-lms-2.jpg"
+                              alt={`${cs.title} Purchases`}
+                              loading="lazy"
+                              className="w-full h-[95px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
+                      ) : cs.title.includes('E-Commerce') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                            <span>E-Commerce · Storefront &amp; Admin</span>
+                          </div>
+
+                          {/* Center Browser Window */}
+                          <div className="relative w-[90%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                store.cygnusa.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/ecommerce-ui-1.jpg"
+                              alt={`${cs.title} Storefront`}
+                              loading="lazy"
+                              className="w-full h-[230px] object-contain bg-white"
                             />
                           </div>
                         </div>

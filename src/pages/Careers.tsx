@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SEO } from '@/seo/SEO';
+import { getJobPostingSchema } from '@/seo/schema';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Button } from '@/components/common/Button';
@@ -141,6 +142,18 @@ export const Careers: React.FC = () => {
         title="Careers | CYGNUSA Technologies"
         description="Join the team building what's next at CYGNUSA Technologies."
         canonical="https://www.cygnusa.in/careers"
+        structuredData={
+          jobs.length > 0
+            ? jobs.map((job) =>
+                getJobPostingSchema({
+                  title: job.title,
+                  description: job.summary,
+                  location: job.location,
+                  employmentType: job.employmentType,
+                })
+              )
+            : undefined
+        }
       />
 
       <Breadcrumbs items={[{ label: 'Careers' }]} />

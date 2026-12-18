@@ -55,7 +55,7 @@ export const Products: React.FC = () => {
       <SEO
         title="Products"
         description="Explore CYGNUSA Technologies proprietary enterprise products including Flipintro and WorkForce."
-        canonical="/products"
+        canonical="https://www.cygnusa.in/products"
       />
 
       <Breadcrumbs items={[{ label: 'Products' }]} />
