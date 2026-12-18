@@ -1,7 +1,7 @@
 import { INSIGHTS, InsightItem, InsightKeyAreaItem } from '@/data/insights';
 import { MegaMenuCategory, NAVIGATION_DATA } from '@/data/navigation';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:3000/api/v1';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '';
 const API_ORIGIN = API_BASE.replace(/\/api\/v\d+\/?$/, '');
 
 export interface ApiInsightCategory {

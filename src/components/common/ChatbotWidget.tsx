@@ -30,8 +30,7 @@ interface ChatMessage {
 }
 
 const API_BASE_URL =
-  (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL ||
-  'http://localhost:3000/api/v1';
+  (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL || '';
 
 const SUGGESTED_PROMPTS = [
   'What services do you offer?',
