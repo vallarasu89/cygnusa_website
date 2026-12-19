@@ -188,10 +188,10 @@ export const TrustSection: React.FC = () => {
                   className="absolute w-[170%] h-[170%]"
                 />
 
-                {/* Inner Hexagon: Bottom Dark Navy to Top White Gradient */}
+                {/* Inner Hexagon: Sky-Blue to White Gradient matching CA Logo */}
                 <div
                   style={{ clipPath: HEX_CLIP }}
-                  className="relative z-10 w-[calc(100%-6px)] h-[calc(100%-6px)] bg-white flex flex-col items-center justify-center p-6 overflow-hidden"
+                  className="relative z-10 w-[calc(100%-3px)] h-[calc(100%-3px)] bg-gradient-to-b from-[#BAE6FD] via-[#E0F2FE] to-white flex flex-col items-center justify-center p-6 overflow-hidden"
                 >
                   <img
                     src="/logos/cygnusa-emblem.png"
@@ -232,13 +232,28 @@ export const TrustSection: React.FC = () => {
             <div className="flex justify-center py-2">
               <div
                 style={{ clipPath: HEX_CLIP }}
-                className="w-36 h-40 bg-white flex items-center justify-center p-4 shadow-xl border border-cygnusa-border"
+                className="relative w-36 h-40 overflow-hidden flex items-center justify-center drop-shadow-xl"
               >
-                <img
-                  src="/logos/cygnusa-emblem.png"
-                  alt="CYGNUSA Technologies"
-                  className="w-20 h-20 object-contain select-none"
+                <motion.div
+                  aria-hidden="true"
+                  animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, #0EA5E9, #1E3A8A, #F59E0B, #06B6D4, #0EA5E9)',
+                  }}
+                  className="absolute w-[170%] h-[170%]"
                 />
+                <div
+                  style={{ clipPath: HEX_CLIP }}
+                  className="relative z-10 w-[calc(100%-3px)] h-[calc(100%-3px)] bg-gradient-to-b from-[#BAE6FD] via-[#E0F2FE] to-white flex items-center justify-center p-4"
+                >
+                  <img
+                    src="/logos/cygnusa-emblem.png"
+                    alt="CYGNUSA Technologies"
+                    className="w-20 h-20 object-contain select-none"
+                  />
+                </div>
               </div>
             </div>
 

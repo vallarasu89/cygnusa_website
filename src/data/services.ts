@@ -1,4 +1,11 @@
 import serviceVirtualCtoImg from '@/assets/images/service-virtual-cto.jpg';
+import serviceManagedItCloudImg from '@/assets/images/service-managed-it-cloud.jpg';
+import serviceSecurityComplianceImg from '@/assets/images/service-detail-security.jpg';
+import serviceSoftwareEngineeringImg from '@/assets/images/featured-engineered-performance.jpg';
+import serviceAiIntegrationImg from '@/assets/images/featured-secure-ai.jpg';
+import serviceStaffAugmentationImg from '@/assets/images/featured-engineering-talent.jpg';
+import serviceOdcImg from '@/assets/images/about-global-footprint.jpg';
+import serviceSoftwareResellerImg from '@/assets/images/software-hardware-channels.jpg';
 
 export interface ServiceItem {
   id: string;
@@ -72,7 +79,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Zero-Downtime Multi-Cloud Operations & Unified Infrastructure.',
     heroSummary: 'Deliver 99.9% uptime and bulletproof reliability with proactive 24/7 monitoring, cloud cost optimization, unified network administration, and automated disaster recovery.',
     iconName: 'Cloud',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceManagedItCloudImg,
     heroImage: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
     accentType: 'cyan', // Akasha Cyan: Data vis, telemetry, infographics
@@ -113,7 +120,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Defense-in-Depth Cybersecurity & Audit-Grade Governance.',
     heroSummary: 'Protect your enterprise from ransomware, data breaches, and regulatory liabilities with continuous vulnerability assessments, endpoint protection, and certified compliance roadmaps.',
     iconName: 'ShieldCheck',
-    imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceSecurityComplianceImg,
     heroImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1000&q=80',
     accentType: 'green', // Abundance Green on Ether White: Verified security & compliance success states
@@ -154,7 +161,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Modern, Scalable Enterprise Software & Web Applications.',
     heroSummary: 'We architect, engineer, and deploy high-performance custom software, cloud-native web platforms, and mobile apps built with clean code and robust architectural standards.',
     iconName: 'Code',
-    imageUrl: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceSoftwareEngineeringImg,
     heroImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
     accentType: 'sky', // Cygnusa Sky: Primary engineering identity
@@ -195,7 +202,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Pragmatic AI & Intelligent Automation for Business Operations.',
     heroSummary: 'Move beyond AI hype. We build and integrate secure, private AI agents, automated workflow pipelines, and predictive analytics that reduce operational overhead.',
     iconName: 'Cpu',
-    imageUrl: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceAiIntegrationImg,
     heroImage: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
     accentType: 'cyan', // Akasha Cyan: Data vis, neural diagrams, infographics
@@ -236,7 +243,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Vetted Senior Tech Talent. Seamless Agile Integration.',
     heroSummary: 'Rapidly scale your development capacity with pre-vetted senior software engineers, DevOps experts, and QA specialists who work directly within your team.',
     iconName: 'Users',
-    imageUrl: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceStaffAugmentationImg,
     heroImage: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
     accentType: 'sky', // Cygnusa Sky: Primary talent identity
@@ -277,7 +284,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Your Dedicated Offshore Engineering & Innovation Hub.',
     heroSummary: 'We build, staff, and manage high-performing dedicated engineering centers in Chennai and Guwahati, giving global tech firms 100% intellectual property control with up to 60% operational cost savings.',
     iconName: 'Building2',
-    imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceOdcImg,
     heroImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1000&q=80',
     accentType: 'sky', // Cygnusa Sky: Primary global delivery identity
@@ -318,7 +325,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Software Licensing Made Simple. Compliant. Optimized.',
     heroSummary: 'Streamline your software procurement with CYGNUSA. As an authorized reseller for Microsoft, Google, Sophos, Microsoft Azure, Adobe, Zoho, and AWS, we deliver license optimization, renewal & compliance management, and consolidated billing.',
     iconName: 'ShoppingBag',
-    imageUrl: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceSoftwareResellerImg,
     heroImage: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
     accentType: 'gold',
@@ -360,7 +367,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Right Hardware. Right Performance. Right Cost.',
     heroSummary: 'For Enterprise, SMBs, and Government sectors. CYGNUSA delivers enterprise-grade hardware sourcing—pre-configured, deployment-ready, and integrated with our 24/7 MSP support.',
     iconName: 'Server',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: serviceSoftwareResellerImg,
     heroImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80',
     diagramUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
     accentType: 'gold',

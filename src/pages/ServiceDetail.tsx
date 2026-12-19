@@ -444,7 +444,7 @@ export const ServiceDetail: React.FC = () => {
                   <img
                     src={platformTabs[activeTab].image}
                     alt={platformTabs[activeTab].fullTitle}
-                    className="w-full h-full object-cover opacity-85 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top opacity-85 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void via-cygnusa-void/40 to-transparent" />
                   <span className="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-cygnusa-gold text-cygnusa-void text-[11px] font-bold uppercase tracking-wider font-heading">
@@ -666,7 +666,7 @@ export const ServiceDetail: React.FC = () => {
                 <Reveal
                   key={idx}
                   delay={idx * 0.08}
-                  className="bg-cygnusa-cosmic/40 border border-cygnusa-cosmic/80 rounded-2xl p-6 space-y-2 hover:-translate-y-1 transition-transform duration-300"
+                  className="relative overflow-hidden bg-gradient-to-br from-cygnusa-cosmic/60 to-cygnusa-void/80 border border-white/10 border-t-2 border-t-cygnusa-sky rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-lg hover:border-cygnusa-sky/50 hover:-translate-y-1 transition-all duration-300"
                 >
                   <span className="block text-3xl sm:text-4xl font-bold font-heading text-cygnusa-gold">
                     {stat.value}

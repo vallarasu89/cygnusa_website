@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { INSIGHTS, InsightItem } from '@/data/insights';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
 import { fetchDynamicInsightBySlug, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import {
   Clock,
@@ -121,7 +122,7 @@ export const InsightDetail: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="rounded-2xl overflow-hidden border border-cygnusa-border shadow-card aspect-[16/10] bg-cygnusa-ether">
                 <img
-                  src={heroImage}
+                  src={article.slug === 'why-growing-smbs-need-virtual-cto-2026' ? virtualCtoInsightImg : heroImage}
                   alt={article.title}
                   className="w-full h-full object-cover"
                   loading="eager"
