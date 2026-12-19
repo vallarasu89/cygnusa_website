@@ -307,22 +307,22 @@ export const CaseStudies: React.FC = () => {
                           </div>
 
                           {/* Floating Mobile Phone Left (Course Streams) */}
-                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                          <div className="absolute bottom-3 left-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/buddy-mentor-7.jpg"
                               alt={`${cs.title} Mobile Streams`}
                               loading="lazy"
-                              className="w-full h-[135px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
 
                           {/* Floating Mobile Phone Right (Certificate) */}
-                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
+                          <div className="absolute bottom-3 right-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/buddy-mentor-4.jpg"
                               alt={`${cs.title} Mobile Certificate`}
                               loading="lazy"
-                              className="w-full h-[135px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
                         </div>
@@ -377,17 +377,17 @@ export const CaseStudies: React.FC = () => {
                           </div>
 
                           {/* Floating Mobile Phone Left (Home / QR Scan) */}
-                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                          <div className="absolute bottom-3 left-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/ev-fleet-1.png"
                               alt={`${cs.title} Mobile Home`}
                               loading="lazy"
-                              className="w-full h-[140px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
 
                           {/* Floating Mobile Phone Top Right (Map / Stations) */}
-                          <div className="absolute top-3 right-3 z-20 w-[22%] max-w-[85px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-2 transition-all duration-500">
+                          <div className="absolute top-3 right-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/ev-fleet-2.png"
                               alt={`${cs.title} Stations Map`}
@@ -397,12 +397,12 @@ export const CaseStudies: React.FC = () => {
                           </div>
 
                           {/* Floating Mobile Phone Bottom Right (Swap Battery) */}
-                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                          <div className="absolute bottom-3 right-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
                               src="/images/case-studies/ev-fleet-4.png"
                               alt={`${cs.title} Battery Swap`}
                               loading="lazy"
-                              className="w-full h-[140px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
                         </div>
@@ -435,12 +435,12 @@ export const CaseStudies: React.FC = () => {
                           </div>
 
                           {/* Floating Mobile Phone Left (Boarding Pass Scan) */}
-                          <div className="absolute bottom-3 left-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
+                          <div className="absolute bottom-3 left-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/loyalty-4.png"
                               alt={`${cs.title} Boarding Pass Scan`}
                               loading="lazy"
-                              className="w-full h-[140px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
 
@@ -455,12 +455,12 @@ export const CaseStudies: React.FC = () => {
                           </div>
 
                           {/* Floating Mobile Phone Bottom Right (Vistara Enrollment) */}
-                          <div className="absolute bottom-3 right-3 z-20 w-[23%] max-w-[90px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
+                          <div className="absolute bottom-3 right-3 z-20 w-[20%] max-w-[82px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
                             <img
                               src="/images/case-studies/loyalty-3.png"
                               alt={`${cs.title} Mobile Enrollment`}
                               loading="lazy"
-                              className="w-full h-[140px] object-cover object-top"
+                              className="w-full h-[245px] object-cover object-top"
                             />
                           </div>
                         </div>
@@ -489,7 +489,7 @@ export const CaseStudies: React.FC = () => {
                                 src="/images/case-studies/comm-2.jpg"
                                 alt={`${cs.title} Dashboard`}
                                 loading="lazy"
-                                className="w-full h-[210px] object-cover object-top"
+                                className="w-full h-[245px] object-cover object-top"
                               />
                             </div>
                             <div className="relative z-10 w-[96px] sm:w-[104px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
@@ -583,7 +583,7 @@ export const CaseStudies: React.FC = () => {
                                 src="/images/case-studies/airport-feedback-1.png"
                                 alt={`${cs.title} Improvement Areas`}
                                 loading="lazy"
-                                className="w-full h-[210px] object-cover object-top"
+                                className="w-full h-[245px] object-cover object-top"
                               />
                             </div>
                             <div className="relative z-10 w-[96px] sm:w-[104px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
@@ -600,6 +600,52 @@ export const CaseStudies: React.FC = () => {
                                 alt={`${cs.title} Thank You`}
                                 loading="lazy"
                                 className="w-full h-[185px] object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ) : cs.title.includes('GoFuel Ecosystem') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+                            <span>GoFuel · Mobile Ecosystem</span>
+                          </div>
+
+                          {/* Fanned 4-Phone Collage */}
+                          <div className="relative flex items-center justify-center gap-2.5 pt-4">
+                            <div className="w-[92px] sm:w-[100px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/gofuel-1.jpg"
+                                alt={`${cs.title} Splash`}
+                                loading="lazy"
+                                className="w-full h-auto object-contain"
+                              />
+                            </div>
+                            <div className="relative z-20 w-[104px] sm:w-[114px] rounded-[20px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/gofuel-2.png"
+                                alt={`${cs.title} Order Fuel`}
+                                loading="lazy"
+                                className="w-full h-auto object-contain"
+                              />
+                            </div>
+                            <div className="relative z-10 w-[96px] sm:w-[104px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/gofuel-3.jpg"
+                                alt={`${cs.title} Location & Schedule`}
+                                loading="lazy"
+                                className="w-full h-auto object-contain"
+                              />
+                            </div>
+                            <div className="hidden sm:block w-[92px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
+                              <img
+                                src="/images/case-studies/gofuel-4.jpg"
+                                alt={`${cs.title} Notification`}
+                                loading="lazy"
+                                className="w-full h-auto object-contain"
                               />
                             </div>
                           </div>
