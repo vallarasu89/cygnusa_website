@@ -33,7 +33,7 @@ const API_BASE_URL =
 
 const SUGGESTED_PROMPTS = [
   'What services do you offer?',
-  'Tell me about your products.',
+  'What industries do you serve?',
   'What is IT as a Service?',
   'How can I contact CYGNUSA?',
 ];
@@ -69,6 +69,7 @@ function isFallbackOrEmptyAnswer(answer: string | undefined, sources: ChatSource
 export const ChatbotWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isFabGreeting, setIsFabGreeting] = useState(false);
   const [input, setInput] = useState('');
   const [isUserTyping, setIsUserTyping] = useState(false);
   const [isSleeping, setIsSleeping] = useState(false);
@@ -179,6 +180,35 @@ export const ChatbotWidget: React.FC = () => {
     };
   }, []);
 
+  // Periodic friendly wave & tooltip peek when chat widget is minimized
+  useEffect(() => {
+    if (isOpen) {
+      setIsFabGreeting(false);
+      return;
+    }
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let greetEndTimer: number | undefined;
+    const triggerGreet = () => {
+      setIsFabGreeting(true);
+      greetEndTimer = window.setTimeout(() => {
+        setIsFabGreeting(false);
+      }, 2200);
+    };
+
+    const initialTimer = window.setTimeout(triggerGreet, 1200);
+    const repeatTimer = window.setInterval(triggerGreet, 18000);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(repeatTimer);
+      if (greetEndTimer !== undefined) window.clearTimeout(greetEndTimer);
+    };
+  }, [isOpen]);
+
   const handleInputChange = (value: string) => {
     setInput(value);
     setResponseMood(null);
@@ -284,10 +314,13 @@ export const ChatbotWidget: React.FC = () => {
 
   const handleFeedback = async (messageId: string, rating: 'helpful' | 'not_helpful') => {
     if (!conversationId || messageId === 'welcome') return;
+    const feedbackMood: RobotMood = rating === 'helpful' ? 'happy' : 'sad';
     setMessages((prev) =>
-      prev.map((m) => (m.id === messageId ? { ...m, feedback: rating } : m)),
+      prev.map((m) =>
+        m.id === messageId ? { ...m, feedback: rating, mood: feedbackMood } : m,
+      ),
     );
-    applyTemporaryResponseMood(rating === 'helpful' ? 'happy' : 'sad', 3500);
+    applyTemporaryResponseMood(feedbackMood, 3500);
     try {
       await fetch(`${API_BASE_URL}/chatbot/feedback`, {
         method: 'POST',
@@ -361,7 +394,11 @@ export const ChatbotWidget: React.FC = () => {
         />
         <span className="cg-fab__status" aria-hidden="true" />
       </button>
-      {!isOpen && <div className="cg-tooltip">Ask Cygbot AI</div>}
+      {!isOpen && (
+        <div className={`cg-tooltip ${isFabGreeting ? 'cg-tooltip--greet' : ''}`}>
+          Ask Cygbot AI
+        </div>
+      )}
 
       <div
         className={`cg-panel ${isExpanded ? 'cg-panel--full' : ''} ${!isOpen ? 'cg-panel--closed' : ''}`}
@@ -369,8 +406,34 @@ export const ChatbotWidget: React.FC = () => {
       >
         <div className="cg-panel__header">
           <div className="cg-panel__brand">
-            <div className="cg-panel__brand-icon">
-              <CaRobotIcon mood={headerMood} animateBlink={isOpen && headerMood === 'idle'} />
+            <div className={`cg-panel__brand-icon cg-panel__brand-icon--${headerMood}`}>
+              <CaRobotIcon
+                mood={headerMood}
+                animateBlink={
+                  isOpen &&
+                  (headerMood === 'idle' || headerMood === 'thinking' || headerMood === 'typing')
+                }
+              />
+              {headerMood === 'sleep' && (
+                <span className="cg-sleep-zzz" aria-hidden="true">
+                  <span>z</span>
+                  <span>z</span>
+                  <span>Z</span>
+                </span>
+              )}
+              {headerMood === 'success' && (
+                <span className="cg-success-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                  </svg>
+                </span>
+              )}
             </div>
             <div>
               <div className="cg-panel__title">Cygbot AI Assistant</div>
@@ -391,7 +454,7 @@ export const ChatbotWidget: React.FC = () => {
               type="button"
               onClick={handleClear}
               title="New chat"
-              className="cg-panel__header-btn"
+              className="cg-panel__header-btn cg-reset-btn"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -400,7 +463,7 @@ export const ChatbotWidget: React.FC = () => {
               type="button"
               onClick={() => setIsOpen(false)}
               title="Close chat"
-              className="cg-panel__header-btn"
+              className="cg-panel__header-btn cg-close-btn"
             >
               <X className="w-4 h-4" />
             </button>
@@ -416,6 +479,19 @@ export const ChatbotWidget: React.FC = () => {
               {msg.role === 'assistant' && (
                 <div className="cg-msg-avatar--bot">
                   <CaRobotIcon mood={msg.mood ?? 'idle'} animateBlink={false} />
+                  {msg.mood === 'success' && (
+                    <span className="cg-success-stars cg-success-stars--sm" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                      </svg>
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                      </svg>
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                      </svg>
+                    </span>
+                  )}
                 </div>
               )}
 
@@ -484,11 +560,12 @@ export const ChatbotWidget: React.FC = () => {
             <div className="cg-suggestions">
               <div className="cg-suggestions__label">Quick questions</div>
               <div className="cg-suggestions__chips">
-                {SUGGESTED_PROMPTS.map((prompt) => (
+                {SUGGESTED_PROMPTS.map((prompt, idx) => (
                   <button
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
+                    style={{ animationDelay: `${idx * 65}ms` }}
                     className="cg-chip"
                   >
                     {prompt}
@@ -500,8 +577,8 @@ export const ChatbotWidget: React.FC = () => {
 
           {loading && (
             <div className="cg-msg-row cg-msg-row--bot">
-              <div className="cg-msg-avatar--bot">
-                <CaRobotIcon mood="thinking" animateBlink={false} />
+              <div className="cg-msg-avatar--bot cg-msg-avatar--thinking">
+                <CaRobotIcon mood="thinking" animateBlink={true} />
               </div>
               <div className="cg-dots" aria-label="Cygbot AI is thinking">
                 <span />
@@ -546,7 +623,7 @@ export const ChatbotWidget: React.FC = () => {
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="cg-send"
+              className={`cg-send ${!loading && input.trim() ? 'cg-send--ready' : ''}`}
             >
               <Send className="w-4 h-4" />
             </button>
