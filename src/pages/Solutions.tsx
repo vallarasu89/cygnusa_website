@@ -18,6 +18,7 @@ import {
   ArrowRight,
   Users,
   Smartphone,
+  ExternalLink,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
@@ -41,6 +42,7 @@ const SOLUTION_PRODUCTS = [
       'Lead capture & direct contact sync for sales teams',
     ],
     enquiryTopic: 'Flipintro',
+    url: 'https://flipintro-uat.cygnusa.in/',
   },
   {
     id: 'hrms',
@@ -56,6 +58,7 @@ const SOLUTION_PRODUCTS = [
       'KPI tracking, appraisals & centralized HR reporting',
     ],
     enquiryTopic: 'HRMS Product',
+    url: 'https://hrms.cygnusa.in/',
   },
 ] as const;
 
@@ -348,7 +351,7 @@ export const Solutions: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() =>
@@ -362,6 +365,15 @@ export const Solutions: React.FC = () => {
                       <span>Enquire About {product.name}</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover/btn:translate-x-1" />
                     </button>
+                    <a
+                      href={product.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-cygnusa-border bg-white hover:border-cygnusa-sky hover:text-cygnusa-sky text-cygnusa-void text-xs sm:text-sm font-semibold transition-colors duration-200"
+                    >
+                      <span>Visit Platform</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   </div>
                 </motion.div>
               );

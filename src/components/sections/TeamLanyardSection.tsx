@@ -44,7 +44,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'lokesh-b',
     name: 'Lokesh B',
-    role: 'Manager',
+    role: 'Tech Architect',
     department: 'Management',
     empId: 'CYG-002',
     avatarUrl: '',
@@ -56,10 +56,10 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'vallarasu-k',
     name: 'Vallarasu K',
-    role: 'Web Application Developer',
+    role: 'Front-End UI & Experience Architect',
     department: 'Web Engineering',
     empId: 'CYG-003',
-    avatarUrl: '',
+    avatarUrl: '/team/vallarasu-k.jpg',
     experience: 'Web Applications',
     location: 'Chennai HQ',
     bio: 'Engineers responsive, high-performance enterprise web applications and modern frontend architectures.',
@@ -68,7 +68,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'pravin-kumar-r',
     name: 'Pravin Kumar R',
-    role: 'Full Stack Developer',
+    role: 'AI Fullstack & Strategic Architect',
     department: 'Full Stack Engineering',
     empId: 'CYG-004',
     avatarUrl: '',
@@ -80,7 +80,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'praveen-kumar-s',
     name: 'Praveen Kumar S',
-    role: 'Mobile App Developer',
+    role: 'Mobile Experience Architect',
     department: 'Mobile Engineering',
     empId: 'CYG-005',
     avatarUrl: '/team/praveen-kumar-s.webp',
@@ -92,7 +92,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'jaasir-ahamed',
     name: 'Jaasir Ahamed',
-    role: 'Full Stack Developer',
+    role: 'AI & Full Stack Innovator',
     department: 'Full Stack Engineering',
     empId: 'CYG-006',
     avatarUrl: '/team/jaasir-ahamed.webp',
@@ -104,7 +104,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'aravindhan-s',
     name: 'Aravindhan S',
-    role: 'Junior Web Application Developer',
+    role: 'Next-Gen Web Crafter',
     department: 'Web Engineering',
     empId: 'CYG-007',
     avatarUrl: aravindhanImg,
@@ -116,7 +116,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
   {
     id: 'madhan-kumar',
     name: 'Madhan Kumar',
-    role: 'Software Trainee',
+    role: 'AI & Engineering Catalyst',
     department: 'Software Engineering',
     empId: 'CYG-008',
     avatarUrl: '',

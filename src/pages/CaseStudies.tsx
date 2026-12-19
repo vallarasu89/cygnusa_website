@@ -604,6 +604,54 @@ export const CaseStudies: React.FC = () => {
                             </div>
                           </div>
                         </div>
+                      ) : cs.title.includes('Audit Management Platform') ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.12)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+                            <span>Unified Audit · Superadmin Console</span>
+                          </div>
+
+                          {/* Center Browser Window: Overall Report */}
+                          <div className="relative w-[86%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                audit.cygnusa.in
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/audit-1.png"
+                              alt={`${cs.title} Overall Report`}
+                              loading="lazy"
+                              className="w-full h-[195px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Constituencies Card (Bottom Left) */}
+                          <div className="absolute bottom-3 left-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/audit-2.png"
+                              alt={`${cs.title} Constituencies`}
+                              loading="lazy"
+                              className="w-full h-[105px] object-contain bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Admin Login Card (Bottom Right) */}
+                          <div className="absolute bottom-3 right-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/audit-3.jpg"
+                              alt={`${cs.title} Admin Login`}
+                              loading="lazy"
+                              className="w-full h-[105px] object-contain bg-white"
+                            />
+                          </div>
+                        </div>
                       ) : cs.title.includes('SOP Management System') ? (
                         <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
                           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.12)_0%,transparent_65%)] pointer-events-none" />
