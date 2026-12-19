@@ -40,22 +40,22 @@ type FrameKey =
 
 const FRAME_PATHS: Record<FrameKey, string> = {
   idle: '/images/ca-robot/primary.png',
-  'idle-anim': '/images/ca-robot/primary-blink.png',
+  'idle-anim': '/images/ca-robot/primary-blink.png?v=2',
   wave: '/images/ca-robot/wave.png',
   'wave-anim': '/images/ca-robot/wave-anim.png',
-  thinking: '/images/ca-robot/thinking.png',
-  'thinking-anim': '/images/ca-robot/thinking-anim.png',
+  thinking: '/images/ca-robot/thinking.png?v=2',
+  'thinking-anim': '/images/ca-robot/thinking-anim.png?v=2',
   happy: '/images/ca-robot/happy.png',
   'happy-anim': '/images/ca-robot/happy-anim.png',
   'typing-1': '/images/ca-robot/typing-1.png',
   'typing-2': '/images/ca-robot/typing-2.png',
   'typing-3': '/images/ca-robot/typing-3.png',
-  success: '/images/ca-robot/success.png',
-  'success-anim': '/images/ca-robot/success-anim.png',
+  success: '/images/ca-robot/success.png?v=2',
+  'success-anim': '/images/ca-robot/success-anim.png?v=2',
   sad: '/images/ca-robot/sad.png',
   'sad-anim': '/images/ca-robot/sad-anim.png',
-  sleep: '/images/ca-robot/sleep.png',
-  'sleep-anim': '/images/ca-robot/sleep-anim.png',
+  sleep: '/images/ca-robot/sleep.png?v=2',
+  'sleep-anim': '/images/ca-robot/sleep-anim.png?v=2',
 };
 
 const ALL_FRAMES = Object.keys(FRAME_PATHS) as FrameKey[];
@@ -96,6 +96,28 @@ export const CaRobotIcon: React.FC<CaRobotIconProps> = ({
         setTypingStep((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
       }, 280);
       return () => window.clearInterval(id);
+    }
+
+    if (activeMood === 'thinking') {
+      let openTimer: number | undefined;
+      let closeTimer: number | undefined;
+
+      const scheduleThinkingBlink = (initialDelay: number) => {
+        openTimer = window.setTimeout(() => {
+          setPulseActive(true);
+          closeTimer = window.setTimeout(() => {
+            setPulseActive(false);
+            scheduleThinkingBlink(1450);
+          }, 260);
+        }, initialDelay);
+      };
+
+      scheduleThinkingBlink(450);
+
+      return () => {
+        if (openTimer !== undefined) window.clearTimeout(openTimer);
+        if (closeTimer !== undefined) window.clearTimeout(closeTimer);
+      };
     }
 
     if (activeMood === 'sleep') {
