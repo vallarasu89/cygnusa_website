@@ -10,7 +10,6 @@ import { INSIGHTS, InsightItem } from '@/data/insights';
 import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import GooeyNav from '@/components/common/GooeyNav';
 import insightsHeroImg from '@/assets/images/insights-hero.jpg';
 import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
 import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
