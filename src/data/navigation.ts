@@ -1,4 +1,7 @@
 import featuredTier1ProcurementImg from '@/assets/images/featured-tier1-procurement.jpg';
+import insightsHeroImg from '@/assets/images/insights-hero.jpg';
+import caseStudiesHeroImg from '@/assets/images/case-studies-hero.jpg';
+import aboutGlobalFootprintImg from '@/assets/images/featured-unified-growth.jpg';
 import featuredIndustriesImg from '@/assets/images/featured-industries.jpg';
 import featuredFuelLogisticsImg from '@/assets/images/featured-fuel-logistics.jpg';
 import featuredAviationGroundImg from '@/assets/images/featured-aviation-ground.jpg';
@@ -879,7 +882,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Explore Insights',
           description: 'Read in-depth thought leadership on enterprise cloud, security, and technology strategy.',
-          image: '/customers/coforge.png',
+          image: insightsHeroImg,
           linkText: 'Read All Articles',
           linkHref: '/insights',
         },
@@ -941,7 +944,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'Proven Enterprise Results',
           description: 'Discover how we turn complex operational challenges into competitive advantages.',
-          image: '/customers/gofuel.png',
+          image: caseStudiesHeroImg,
           linkText: 'View Case Studies',
           linkHref: '/case-studies',
         },
@@ -988,7 +991,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         featureCard: {
           title: 'CYGNUSA Corporate Newsroom',
           description: 'Follow our organizational growth, global delivery expansions, and community updates.',
-          image: '/customers/aai.png',
+          image: aboutGlobalFootprintImg,
           linkText: 'Visit Newsroom',
           linkHref: '/insights',
         },

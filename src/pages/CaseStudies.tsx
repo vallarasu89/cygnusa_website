@@ -157,7 +157,7 @@ export const CaseStudies: React.FC = () => {
                               src="/images/case-studies/apac-dice-ui-2.png"
                               alt={`${cs.title} Mobile 1`}
                               loading="lazy"
-                              className="w-full h-[145px] object-contain bg-white"
+                              className="w-full h-auto max-h-[145px] object-contain bg-white"
                             />
                           </div>
 
@@ -167,7 +167,7 @@ export const CaseStudies: React.FC = () => {
                               src="/images/case-studies/apac-dice-ui-3.png"
                               alt={`${cs.title} Mobile 2`}
                               loading="lazy"
-                              className="w-full h-[145px] object-contain bg-white"
+                              className="w-full h-auto max-h-[145px] object-contain bg-white"
                             />
                           </div>
                         </div>
