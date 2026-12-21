@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
@@ -27,9 +27,15 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
   const { openEnquiry } = useEnquiryModal();
   const isEnquiryCta = ctaHref === '/contact';
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const isClickScrollingRef = useRef(false);
+  const clickTimeoutRef = useRef<number | null>(null);
+  const scrollEndHandlerRef = useRef<(() => void) | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<string>(items[0]?.id || '');
+  const [isSticky, setIsSticky] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -40,49 +46,132 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
   };
 
+  const centerTabInView = (id: string) => {
+    const container = scrollRef.current;
+    const tabEl = tabRefs.current[id];
+    if (!container || !tabEl) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const tabRect = tabEl.getBoundingClientRect();
+    const delta =
+      tabRect.left -
+      containerRect.left -
+      containerRect.width / 2 +
+      tabRect.width / 2;
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const targetLeft = Math.min(maxScroll, Math.max(0, container.scrollLeft + delta));
+
+    container.scrollTo({
+      left: targetLeft,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  const clearScrollLock = () => {
+    isClickScrollingRef.current = false;
+    if (clickTimeoutRef.current !== null) {
+      window.clearTimeout(clickTimeoutRef.current);
+      clickTimeoutRef.current = null;
+    }
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current);
+      scrollEndHandlerRef.current = null;
+    }
+  };
+
+  const syncAfterClickScroll = () => {
+    clearScrollLock();
+    if (sentinelRef.current) {
+      const rect = sentinelRef.current.getBoundingClientRect();
+      dispatchStickyState(rect.top <= getHeaderHeight());
+    }
+  };
+
   useEffect(() => {
     updateScrollButtons();
     window.addEventListener('resize', updateScrollButtons);
     return () => window.removeEventListener('resize', updateScrollButtons);
   }, [items]);
 
+  useEffect(() => {
+    if (activeId) {
+      centerTabInView(activeId);
+    }
+  }, [activeId, prefersReducedMotion]);
+
+  useEffect(() => {
+    return () => clearScrollLock();
+  }, []);
+
   const scrollNav = (direction: 'left' | 'right') => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollBy({
       left: direction === 'left' ? -260 : 260,
-      behavior: 'smooth',
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
+  };
+
+  const getHeaderHeight = () =>
+    document.querySelector<HTMLElement>('[data-navbar-bar="true"]')?.offsetHeight ?? 72;
+
+  const dispatchStickyState = (stickyNow: boolean) => {
+    setIsSticky((prev) => (prev === stickyNow ? prev : stickyNow));
+    window.dispatchEvent(
+      new CustomEvent('cygnusa:subnav-sticky', { detail: stickyNow })
+    );
   };
 
   const handleItemClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
+    clearScrollLock();
     isClickScrollingRef.current = true;
     setActiveId(id);
-    e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    centerTabInView(id);
+    dispatchStickyState(true);
+
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const navHeight = navRef.current?.getBoundingClientRect().height ?? 64;
+      const sentinelDocTop = sentinelRef.current
+        ? sentinelRef.current.getBoundingClientRect().top + window.scrollY
+        : 0;
+      const sectionAlignY = target.getBoundingClientRect().top + window.scrollY - navHeight;
+      const targetTop = Math.max(sentinelDocTop + 2, sectionAlignY);
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     }
-    window.setTimeout(() => {
-      isClickScrollingRef.current = false;
-    }, 650);
+
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(null, '', `#${id}`);
+    }
+
+    const onScrollEnd = () => syncAfterClickScroll();
+    scrollEndHandlerRef.current = onScrollEnd;
+    window.addEventListener('scrollend', onScrollEnd, { once: true });
+    clickTimeoutRef.current = window.setTimeout(
+      syncAfterClickScroll,
+      prefersReducedMotion ? 50 : 1000
+    );
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      if (sentinelRef.current) {
+      if (sentinelRef.current && !isClickScrollingRef.current) {
         const rect = sentinelRef.current.getBoundingClientRect();
-        window.dispatchEvent(
-          new CustomEvent('cygnusa:subnav-sticky', { detail: rect.top <= 0 })
-        );
+        const stickyNow = rect.top <= getHeaderHeight();
+        dispatchStickyState(stickyNow);
       }
 
       if (isClickScrollingRef.current) return;
 
+      const threshold = (navRef.current?.getBoundingClientRect().height ?? 64) + 72;
       for (let i = items.length - 1; i >= 0; i--) {
         const el = document.getElementById(items[i].id);
-        if (el && el.getBoundingClientRect().top <= 140) {
-          setActiveId(items[i].id);
+        if (el && el.getBoundingClientRect().top <= threshold) {
+          setActiveId((prev) => (prev === items[i].id ? prev : items[i].id));
           break;
         }
       }
@@ -103,8 +192,14 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
     <>
       <div ref={sentinelRef} className="h-0" aria-hidden="true" />
       <nav
+        ref={navRef}
         aria-label={ariaLabel}
-        className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cygnusa-border shadow-sm"
+        className={cn(
+          'sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b transition-shadow duration-300',
+          isSticky
+            ? 'border-slate-200/90 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.14)]'
+            : 'border-cygnusa-border shadow-sm'
+        )}
       >
         <Container>
           <div className="flex items-center justify-between gap-3 py-3">
@@ -129,6 +224,9 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
                 return (
                   <a
                     key={item.id}
+                    ref={(el) => {
+                      tabRefs.current[item.id] = el;
+                    }}
                     href={`#${item.id}`}
                     onClick={(e) => handleItemClick(e, item.id)}
                     className={cn(
@@ -141,7 +239,11 @@ export const SectionSubNav: React.FC<SectionSubNavProps> = ({
                     {isActive && (
                       <motion.span
                         layoutId="subnav-active-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 310, damping: 30, mass: 0.9 }
+                        }
                         className="absolute inset-0 rounded-full bg-cygnusa-sky shadow-sm z-0"
                       />
                     )}

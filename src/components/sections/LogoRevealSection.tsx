@@ -20,7 +20,7 @@ interface LogoRevealSectionProps {
 
 export const LogoRevealSection: React.FC<LogoRevealSectionProps> = ({
   backgroundImage = defaultLogoBgImg,
-  logoMaskSvg = '/favicon.png',
+  logoMaskSvg = '/logos/cygnusa-emblem.png',
   eyebrow = 'The CYGNUSA Promise',
   title = 'Innovating with Technology, Delivering with Strategy.',
   description = 'Engineering resilient cloud, cybersecurity, and software ecosystems built for measurable enterprise scale.',

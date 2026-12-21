@@ -85,7 +85,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
         <div className="flex items-center justify-between px-6 py-5 border-b border-cygnusa-border bg-white">
           <Link to="/" onClick={onClose} className="flex items-center gap-2">
             <img
-              src="/logos/cygnusa-logo.png"
+              src="/logos/cygnusa-logo-transparent.png"
               alt="CYGNUSA Technologies"
               className="h-11 sm:h-12 w-auto object-contain"
             />
