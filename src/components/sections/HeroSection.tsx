@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { ArrowRight, Cloud, Globe, Play, ShieldCheck } from 'lucide-react';
@@ -15,174 +15,6 @@ const TRUST_INDICATORS = [
 export const HeroSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const { openEnquiry } = useEnquiryModal();
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const cv = canvasRef.current;
-    if (!cv) return;
-    const cx = cv.getContext('2d');
-    if (!cx) return;
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = 0;
-    let H = 0;
-    let DPR = 1;
-    let time = 0;
-    let last = 0;
-    let rafId = 0;
-
-    const size = () => {
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.clientWidth;
-      H = cv.clientHeight;
-      cv.width = W * DPR;
-      cv.height = H * DPR;
-      cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    };
-
-    const r = (a: number, b: number) => a + Math.random() * (b - a);
-
-    // Connected network nodes concentrated on the right 55% of the hero
-    const nodes = Array.from({ length: 28 }, () => ({
-      nx: r(0.46, 0.96),
-      ny: r(0.14, 0.86),
-      ax: r(0.004, 0.014),
-      ay: r(0.006, 0.018),
-      ph: r(0, Math.PI * 2),
-      sp: r(0.25, 0.6),
-      rad: r(1.8, 3.4),
-      gold: Math.random() < 0.25,
-    }));
-
-    const links: { a: number; b: number; t: number; sp: number }[] = [];
-    nodes.forEach((a, i) => {
-      const dists: [number, number][] = [];
-      nodes.forEach((b, j) => {
-        if (j !== i) dists.push([Math.hypot(a.nx - b.nx, a.ny - b.ny), j]);
-      });
-      dists.sort((p, q) => p[0] - q[0]);
-      for (let k = 0; k < 2; k++) {
-        const j = dists[k][1];
-        if (dists[k][0] < 0.22 && !links.some((l) => l.a === j && l.b === i)) {
-          links.push({ a: i, b: j, t: r(0, 1), sp: r(0.14, 0.28) });
-        }
-      }
-    });
-
-    // Rising ambient light motes
-    const motes = Array.from({ length: 24 }, () => ({
-      nx: r(0.45, 0.97),
-      ny: r(0.15, 0.95),
-      vy: r(0.012, 0.032),
-      len: r(10, 24),
-      a: r(0.18, 0.45),
-      gold: Math.random() < 0.3,
-    }));
-
-    const draw = (dt: number) => {
-      time += dt;
-      cx.clearRect(0, 0, W, H);
-
-      // 1. Pulsing concentric radar/orbital rings on the right
-      const rx = W * 0.74;
-      const ry = H * 0.48;
-      for (let i = 0; i < 3; i++) {
-        const prog = ((time * 0.14 + i * 0.33) % 1);
-        const radius = (0.06 + prog * 0.26) * Math.min(W, H);
-        const alpha = (1 - prog) * 0.22;
-        cx.strokeStyle = `rgba(14,165,233,${alpha})`;
-        cx.lineWidth = 1.25;
-        cx.beginPath();
-        cx.arc(rx, ry, radius, 0, Math.PI * 2);
-        cx.stroke();
-      }
-
-      // 2. Network links & traveling data packets
-      const coords = nodes.map((n) => [
-        (n.nx + Math.sin(time * n.sp + n.ph) * n.ax) * W,
-        (n.ny + Math.cos(time * n.sp * 0.85 + n.ph) * n.ay) * H,
-      ]);
-
-      links.forEach((l) => {
-        const [x1, y1] = coords[l.a];
-        const [x2, y2] = coords[l.b];
-        cx.strokeStyle = 'rgba(56,189,248,0.18)';
-        cx.lineWidth = 1;
-        cx.beginPath();
-        cx.moveTo(x1, y1);
-        cx.lineTo(x2, y2);
-        cx.stroke();
-
-        l.t = (l.t + dt * l.sp) % 1;
-        const px = x1 + (x2 - x1) * l.t;
-        const py = y1 + (y2 - y1) * l.t;
-        const g = cx.createRadialGradient(px, py, 0, px, py, 8);
-        g.addColorStop(0, 'rgba(125,211,252,0.85)');
-        g.addColorStop(1, 'rgba(14,165,233,0)');
-        cx.fillStyle = g;
-        cx.beginPath();
-        cx.arc(px, py, 8, 0, Math.PI * 2);
-        cx.fill();
-      });
-
-      // 3. Glowing nodes
-      nodes.forEach((n, i) => {
-        const [x, y] = coords[i];
-        const pulse = 0.65 + 0.35 * Math.sin(time * 1.6 + n.ph);
-        const rgb = n.gold ? '251,191,36' : '56,189,248';
-        const g = cx.createRadialGradient(x, y, 0, x, y, n.rad * 4);
-        g.addColorStop(0, `rgba(${rgb},${0.55 * pulse})`);
-        g.addColorStop(1, `rgba(${rgb},0)`);
-        cx.fillStyle = g;
-        cx.beginPath();
-        cx.arc(x, y, n.rad * 4, 0, Math.PI * 2);
-        cx.fill();
-
-        cx.fillStyle = `rgba(${rgb},${0.9 * pulse})`;
-        cx.beginPath();
-        cx.arc(x, y, n.rad * 0.65, 0, Math.PI * 2);
-        cx.fill();
-      });
-
-      // 4. Rising ambient light motes
-      motes.forEach((m) => {
-        m.ny -= dt * m.vy;
-        if (m.ny < 0.08) m.ny = 0.96;
-        const x = m.nx * W;
-        const y = m.ny * H;
-        const rgb = m.gold ? '251,191,36' : '125,211,252';
-        const grad = cx.createLinearGradient(x, y, x, y + m.len);
-        grad.addColorStop(0, `rgba(${rgb},${m.a})`);
-        grad.addColorStop(1, `rgba(${rgb},0)`);
-        cx.strokeStyle = grad;
-        cx.lineWidth = 1.5;
-        cx.beginPath();
-        cx.moveTo(x, y);
-        cx.lineTo(x, y + m.len);
-        cx.stroke();
-      });
-    };
-
-    const tick = (now: number) => {
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
-      last = now;
-      draw(dt);
-      rafId = requestAnimationFrame(tick);
-    };
-
-    size();
-    window.addEventListener('resize', size);
-    if (reduce) {
-      draw(0);
-    } else {
-      rafId = requestAnimationFrame(tick);
-    }
-
-    return () => {
-      window.removeEventListener('resize', size);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
   return (
     <section className="relative bg-cygnusa-cosmic text-white pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-28 lg:pb-24 overflow-hidden">
       {/* Solid dark navy base matching hero image */}
@@ -201,6 +33,7 @@ export const HeroSection: React.FC = () => {
       >
         {/* Mobile/tablet readability scrim */}
         <div className="lg:hidden absolute inset-0 bg-[#06122b]/70 z-[1]" />
+        <img src={heroCommandCenterImg} alt="" className="w-full h-full object-cover object-center opacity-55" loading="eager" decoding="async" />
         <img src={heroCommandCenterImg} alt="" className="w-full h-full object-cover object-right" style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 18%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.92) 58%, rgba(0,0,0,1) 75%)', maskImage: 'linear-gradient(to right, transparent 18%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.92) 58%, rgba(0,0,0,1) 75%)' }} loading="eager" decoding="async" />
         <img
           src="/images/hero/hero-enterprise-rich.jpg"
@@ -220,16 +53,11 @@ export const HeroSection: React.FC = () => {
         {/* Top navbar contrast & bottom edge blend */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A1E4A]/55 via-transparent via-30% to-cygnusa-cosmic/20" />
         {/* Rich multi-layered enterprise network & orbital animation */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full pointer-events-none block"
-          aria-hidden="true"
-        />
       </motion.div>
 
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column â€“ Content (55%) */}
+          {/* Left Column ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Content (55%) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
