@@ -30,7 +30,7 @@ export const MegaMenuContent: React.FC<MegaMenuContentProps> = ({
       </div>
 
       {/* Editorial Submenu Rows */}
-      <div className="divide-y divide-cygnusa-border/50">
+      <div className="divide-y divide-cygnusa-border/50 max-h-[320px] overflow-y-auto overflow-x-hidden pr-2">
         {category.links.map((link, index) => (
           <Link
             key={index}

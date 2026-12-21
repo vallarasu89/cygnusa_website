@@ -936,9 +936,104 @@ export const NAVIGATION_DATA: NavItem[] = [
             href: '/case-studies',
           },
           {
-            title: 'GoFuel Doorstep Fuel Distribution Ecosystem',
+            title: 'GoFuel Ecosystem – Licensed HSD Fuel Distribution',
             description: 'Role-based licensed HSD fuel ordering, real-time tracking, and centralized governance.',
-            href: '/case-studies',
+            href: '/case-studies#gofuel-ecosystem',
+          },
+          {
+            title: 'Loyalty Enrollment Platform – Airport Passenger Onboarding',
+            description: 'Aviation services & airport operations passenger onboarding and loyalty enrollment.',
+            href: '/case-studies#loyalty-enrollment-platform',
+          },
+          {
+            title: 'EV Fleet Management Platform – Rental & 3PL Operations',
+            description: 'Electric vehicle fleet tracking, rental management, and 3PL logistics operations.',
+            href: '/case-studies#ev-fleet-management-platform',
+          },
+          {
+            title: 'SOP Management System – Retail Outlet Audits',
+            description: 'Standardized retail outlet audit workflows, compliance tracking, and reporting.',
+            href: '/case-studies#sop-management-system',
+          },
+          {
+            title: 'Performance Management System – Enterprise KPI Tracking',
+            description: 'KRA & KPI performance tracking, appraisal workflows, and executive analytics.',
+            href: '/case-studies#performance-management-system',
+          },
+          {
+            title: 'Passenger Feedback Digitization – QR-Based Airport Feedback',
+            description: 'Real-time QR-based passenger feedback collection and airport service quality analytics.',
+            href: '/case-studies#passenger-feedback-digitization',
+          },
+          {
+            title: 'HR Compliance Operations Platform – EPF Managed Services',
+            description: 'Automated EPF compliance workflows, statutory reporting, and managed HR operations.',
+            href: '/case-studies#hr-compliance-operations-platform',
+          },
+          {
+            title: 'Audit Management Platform – Unified Audit Ecosystem',
+            description: 'End-to-end audit scheduling, field execution, and centralized compliance governance.',
+            href: '/case-studies#audit-management-platform',
+          },
+          {
+            title: 'Digital Gold Staking Platform – Bullion Investment Portal',
+            description: 'Secure digital bullion trading, vault-backed gold staking, and portfolio management.',
+            href: '/case-studies#digital-gold-staking-platform',
+          },
+          {
+            title: 'AI Based Communication & Collaboration Platform',
+            description: 'Intelligent enterprise messaging, automated summaries, and team collaboration.',
+            href: '/case-studies#ai-communication-collaboration-platform',
+          },
+          {
+            title: 'Aviation E-Commerce Platform – Curiohh Marketplace',
+            description: 'In-airport duty-free & travel retail marketplace with seamless passenger ordering.',
+            href: '/case-studies#aviation-ecommerce-curiohh',
+          },
+          {
+            title: 'Mobile LMS Platform – Medical Exam Preparation',
+            description: 'Mobile-first learning management system with adaptive tests and progress analytics.',
+            href: '/case-studies#mobile-lms-platform',
+          },
+          {
+            title: 'AI Based Web & Mobile LMS Platform – Career Mentoring',
+            description: 'AI-driven career mentoring, skill assessments, and personalized learning paths.',
+            href: '/case-studies#ai-lms-career-mentoring',
+          },
+          {
+            title: 'AI Based Recruitment Platform – Integrated ATS',
+            description: 'AI-assisted candidate screening, interview scheduling, and applicant tracking.',
+            href: '/case-studies#ai-recruitment-platform',
+          },
+          {
+            title: 'Managed IT Services & Cloud Operations',
+            description: '24/7 enterprise IT infrastructure management, cloud governance, and SLA reliability.',
+            href: '/case-studies#managed-it-cloud-operations',
+          },
+          {
+            title: 'Managed Website Services – Centralized Web Operations',
+            description: 'Centralized multi-site web operations, uptime monitoring, and continuous updates.',
+            href: '/case-studies#managed-website-services',
+          },
+          {
+            title: 'AI Based Web & Mobile LMS Platform – Career Mentoring',
+            description: 'AI-driven career mentoring, skill assessments, and personalized learning paths.',
+            href: '/case-studies#ai-lms-career-mentoring',
+          },
+          {
+            title: 'AI Based Recruitment Platform – Integrated ATS',
+            description: 'AI-assisted candidate screening, interview scheduling, and applicant tracking.',
+            href: '/case-studies#ai-recruitment-platform',
+          },
+          {
+            title: 'Managed IT Services & Cloud Operations',
+            description: '24/7 enterprise IT infrastructure management, cloud governance, and SLA reliability.',
+            href: '/case-studies#managed-it-cloud-operations',
+          },
+          {
+            title: 'Managed Website Services – Centralized Web Operations',
+            description: 'Centralized multi-site web operations, uptime monitoring, and continuous updates.',
+            href: '/case-studies#managed-website-services',
           },
         ],
         featureCard: {

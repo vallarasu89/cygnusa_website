@@ -27,6 +27,10 @@ import agsLogo from '@/assets/Trustee Logos/Picture21.png';
 import ognitronLogo from '@/assets/Trustee Logos/Picture22.png';
 import watertecLogo from '@/assets/Trustee Logos/Picture23.png';
 import tlcxLogo from '@/assets/Trustee Logos/tlcx-logo-fullcolor-1536x451.png';
+import sundaramSrinivasanLogo from '@/assets/Trustee Logos/sundaram-srinivasan.png';
+import gofuelLogo from '@/assets/Trustee Logos/ic_logo.svg';
+import oliveqsolLogo from '@/assets/Trustee Logos/oliveqsol.png';
+import amarprakashLogo from '@/assets/Trustee Logos/amarprakash.png';
 
 interface ClientBrand {
   id: string;
@@ -60,6 +64,10 @@ const CLIENT_LOGOS: ClientBrand[] = [
   { id: 'yyc', name: 'YYC Accounting', category: 'Financial Advisory', image: yycLogo },
   { id: 'gold-stake', name: 'Gold Stake', category: 'FinTech & Trade', image: goldStakeLogo },
   { id: 'ognitron', name: 'Ognitron', category: 'Industrial Tech', image: ognitronLogo },
+  { id: 'sundaram-srinivasan', name: 'Sundaram & Srinivasan', category: 'Chartered Accountants', image: sundaramSrinivasanLogo },
+  { id: 'gofuel', name: 'GoFuel', category: 'Fuel & Logistics', image: gofuelLogo },
+  { id: 'oliveqsol', name: 'OliveQSol', category: 'Enterprise Solutions', image: oliveqsolLogo },
+  { id: 'amarprakash', name: 'Amarprakash', category: 'Real Estate & Construction', image: amarprakashLogo },
 ];
 
 const HEX_CLIP = 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)';
@@ -110,18 +118,18 @@ const HexTile: React.FC<{
 
 export const TrustSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  // Split 24 logos cleanly into Left (12 = 4x3) and Right (12 = 4x3) honeycomb clusters
+  // Split 28 logos symmetrically into Left (14 = 3-4-4-3) and Right (14 = 3-4-4-3) honeycomb clusters
   const leftRows = [
     CLIENT_LOGOS.slice(0, 3),
-    CLIENT_LOGOS.slice(3, 6),
-    CLIENT_LOGOS.slice(6, 9),
-    CLIENT_LOGOS.slice(9, 12),
+    CLIENT_LOGOS.slice(3, 7),
+    CLIENT_LOGOS.slice(7, 11),
+    CLIENT_LOGOS.slice(11, 14),
   ];
   const rightRows = [
-    CLIENT_LOGOS.slice(12, 15),
-    CLIENT_LOGOS.slice(15, 18),
-    CLIENT_LOGOS.slice(18, 21),
-    CLIENT_LOGOS.slice(21, 24),
+    CLIENT_LOGOS.slice(14, 17),
+    CLIENT_LOGOS.slice(17, 21),
+    CLIENT_LOGOS.slice(21, 25),
+    CLIENT_LOGOS.slice(25, 28),
   ];
 
   return (
@@ -145,14 +153,13 @@ export const TrustSection: React.FC = () => {
           </div>
 
           {/* Desktop Honeycomb Hexagon Layout (Left Cluster + Center CYGNUSA Hex + Right Cluster) */}
-          <div className="relative z-10 hidden lg:flex items-center justify-center gap-6 xl:gap-10 px-6">
-            {/* Left Honeycomb Cluster (radiates outward from center) */}
-            <div className="flex flex-col items-center">
+          <div className="relative z-10 hidden lg:flex items-center justify-center gap-6 xl:gap-10 lg:scale-[0.80] xl:scale-[0.90] 2xl:scale-100 origin-center">
+            {/* Left Honeycomb Cluster */}
+            <div className="flex flex-col items-end gap-2.5">
               {leftRows.map((row, rIdx) => (
                 <div
                   key={`left-row-${rIdx}`}
-                  className={`flex items-center gap-3 xl:gap-3.5 ${rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
-                    } ${rIdx % 2 === 1 ? '-translate-x-[60px] xl:-translate-x-[68px]' : ''}`}
+                  className="flex items-center gap-2.5 xl:gap-3"
                 >
                   {row.map((brand, bIdx) => {
                     const colDist = 2 - bIdx;
@@ -202,13 +209,12 @@ export const TrustSection: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Right Honeycomb Cluster (mirrors left, radiates outward from center) */}
-            <div className="flex flex-col items-center">
+            {/* Right Honeycomb Cluster */}
+            <div className="flex flex-col items-start gap-2.5">
               {rightRows.map((row, rIdx) => (
                 <div
                   key={`right-row-${rIdx}`}
-                  className={`flex items-center gap-3 xl:gap-3.5 ${rIdx > 0 ? '-mt-4 xl:-mt-5' : ''
-                    } ${rIdx % 2 === 1 ? 'translate-x-[60px] xl:translate-x-[68px]' : ''}`}
+                  className="flex items-center gap-2.5 xl:gap-3"
                 >
                   {row.map((brand, bIdx) => {
                     const colDist = bIdx;
@@ -224,7 +230,7 @@ export const TrustSection: React.FC = () => {
           {/* Mobile & Tablet Responsive Hex Grid (< lg) */}
           <div className="relative z-10 lg:hidden space-y-6">
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {CLIENT_LOGOS.slice(0, 12).map((brand, idx) => (
+              {CLIENT_LOGOS.slice(0, 14).map((brand, idx) => (
                 <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.3)} />
               ))}
             </div>
@@ -258,7 +264,7 @@ export const TrustSection: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-              {CLIENT_LOGOS.slice(12, 24).map((brand, idx) => (
+              {CLIENT_LOGOS.slice(14).map((brand, idx) => (
                 <HexTile key={brand.id} brand={brand} delay={Math.min(idx * 0.025, 0.3)} />
               ))}
             </div>
