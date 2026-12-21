@@ -82,12 +82,12 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
     >
       <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl animate-mega-menu">
         {/* Mobile Header with Logo & Close Button */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-cygnusa-border bg-white">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-cygnusa-border bg-white">
           <Link to="/" onClick={onClose} className="flex items-center gap-2">
             <img
               src="/logos/cygnusa-logo-transparent.png"
               alt="CYGNUSA Technologies"
-              className="h-11 sm:h-12 w-auto object-contain"
+              className="h-9 sm:h-10 w-auto object-contain"
             />
           </Link>
           <button
@@ -184,7 +184,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
           <Button
             variant="primary"
             size="lg"
-            className="w-full text-center cursor-pointer"
+            className="w-full text-center rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white cursor-pointer"
             onClick={() => {
               onClose();
               openEnquiry({ source: 'Mobile Menu CTA' });

@@ -51,7 +51,7 @@ export const HeroSection: React.FC = () => {
     <section
       ref={heroRef}
       aria-label="CYGNUSA Technologies Enterprise Hero"
-      className="relative -mt-[72px] pt-[72px] min-h-[660px] sm:min-h-[700px] lg:h-[106svh] lg:min-h-[720px] max-h-[920px] w-full flex flex-col justify-end overflow-hidden bg-[#6ABCF9]"
+      className="relative -mt-[72px] pt-[72px] min-h-[620px] h-[100svh] sm:h-auto sm:min-h-[700px] lg:h-[106svh] lg:min-h-[720px] max-h-[820px] sm:max-h-[920px] w-full flex flex-col justify-end overflow-hidden bg-[#050911]"
     >
       {/* Layer 1: Clear Aparta-Style Azure Blue Sky Backdrop with Subtle Top Zenith Contrast */}
       <div
@@ -77,12 +77,12 @@ export const HeroSection: React.FC = () => {
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, ease: HERO_EASE }}
-        className="absolute inset-x-0 top-[13%] sm:top-[11.5%] lg:top-[10%] z-10 max-w-[1220px] mx-auto px-5 sm:px-8 pointer-events-none select-none"
+        className="absolute inset-x-0 top-[15.5%] sm:top-[11.5%] lg:top-[10%] z-10 max-w-[1220px] mx-auto px-3 sm:px-8 pointer-events-none select-none"
         aria-hidden="true"
       >
         <svg
           viewBox="0 0 1440 225"
-          className="w-full h-auto overflow-visible"
+          className="w-full h-auto overflow-visible max-sm:scale-[1.34] origin-center"
           preserveAspectRatio="xMidYMin meet"
         >
           <defs>
@@ -142,10 +142,10 @@ export const HeroSection: React.FC = () => {
 
         {/* Bottom & Left Architectural Contrast Scrim (Preserving Pure Sky & Roofline Above) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[56%]"
+          className="absolute inset-x-0 bottom-0 h-[64%] sm:h-[56%]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6,11,20,0) 0%, rgba(6,11,20,0.52) 48%, rgba(5,9,17,0.92) 100%)',
+              'linear-gradient(180deg, rgba(6,11,20,0) 0%, rgba(6,11,20,0.6) 44%, rgba(5,9,17,0.95) 100%)',
           }}
         />
         <div
@@ -158,17 +158,17 @@ export const HeroSection: React.FC = () => {
       </motion.div>
 
       {/* Layer 4: Foreground Overlay Content (Bottom-Left Stack + Bottom-Right Scroll Indicator) */}
-      <div className="relative z-30 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pb-20 sm:pb-28 lg:pb-36 xl:pb-40 pt-16 sm:pt-20">
+      <div className="relative z-30 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pb-10 sm:pb-28 lg:pb-36 xl:pb-40 pt-14 sm:pt-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 sm:gap-8">
           {/* Bottom-Left: Eyebrow Badge + Editorial Headline + Narrative + Curved Dual CTAs */}
-          <div className="max-w-[660px] space-y-3.5 sm:space-y-4">
+          <div className="max-w-[660px] space-y-3 sm:space-y-4">
             {/* Frosted Enterprise Eyebrow Pill Above Headline */}
             <motion.div
               {...fadeUp(0.04)}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/20 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.35)]"
+              className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/20 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.35)]"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#7DD3FC] shrink-0" />
-              <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-white/95 font-heading">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-white/95 font-heading">
                 Enterprise Technology &amp; Advisory
               </span>
             </motion.div>
@@ -176,7 +176,7 @@ export const HeroSection: React.FC = () => {
             {/* Editorial Two-Line Display Headline with Sky-Cyan Gradient Accent */}
             <motion.h1
               {...fadeUp(0.11)}
-              className="font-heading font-bold tracking-[-0.028em] leading-[1.08] text-[29px] sm:text-[38px] lg:text-[44px] xl:text-[50px] text-white"
+              className="font-heading font-bold tracking-[-0.028em] leading-[1.1] sm:leading-[1.08] text-[30px] sm:text-[38px] lg:text-[44px] xl:text-[50px] text-white"
             >
               <span className="block drop-shadow-[0_2px_16px_rgba(5,9,17,0.5)]">
                 Building the Foundation
@@ -192,7 +192,7 @@ export const HeroSection: React.FC = () => {
             {/* Clean Editorial Description */}
             <motion.p
               {...fadeUp(0.18)}
-              className="text-xs sm:text-[15px] text-slate-200/90 font-sans leading-[1.7] max-w-[490px]"
+              className="text-[13px] sm:text-[15px] text-slate-200/90 font-sans leading-[1.6] sm:leading-[1.7] max-w-[360px] sm:max-w-[490px]"
             >
               Strategic Virtual CTO leadership, resilient hybrid cloud infrastructure,
               and audit-ready cybersecurity engineered for mid-market and global
@@ -202,14 +202,14 @@ export const HeroSection: React.FC = () => {
             {/* Dual Curved Pill Action Buttons */}
             <motion.div
               {...fadeUp(0.24)}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1"
             >
               <Link
                 to="/services"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs sm:text-[13.5px] font-semibold font-sans tracking-wide shadow-sm shadow-cygnusa-sky/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-[12.5px] sm:text-[13.5px] font-semibold font-sans tracking-wide whitespace-nowrap shadow-sm shadow-cygnusa-sky/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <span>Explore Services</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
 
               <button
@@ -220,10 +220,10 @@ export const HeroSection: React.FC = () => {
                     source: 'Home Hero Talk to Advisor',
                   })
                 }
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0D131F]/80 hover:bg-[#0D131F]/95 backdrop-blur-md border border-white/25 hover:border-white/40 text-white text-xs sm:text-[13.5px] font-semibold font-sans transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#0D131F]/80 hover:bg-[#0D131F]/95 backdrop-blur-md border border-white/25 hover:border-white/40 text-white text-[12.5px] sm:text-[13.5px] font-semibold font-sans whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 <span>Talk to Advisor</span>
-                <ArrowUpRight className="w-4 h-4 text-[#7DD3FC] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7DD3FC] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </motion.div>
           </div>
