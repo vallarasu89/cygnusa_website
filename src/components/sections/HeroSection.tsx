@@ -5,10 +5,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
-import heroWorkspaceImg from '@/assets/images/hero-workspace.jpg';
 import heroItDatacenterImg from '@/assets/images/hero-it-datacenter.jpg';
-import heroCygnusaEnterpriseImg from '@/assets/images/hero-cygnusa-enterprise.jpg';
-import heroEnterprisePrismImg from '@/assets/images/hero-enterprise-prism.jpg';
+import slotCloudArchitectureImg from '@/assets/images/slot-cloud-architecture.jpg';
+import slotSoftwareGrowthImg from '@/assets/images/slot-software-growth.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,13 +76,16 @@ const Split3DWord: React.FC<{ text: string; reducedMotion: boolean }> = ({
   }
 
   return (
-    <span className="inline-flex flex-wrap text-cygnusa-sky" style={{ perspective: '1000px' }}>
+    <span
+      className="inline-flex flex-wrap text-cygnusa-sky pb-[0.16em] pt-[0.06em] -mb-[0.16em] -mt-[0.06em]"
+      style={{ perspective: '1000px' }}
+    >
       {text.split('').map((char, i) => (
         <motion.span
           key={`${text}-${i}`}
-          initial={{ y: '100%', rotateX: -75, opacity: 0 }}
+          initial={{ y: '85%', rotateX: -75, opacity: 0 }}
           animate={{ y: '0%', rotateX: 0, opacity: 1 }}
-          exit={{ y: '-85%', rotateX: 65, opacity: 0 }}
+          exit={{ y: '-75%', rotateX: 65, opacity: 0 }}
           transition={{
             duration: 0.42,
             delay: i * 0.022,
@@ -98,8 +100,8 @@ const Split3DWord: React.FC<{ text: string; reducedMotion: boolean }> = ({
   );
 };
 
-const SLOT_TWO_IMAGES = [heroItDatacenterImg, heroCygnusaEnterpriseImg];
-const SLOT_THREE_IMAGES = [heroWorkspaceImg, heroEnterprisePrismImg];
+const SLOT_TWO_IMAGES = [slotCloudArchitectureImg, slotSoftwareGrowthImg];
+const SLOT_THREE_IMAGES = [slotSoftwareGrowthImg, slotCloudArchitectureImg];
 
 interface TargetRect {
   left: number;
@@ -252,23 +254,33 @@ export const HeroSection: React.FC = () => {
             <span className="block">solve complex</span>
             <span className="block">
               challenges
-              <span className="inline-block align-middle mx-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-100 shadow-sm -translate-y-[0.06em]">
+              <span
+                aria-hidden="true"
+                className="inline-block align-middle mx-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-200 shadow-sm -translate-y-[0.06em]"
+              >
                 <img
                   src={SLOT_TWO_IMAGES[inlineTick % SLOT_TWO_IMAGES.length]}
-                  alt="Cloud and cybersecurity infrastructure"
+                  alt=""
+                  loading="eager"
+                  decoding="sync"
                   className="w-full h-full object-cover"
                 />
               </span>{' '}
               <span className="text-cygnusa-sky">and help</span>
             </span>
             <span className="block">
-              <span className="inline-block align-middle mr-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-100 shadow-sm -translate-y-[0.06em]">
+              <span
+                aria-hidden="true"
+                className="inline-block align-middle mr-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-200 shadow-sm -translate-y-[0.06em]"
+              >
                 <img
                   src={SLOT_THREE_IMAGES[inlineTick % SLOT_THREE_IMAGES.length]}
-                  alt="Software engineering and global delivery"
+                  alt=""
+                  loading="eager"
+                  decoding="sync"
                   className="w-full h-full object-cover"
                 />
-              </span>
+              </span>{' '}
               <span className="text-cygnusa-sky">businesses thrive.</span>
             </span>
           </h2>
@@ -285,7 +297,7 @@ export const HeroSection: React.FC = () => {
         {!videoFailed && !prefersReducedMotion ? (
           <video
             src="/videos/hero-banner.mp4"
-            poster={heroItDatacenterImg}
+            preload="auto"
             autoPlay
             loop
             muted
@@ -355,7 +367,7 @@ export const HeroSection: React.FC = () => {
         className="relative z-30 w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16 will-change-[opacity,transform]"
       >
         <div className="max-w-[1040px] space-y-6 sm:space-y-8">
-          <h1 className="font-heading font-bold tracking-[-0.032em] leading-[1.05] text-[38px] sm:text-[58px] lg:text-[74px] xl:text-[86px] text-white">
+          <h1 className="font-heading font-bold tracking-[-0.032em] leading-[1.12] text-[38px] sm:text-[58px] lg:text-[74px] xl:text-[86px] text-white">
             <span className="block">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -369,7 +381,7 @@ export const HeroSection: React.FC = () => {
                   {currentMsg.prefix1}
                 </motion.span>
               </AnimatePresence>
-              <span className="inline-block overflow-hidden align-bottom">
+              <span className="inline-block overflow-hidden align-bottom py-2 -my-2">
                 <AnimatePresence mode="wait">
                   <Split3DWord
                     key={currentMsg.accent1}
@@ -393,7 +405,7 @@ export const HeroSection: React.FC = () => {
                   {currentMsg.prefix2}
                 </motion.span>
               </AnimatePresence>
-              <span className="inline-block overflow-hidden align-bottom">
+              <span className="inline-block overflow-hidden align-bottom py-2 -my-2">
                 <AnimatePresence mode="wait">
                   <Split3DWord
                     key={currentMsg.accent2}
