@@ -2,7 +2,6 @@ import React from 'react';
 import { SEO } from '@/seo/SEO';
 import { getOrganizationSchema, getWebsiteSchema } from '@/seo/schema';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { CertificationsStripSection } from '@/components/sections/CertificationsStripSection';
 import { PlatformCapabilitiesSection } from '@/components/sections/PlatformCapabilitiesSection';
 import { TrustSection } from '@/components/sections/TrustSection';
 import { CapabilitiesShowcaseSection } from '@/components/sections/CapabilitiesShowcaseSection';
@@ -30,11 +29,8 @@ export const Home: React.FC = () => {
         structuredData={homeStructuredData}
       />
 
-      {/* 1. Full-Bleed Enterprise Hero Banner */}
+      {/* 1. Full-Bleed Enterprise Hero -> Morphs into Editorial Impact Statement */}
       <HeroSection />
-
-      {/* 2. Accredited ISO Certification Badges Strip */}
-      <CertificationsStripSection />
 
       {/* 3. Platform Capabilities (2x2 Full-Bleed Overlay Showcase) */}
       <PlatformCapabilitiesSection />

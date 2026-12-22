@@ -109,15 +109,26 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('cygnusa:subnav-sticky', handleSubNavSticky);
   }, []);
 
-  // Scroll detection for sticky header transition
+  // Scroll detection: keep transparent white header until the hero banner exits
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 36);
+      const heroEl = document.querySelector('[data-hero-banner="true"]');
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        const isHeroLight = heroEl.getAttribute('data-hero-light') === 'true';
+        setIsScrolled(isHeroLight || rect.bottom <= 84);
+      } else {
+        setIsScrolled(window.scrollY > 36);
+      }
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [location.pathname]);
 
   const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
     const hasSubNav = Boolean(item.categories && item.categories.length > 0);

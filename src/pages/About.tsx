@@ -104,21 +104,29 @@ export const About: React.FC = () => {
     },
   ];
 
-  const certifications = [
+  const certifications: Array<{
+    code: string;
+    title: string;
+    desc: string;
+    badge?: string;
+  }> = [
     {
       code: 'ISO/IEC 27001:2022',
       title: 'Information Security Management System (ISMS)',
       desc: 'Certified security frameworks safeguarding enterprise data, intellectual property, and client confidentiality.',
+      badge: '/logos/iso-27001-badge.png',
     },
     {
       code: 'ISO 20000-1:2018',
       title: 'IT Service Management System (ITSM)',
       desc: 'Standardized SLA delivery, incident governance, and continuous service improvement operations.',
+      badge: '/logos/iso-20000-badge.png',
     },
     {
       code: 'ISO 9001:2015',
       title: 'Quality Management System (QMS)',
       desc: 'Enterprise-grade software delivery, rigorous QA benchmarks, and structured engineering workflows.',
+      badge: '/logos/iso-9001-badge.png',
     },
     {
       code: '#StartupIndia',
@@ -566,9 +574,20 @@ export const About: React.FC = () => {
                   className="pointer-events-none absolute inset-y-0 left-[-60%] z-10 w-2/5 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100"
                 />
                 <div className="relative z-10">
-                  <div className="w-10 h-10 rounded-[5px] bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green group-hover:bg-cygnusa-green group-hover:text-white group-hover:scale-110 transition-all duration-300 mb-4">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
+                  {cert.badge ? (
+                    <div className="w-16 h-16 flex items-center justify-center mb-4">
+                      <img
+                        src={cert.badge}
+                        alt={`${cert.code} Certified`}
+                        className="w-full h-full object-contain drop-shadow-sm select-none"
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-10 h-10 rounded-[5px] bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green group-hover:bg-cygnusa-green group-hover:text-white group-hover:scale-110 transition-all duration-300 mb-4">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                  )}
                   <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-green block mb-1.5 font-heading">
                     {cert.code}
                   </span>
