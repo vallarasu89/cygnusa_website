@@ -31,14 +31,16 @@ interface ChatMessage {
 const API_BASE_URL =
   (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL || '';
 
-const SUGGESTED_PROMPTS = [
+const DEFAULT_SUGGESTED_PROMPTS = [
   'What services do you offer?',
-  'What industries do you serve?',
-  'What is IT as a Service?',
-  'How can I contact CYGNUSA?',
+  'Tell me about your products.',
+  'How does your solution work?',
+  'How can I contact support?',
 ];
 
-const WELCOME_MESSAGE = 'Hello! Welcome to CYGNUSA. How can I help you today?';
+const DEFAULT_WELCOME_MESSAGE = 'Hello! How can I help you today?';
+const DEFAULT_BOT_NAME = 'AI Assistant';
+const DEFAULT_BRAND_NAME = 'Knowledge Assistant';
 const SLEEP_TIMEOUT_MS = 15000;
 const MAX_INPUT_CHARS = 500;
 
@@ -87,11 +89,16 @@ export const ChatbotWidget: React.FC = () => {
     }
     return `sess-${Date.now()}`;
   });
+  const [botName, setBotName] = useState(DEFAULT_BOT_NAME);
+  const [brandName, setBrandName] = useState(DEFAULT_BRAND_NAME);
+  const [welcomeMessage, setWelcomeMessage] = useState(DEFAULT_WELCOME_MESSAGE);
+  const [suggestedPrompts, setSuggestedPrompts] = useState<string[]>(DEFAULT_SUGGESTED_PROMPTS);
+  const [widgetVisible, setWidgetVisible] = useState(true);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
       role: 'assistant',
-      content: WELCOME_MESSAGE,
+      content: DEFAULT_WELCOME_MESSAGE,
       mood: 'idle',
     },
   ]);
@@ -101,6 +108,44 @@ export const ChatbotWidget: React.FC = () => {
   const typingTimerRef = useRef<number | undefined>(undefined);
   const sleepTimerRef = useRef<number | undefined>(undefined);
   const moodResetTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadConfig = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/chatbot/health`);
+        const raw = await res.text();
+        if (!res.ok || !raw) return;
+        const payload = JSON.parse(raw);
+        const data = payload?.data;
+        if (!data || cancelled) return;
+
+        if (data.chatbotEnabled === false || data.widgetPublic === false) {
+          setWidgetVisible(false);
+          return;
+        }
+        setWidgetVisible(true);
+        if (data.botName) setBotName(String(data.botName));
+        if (data.brandName) setBrandName(String(data.brandName));
+        if (Array.isArray(data.suggestedPrompts) && data.suggestedPrompts.length > 0) {
+          setSuggestedPrompts(data.suggestedPrompts.map(String));
+        }
+        if (data.welcomeMessage) {
+          const nextWelcome = String(data.welcomeMessage);
+          setWelcomeMessage(nextWelcome);
+          setMessages((prev) =>
+            prev.map((m) => (m.id === 'welcome' ? { ...m, content: nextWelcome } : m)),
+          );
+        }
+      } catch {
+        // Keep defaults if config fetch fails
+      }
+    };
+    void loadConfig();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (listRef.current) {
@@ -269,13 +314,21 @@ export const ChatbotWidget: React.FC = () => {
           message: trimmed,
           conversationId,
           sessionId,
-          pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://cygnusa.in/',
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
         }),
       });
 
-      const payload = await res.json();
+      const rawText = await res.text();
+      let payload: any = null;
+      if (rawText) {
+        try {
+          payload = JSON.parse(rawText);
+        } catch {
+          payload = null;
+        }
+      }
       if (!res.ok || !payload?.success) {
-        throw new Error(payload?.message || 'Unable to get a response right now.');
+        throw new Error(payload?.message || `Unable to get a response right now (${res.status}).`);
       }
 
       const data = payload.data;
@@ -354,8 +407,10 @@ export const ChatbotWidget: React.FC = () => {
     setResponseMood(null);
     setIsSleeping(false);
     resetSleepTimer();
-    setMessages([{ id: 'welcome', role: 'assistant', content: WELCOME_MESSAGE, mood: 'idle' }]);
+    setMessages([{ id: 'welcome', role: 'assistant', content: welcomeMessage, mood: 'idle' }]);
   };
+
+  if (!widgetVisible) return null;
 
   // Priority order for active header mood:
   // loading -> thinking | typing input -> typing | error -> sad | explicit response mood (happy/wave/sad/success) | idle > 15s -> sleep | default -> idle
@@ -377,14 +432,14 @@ export const ChatbotWidget: React.FC = () => {
       ? 'Listening...'
       : isSleeping
         ? 'Resting (type to wake)'
-        : 'Verified CYGNUSA Knowledge';
+        : 'Verified Knowledge Base';
 
   return (
     <div id="cygnusa-chatbot-root">
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="Open CA AI Assistant"
+        aria-label={`Open ${botName}`}
         aria-expanded={isOpen}
         className={`cg-fab ${isOpen ? 'cg-fab--hidden' : ''}`}
       >
@@ -396,7 +451,7 @@ export const ChatbotWidget: React.FC = () => {
       </button>
       {!isOpen && (
         <div className={`cg-tooltip ${isFabGreeting ? 'cg-tooltip--greet' : ''}`}>
-          Ask Cygbot AI
+          Ask {botName}
         </div>
       )}
 
@@ -436,7 +491,7 @@ export const ChatbotWidget: React.FC = () => {
               )}
             </div>
             <div>
-              <div className="cg-panel__title">Cygbot AI Assistant</div>
+              <div className="cg-panel__title">{botName}</div>
               <div className="cg-panel__subtitle">{statusText}</div>
             </div>
           </div>
@@ -560,7 +615,7 @@ export const ChatbotWidget: React.FC = () => {
             <div className="cg-suggestions">
               <div className="cg-suggestions__label">Quick questions</div>
               <div className="cg-suggestions__chips">
-                {SUGGESTED_PROMPTS.map((prompt, idx) => (
+                {suggestedPrompts.map((prompt, idx) => (
                   <button
                     key={prompt}
                     type="button"
@@ -615,7 +670,7 @@ export const ChatbotWidget: React.FC = () => {
                   void sendMessage(input);
                 }
               }}
-              placeholder="Ask about CYGNUSA..."
+              placeholder={`Ask ${brandName}...`}
               maxLength={MAX_INPUT_CHARS}
               className="cg-input"
             />
@@ -630,7 +685,7 @@ export const ChatbotWidget: React.FC = () => {
           </div>
           <div className="cg-panel__brand-footer">
             <span>
-              Powered by <strong>CYGNUSA Technologies</strong>
+              Powered by <strong>{brandName}</strong>
             </span>
             {input.length > 0 && (
               <span className="ml-2 opacity-75">
