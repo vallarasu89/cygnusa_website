@@ -463,7 +463,7 @@ export const Careers: React.FC = () => {
                       src={card.image}
                       alt={card.title}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-void/60 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-4 w-9 h-9 rounded-lg bg-white/95 text-cygnusa-sky flex items-center justify-center shadow-sm">

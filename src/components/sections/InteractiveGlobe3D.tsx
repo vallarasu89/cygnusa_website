@@ -641,7 +641,7 @@ export const InteractiveGlobe3D: React.FC = () => {
         {/* Left Column: 3D Real-World Earth Viewport (6 cols) */}
         <div
           onDoubleClick={toggleAutoRotate}
-          className="lg:col-span-6 relative w-full aspect-square max-w-[520px] mx-auto flex items-center justify-center select-none"
+          className="lg:col-span-6 relative w-full aspect-square max-w-[300px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[520px] mx-auto flex items-center justify-center select-none"
         >
           <div
             className="absolute inset-8 rounded-full bg-radial from-sky-100/70 via-transparent to-transparent blur-2xl pointer-events-none"
@@ -654,8 +654,8 @@ export const InteractiveGlobe3D: React.FC = () => {
             style={{ touchAction: 'pan-y' }}
             aria-label="Interactive 3D Real World Earth demonstrating CYGNUSA global delivery"
           />
-          <div className="absolute -bottom-1 text-center w-full pointer-events-none z-20">
-            <span className="text-[11px] uppercase tracking-wider text-cygnusa-mist bg-cygnusa-ether-slate px-4 py-1.5 rounded-full border border-cygnusa-border shadow-subtle">
+          <div className="absolute -bottom-2 sm:-bottom-1 text-center w-full px-2 pointer-events-none z-20">
+            <span className="inline-block text-[9px] sm:text-[11px] uppercase tracking-wider text-cygnusa-mist bg-cygnusa-ether-slate px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-cygnusa-border shadow-subtle whitespace-nowrap">
               Drag to explore · Double-click to resume rotation
             </span>
           </div>

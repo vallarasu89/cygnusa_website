@@ -8,7 +8,7 @@ import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
-import { Check, Smartphone, Users } from 'lucide-react';
+import { Check, ExternalLink, Smartphone, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import solutionsHeroImg from '@/assets/images/solutions-hero.jpg';
 
@@ -28,6 +28,7 @@ const PRODUCTS = [
       'CRM & contact export integration for sales teams',
     ],
     image: '/images/products/flipintro.jpg',
+    url: 'https://flipintro-uat.cygnusa.in/',
   },
   {
     id: 'workforce',
@@ -44,6 +45,7 @@ const PRODUCTS = [
       'Role-based access control & audit-ready payroll exports',
     ],
     image: '/images/products/workforce.png',
+    url: 'https://hrms.cygnusa.in/',
   },
 ];
 
@@ -100,7 +102,7 @@ export const Products: React.FC = () => {
                         src={product.image}
                         alt={product.name}
                         loading="lazy"
-                        className="w-full h-[280px] sm:h-[340px] object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-auto max-h-[460px] object-contain bg-slate-50 group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cygnusa-void/90 text-white text-xs font-semibold shadow-md">
                         <Icon className="w-3.5 h-3.5 text-cygnusa-sky" />
@@ -150,7 +152,7 @@ export const Products: React.FC = () => {
                       </ul>
                     </div>
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Button
                         onClick={() =>
                           openEnquiry({
@@ -165,6 +167,15 @@ export const Products: React.FC = () => {
                       >
                         Request {product.name} Demo
                       </Button>
+                      <a
+                        href={product.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-cygnusa-border bg-white hover:border-cygnusa-sky hover:text-cygnusa-sky text-cygnusa-void text-sm font-semibold transition-colors duration-200"
+                      >
+                        <span>Visit Platform</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
                     </div>
                   </Reveal>
                 </div>

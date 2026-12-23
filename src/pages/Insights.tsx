@@ -10,7 +10,6 @@ import { INSIGHTS, InsightItem } from '@/data/insights';
 import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import GooeyNav from '@/components/common/GooeyNav';
 import insightsHeroImg from '@/assets/images/insights-hero.jpg';
 import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
 import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
@@ -123,16 +122,25 @@ export const Insights: React.FC = () => {
         <Container>
           {/* Category Filters + Search */}
           <div className="bg-white p-4 sm:p-5 rounded-2xl border border-cygnusa-border shadow-subtle mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <GooeyNav
-              items={categories.map((cat) => ({ label: cat }))}
-              activeIndex={Math.max(0, categories.indexOf(selectedCategory))}
-              onChange={(_, item) => handleSelectCategory(item.label)}
-              theme="light"
-              color="#1E3A8A"
-              activeTextColor="#ffffff"
-              size="sm"
-              frame={true}
-            />
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-full">
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => handleSelectCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#1E3A8A] text-white shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="relative w-full lg:w-72">
               <Search className="w-4 h-4 text-cygnusa-mist absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -224,7 +232,8 @@ export const Insights: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="bg-white border border-cygnusa-border rounded-2xl p-12 text-center space-y-4">
+
+<div className="bg-white border border-cygnusa-border rounded-2xl p-12 text-center space-y-4">
               <p className="text-sm text-cygnusa-mist font-sans">
                 No insights matched your current filter or search query.
               </p>

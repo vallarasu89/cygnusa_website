@@ -1,199 +1,479 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Container } from '@/components/layout/Container';
-import { ArrowRight, Cloud, Globe, Play, ShieldCheck } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
+import heroItDatacenterImg from '@/assets/images/hero-it-datacenter.jpg';
+import slotCloudArchitectureImg from '@/assets/images/slot-cloud-architecture.jpg';
+import slotSoftwareGrowthImg from '@/assets/images/slot-software-growth.jpg';
 
-const TRUST_INDICATORS = [
-  { icon: ShieldCheck, label: 'ISO 27001, 20000-1 & 9001 Certified' },
-  { icon: Cloud, label: 'Cloud & AI First Methodology' },
-  { icon: Globe, label: 'Global Delivery Model' },
+gsap.registerPlugin(ScrollTrigger);
+
+const HERO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const CYCLE_INTERVAL_MS = 4200;
+
+const HERO_MESSAGES = [
+  {
+    id: 'clarity',
+    prefix1: 'Turning',
+    accent1: 'complexity',
+    prefix2: 'into',
+    accent2: 'clarity.',
+    linkLabel: 'Book a Strategy Call',
+    isEnquiry: true,
+    href: '/contact',
+  },
+  {
+    id: 'cloud',
+    prefix1: 'Scaling',
+    accent1: 'enterprise',
+    prefix2: 'with',
+    accent2: 'resilient cloud.',
+    linkLabel: 'Managed IT & Cloud',
+    isEnquiry: false,
+    href: '/services/managed-it-cloud',
+  },
+  {
+    id: 'security',
+    prefix1: 'Protecting',
+    accent1: 'your data',
+    prefix2: 'with',
+    accent2: 'zero-trust security.',
+    linkLabel: 'Security & Compliance',
+    isEnquiry: false,
+    href: '/services/security-compliance',
+  },
+  {
+    id: 'software',
+    prefix1: 'Accelerating',
+    accent1: 'growth',
+    prefix2: 'with',
+    accent2: 'modern software.',
+    linkLabel: 'Software Engineering',
+    isEnquiry: false,
+    href: '/services/software-engineering',
+  },
+  {
+    id: 'vcto',
+    prefix1: 'Connecting',
+    accent1: 'your vision',
+    prefix2: 'with',
+    accent2: 'senior CTOs.',
+    linkLabel: 'Virtual CTO Advisory',
+    isEnquiry: false,
+    href: '/services/virtual-cto',
+  },
 ] as const;
 
-export const HeroSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const { openEnquiry } = useEnquiryModal();
+const Split3DWord: React.FC<{ text: string; reducedMotion: boolean }> = ({
+  text,
+  reducedMotion,
+}) => {
+  if (reducedMotion) {
+    return <span className="text-cygnusa-sky">{text}</span>;
+  }
 
   return (
-    <section className="relative bg-cygnusa-cosmic text-white pt-28 pb-24 sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32 overflow-hidden">
-      {/* CYGNUSA Brand Base Gradient with Bright Sky Highlight */}
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-[#152C6B] via-cygnusa-cosmic to-cygnusa-sky/45 pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Subtle Breathing Sky Ambient Glow */}
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { opacity: [0.35, 0.65, 0.35], scale: [1, 1.06, 1] }
-        }
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -left-24 top-10 w-[480px] h-[480px] rounded-full bg-cygnusa-sky/10 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Desktop Full-Bleed Enterprise Data Center Photography (Seamless Left Dissolve) */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.01 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-        className="hidden lg:block absolute inset-0 pointer-events-none select-none"
-        aria-hidden="true"
-      >
-        <img
-          src="/images/hero/hero-enterprise-rich.jpg"
-          alt=""
-          className="w-full h-full object-cover object-right-bottom"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 24%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,1) 70%)',
-            maskImage:
-              'linear-gradient(to right, transparent 24%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 58%, rgba(0,0,0,1) 70%)',
+    <span
+      className="inline-flex flex-wrap text-cygnusa-sky pb-[0.16em] pt-[0.06em] -mb-[0.16em] -mt-[0.06em]"
+      style={{ perspective: '1000px' }}
+    >
+      {text.split('').map((char, i) => (
+        <motion.span
+          key={`${text}-${i}`}
+          initial={{ y: '85%', rotateX: -75, opacity: 0 }}
+          animate={{ y: '0%', rotateX: 0, opacity: 1 }}
+          exit={{ y: '-75%', rotateX: 65, opacity: 0 }}
+          transition={{
+            duration: 0.42,
+            delay: i * 0.022,
+            ease: HERO_EASE,
           }}
-          loading="eager"
-          decoding="async"
-        />
-        {/* Reduced CYGNUSA sky-blue atmospheric overlay */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-cygnusa-sky/10 via-transparent to-transparent" />
-        {/* Top navbar contrast & bottom edge blend */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A1E4A]/55 via-transparent via-30% to-cygnusa-cosmic/20" />
-      </motion.div>
+          className="inline-block origin-bottom will-change-transform"
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
 
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column – Content (55%) */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-6 text-left"
-          >
-            {/* Eyebrow Heading */}
-            <div className="inline-flex items-center gap-3">
-              <span className="w-8 h-[2px] bg-cygnusa-sky rounded-full shrink-0" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs font-semibold font-sans uppercase tracking-[0.2em] text-cygnusa-ether/90">
-                Enterprise Technology &amp; Cloud Infrastructure
-              </span>
-            </div>
+const SLOT_TWO_IMAGES = [slotCloudArchitectureImg, slotSoftwareGrowthImg];
+const SLOT_THREE_IMAGES = [slotSoftwareGrowthImg, slotCloudArchitectureImg];
 
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[52px] xl:text-[56px] font-bold font-heading tracking-tight leading-[1.16] text-white max-w-2xl">
-              Building the foundation for{' '}
-              <span className="text-cygnusa-sky block sm:inline">what&apos;s next</span>
-            </h1>
+interface TargetRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  heroWidth: number;
+  heroHeight: number;
+}
 
-            {/* Description */}
-            <p className="text-base sm:text-[17px] text-cygnusa-ether/85 font-sans leading-[1.7] max-w-xl">
-              Mission-critical cloud infrastructure, audit-ready cybersecurity, and strategic technology leadership engineered for fast-growing mid-market enterprises.
-            </p>
+export const HeroSection: React.FC = () => {
+  const heroRef = useRef<HTMLElement>(null);
+  const targetSlotRef = useRef<HTMLSpanElement>(null);
+  const mediaBoxRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  const heroTextRef = useRef<HTMLDivElement>(null);
+  const editorialRef = useRef<HTMLDivElement>(null);
+  const targetRectRef = useRef<TargetRect | null>(null);
 
-            {/* Trust Indicators */}
-            <div className="pt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {TRUST_INDICATORS.map(({ icon: Icon, label }) => (
-                <div key={label} className="inline-flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-full border border-cygnusa-sky/30 bg-cygnusa-cosmic/40 flex items-center justify-center text-cygnusa-sky shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span className="text-xs sm:text-sm font-medium font-sans text-cygnusa-ether/90">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const { openEnquiry } = useEnquiryModal();
 
-            {/* CTA Buttons */}
-            <div className="pt-3 flex flex-wrap items-center gap-5 sm:gap-6">
-              <button
-                type="button"
-                onClick={() => openEnquiry({ source: 'Hero Banner CTA' })}
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-sm font-semibold font-sans tracking-wide shadow-lg shadow-cygnusa-sky/25 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/60 cursor-pointer"
-              >
-                <span>Book a Consultation</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
-              </button>
+  const [inlineTick, setInlineTick] = useState(0);
+  const [msgIndex, setMsgIndex] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
 
-              <Link
-                to="/services"
-                className="group inline-flex items-center gap-3 text-sm font-semibold font-sans text-white hover:text-cygnusa-sky transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/60 rounded-full pr-2"
-              >
-                <span className="w-10 h-10 rounded-full border border-cygnusa-sky/35 bg-cygnusa-cosmic/40 group-hover:border-cygnusa-sky group-hover:bg-cygnusa-sky/20 flex items-center justify-center transition-all duration-200">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5 text-white group-hover:text-cygnusa-sky transition-colors" />
-                </span>
-                <span>Explore the platform</span>
-              </Link>
+  const currentMsg = HERO_MESSAGES[msgIndex];
 
-              <a
-                href="#capabilities"
-                className="text-sm font-medium font-sans text-cygnusa-ether/90 hover:text-white underline underline-offset-4 decoration-cygnusa-sky/40 hover:decoration-cygnusa-sky transition-colors"
-              >
-                Watch overview
-              </a>
-            </div>
-          </motion.div>
+  const measureSlot = useCallback(() => {
+    const heroEl = heroRef.current;
+    const slotEl = targetSlotRef.current;
+    if (!heroEl || !slotEl) return;
+    const hRect = heroEl.getBoundingClientRect();
+    const sRect = slotEl.getBoundingClientRect();
+    targetRectRef.current = {
+      left: sRect.left - hRect.left,
+      top: sRect.top - hRect.top,
+      width: sRect.width,
+      height: sRect.height,
+      heroWidth: hRect.width,
+      heroHeight: hRect.height,
+    };
+  }, []);
 
-          {/* Right Column (Desktop): Clean Breathing Room for Integrated Banner Visual */}
-          <div className="hidden lg:block lg:col-span-5 relative min-h-[380px]" />
+  // Zero-rerender GPU scroll choreography: shrinks hero media straight into "Together [slot], we"
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    if (prefersReducedMotion || !mq.matches) return;
 
-          {/* Mobile & Tablet Banner Visual */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden"
-          >
-            <div className="relative rounded-2xl overflow-hidden border border-cygnusa-sky/25 shadow-2xl aspect-[16/9] bg-cygnusa-cosmic-navy">
-              <img
-                src="/images/hero/hero-enterprise-rich.jpg"
-                alt="CYGNUSA cloud, cybersecurity, and engineering team"
-                className="w-full h-full object-cover object-right"
-                loading="eager"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/45 via-transparent to-transparent pointer-events-none" />
-            </div>
-          </motion.div>
-        </div>
-      </Container>
+    const container = heroRef.current;
+    if (!container) return;
 
-      {/* Subtle CYGNUSA Brand Curved Gradient Shape at Bottom */}
+    const raf = window.requestAnimationFrame(measureSlot);
+    window.addEventListener('resize', measureSlot);
+
+    const applyProgress = (p: number) => {
+      const easeP = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const tr = targetRectRef.current;
+
+      if (mediaBoxRef.current && tr) {
+        const tx = tr.left * easeP;
+        const ty = tr.top * easeP;
+        const sx = 1 + (tr.width / tr.heroWidth - 1) * easeP;
+        const sy = 1 + (tr.height / tr.heroHeight - 1) * easeP;
+        mediaBoxRef.current.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sx}, ${sy})`;
+        mediaBoxRef.current.style.borderRadius = `${(easeP * 10).toFixed(1)}px`;
+      }
+
+      if (scrimRef.current) {
+        scrimRef.current.style.opacity = String(Math.max(0, 1 - p * 2.4));
+      }
+
+      const overlayOpacity = Math.max(0, 1 - p * 3.4);
+      if (heroTextRef.current) {
+        heroTextRef.current.style.opacity = String(overlayOpacity);
+        heroTextRef.current.style.transform = `translate3d(0, ${-p * 55}px, 0)`;
+        heroTextRef.current.style.pointerEvents = overlayOpacity < 0.08 ? 'none' : 'auto';
+      }
+
+      if (editorialRef.current) {
+        const edOpacity = Math.max(0, Math.min(1, (p - 0.32) / 0.4));
+        editorialRef.current.style.opacity = String(edOpacity);
+        editorialRef.current.style.transform = `translate3d(0, ${(1 - edOpacity) * 18}px, 0)`;
+        editorialRef.current.style.pointerEvents = edOpacity > 0.5 ? 'auto' : 'none';
+      }
+
+      container.setAttribute('data-hero-light', p >= 0.25 ? 'true' : 'false');
+    };
+
+    const st = ScrollTrigger.create({
+      trigger: container,
+      start: 'top top',
+      end: '+=1500',
+      pin: true,
+      scrub: 1.15,
+      onUpdate: (self) => applyProgress(self.progress),
+      onRefresh: measureSlot,
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measureSlot);
+      st.kill();
+    };
+  }, [prefersReducedMotion, measureSlot]);
+
+  // Cycle headline & link content smoothly over the single video backdrop
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setMsgIndex((prev) => (prev + 1) % HERO_MESSAGES.length);
+    }, CYCLE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  // Cycle inline media slots 2 & 3 on white editorial view
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setInlineTick((prev) => prev + 1);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  return (
+    <section
+      ref={heroRef}
+      data-hero-banner="true"
+      data-hero-light="false"
+      aria-label="CYGNUSA Technologies Hero"
+      className="relative -mt-[72px] pt-[72px] h-[100svh] min-h-[640px] max-h-[980px] w-full flex flex-col justify-center overflow-hidden bg-white text-white"
+    >
+      {/* Layer A: White Editorial Impact Statement (Revealed around the shrinking video/photo) */}
       <div
-        className="absolute inset-x-0 bottom-0 h-20 sm:h-28 pointer-events-none select-none overflow-hidden z-10"
+        ref={editorialRef}
+        style={{ opacity: 0, pointerEvents: 'none' }}
+        className="hidden md:flex absolute inset-0 z-10 items-center bg-white text-[#0F172A] pt-[72px] will-change-[opacity,transform]"
+      >
+        <div className="w-full max-w-[1280px] mx-auto px-8 lg:px-16">
+          <h2 className="font-heading font-bold tracking-[-0.032em] leading-[1.15] text-[44px] lg:text-[64px] xl:text-[76px] text-[#0F172A]">
+            <span className="block">
+              Together
+              <span
+                ref={targetSlotRef}
+                aria-hidden="true"
+                className="inline-block align-middle mx-3 relative w-[1.85em] h-[1.05em] -translate-y-[0.06em]"
+              />
+              , we
+            </span>
+            <span className="block">solve complex</span>
+            <span className="block">
+              challenges
+              <span
+                aria-hidden="true"
+                className="inline-block align-middle mx-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-200 shadow-sm -translate-y-[0.06em]"
+              >
+                <img
+                  src={SLOT_TWO_IMAGES[inlineTick % SLOT_TWO_IMAGES.length]}
+                  alt=""
+                  loading="eager"
+                  decoding="sync"
+                  className="w-full h-full object-cover"
+                />
+              </span>{' '}
+              <span className="text-cygnusa-sky">and help</span>
+            </span>
+            <span className="block">
+              <span
+                aria-hidden="true"
+                className="inline-block align-middle mr-3 relative w-[1.85em] h-[1.05em] rounded-lg overflow-hidden bg-slate-200 shadow-sm -translate-y-[0.06em]"
+              >
+                <img
+                  src={SLOT_THREE_IMAGES[inlineTick % SLOT_THREE_IMAGES.length]}
+                  alt=""
+                  loading="eager"
+                  decoding="sync"
+                  className="w-full h-full object-cover"
+                />
+              </span>{' '}
+              <span className="text-cygnusa-sky">businesses thrive.</span>
+            </span>
+          </h2>
+        </div>
+      </div>
+
+      {/* Layer B: Single Focused Hero Video (with automatic animated image fallback) */}
+      <div
+        ref={mediaBoxRef}
+        style={{ transformOrigin: 'top left' }}
+        className="absolute inset-0 z-20 pointer-events-none select-none overflow-hidden bg-[#0A0D14] shadow-xl will-change-transform"
         aria-hidden="true"
       >
-        <motion.svg
-          animate={prefersReducedMotion ? undefined : { x: [0, -24, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          viewBox="0 0 1440 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="-mx-6 w-[calc(100%+48px)] h-full"
-        >
-          <defs>
-            <linearGradient id="cygnusa-hero-wave-1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.38" />
-              <stop offset="50%" stopColor="#0EA5E9" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0.3" />
-            </linearGradient>
-            <linearGradient id="cygnusa-hero-wave-2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.24" />
-              <stop offset="55%" stopColor="#F0F9FF" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.32" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 44C260 12 540 96 860 72C1120 52 1290 22 1440 36V120H0V44Z"
-            fill="url(#cygnusa-hero-wave-1)"
+        {!videoFailed && !prefersReducedMotion ? (
+          <video
+            src="/videos/hero-banner.mp4"
+            preload="auto"
+            autoPlay
+            loop
+            muted
+            playsInline
+            onError={() => setVideoFailed(true)}
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <path
-            d="M0 72C320 108 620 24 980 58C1190 78 1340 86 1440 68V120H0V72Z"
-            fill="url(#cygnusa-hero-wave-2)"
+        ) : (
+          <motion.img
+            src={heroItDatacenterImg}
+            alt=""
+            initial={prefersReducedMotion ? false : { scale: 1.1 }}
+            animate={
+              prefersReducedMotion
+                ? undefined
+                : { scale: [1.02, 1.09, 1.02], x: ['0%', '-2%', '0%'] }
+            }
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+            loading="eager"
+            decoding="sync"
           />
-        </motion.svg>
+        )}
+
+        {/* Subtle Cinema Light Sweep */}
+        {!prefersReducedMotion && (
+          <motion.div
+            animate={{ x: ['-65%', '125%'] }}
+            transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute inset-y-0 w-[45%] pointer-events-none mix-blend-screen opacity-35"
+            style={{
+              background:
+                'linear-gradient(105deg, transparent 0%, rgba(56,189,248,0.16) 45%, rgba(255,255,255,0.12) 55%, transparent 100%)',
+            }}
+          />
+        )}
+
+        {/* Dark Scrim (Fades out smoothly as video/photo shrinks to center) */}
+        <div ref={scrimRef} className="absolute inset-0 pointer-events-none will-change-opacity">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(105deg, rgba(8,12,20,0.86) 0%, rgba(8,12,20,0.54) 52%, rgba(8,12,20,0.28) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-[140px]"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(8,12,20,0.68) 0%, rgba(8,12,20,0) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-44"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(8,12,20,0) 0%, rgba(8,12,20,0.84) 100%)',
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Layer C: Split-Letter Rotating Headline & Direct Link (No Bottom Carousel) */}
+      <div
+        ref={heroTextRef}
+        className="relative z-30 w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16 will-change-[opacity,transform]"
+      >
+        <div className="max-w-[1040px] space-y-6 sm:space-y-8">
+          <h1 className="font-heading font-bold tracking-[-0.032em] leading-[1.12] text-[38px] sm:text-[58px] lg:text-[74px] xl:text-[86px] text-white">
+            <span className="block">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentMsg.prefix1}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, ease: HERO_EASE }}
+                  className="inline-block mr-3 sm:mr-4"
+                >
+                  {currentMsg.prefix1}
+                </motion.span>
+              </AnimatePresence>
+              <span className="inline-block overflow-hidden align-bottom py-2 -my-2">
+                <AnimatePresence mode="wait">
+                  <Split3DWord
+                    key={currentMsg.accent1}
+                    text={currentMsg.accent1}
+                    reducedMotion={prefersReducedMotion}
+                  />
+                </AnimatePresence>
+              </span>
+            </span>
+
+            <span className="block mt-1">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={currentMsg.prefix2}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+                  transition={{ duration: 0.3, ease: HERO_EASE }}
+                  className="inline-block mr-3 sm:mr-4"
+                >
+                  {currentMsg.prefix2}
+                </motion.span>
+              </AnimatePresence>
+              <span className="inline-block overflow-hidden align-bottom py-2 -my-2">
+                <AnimatePresence mode="wait">
+                  <Split3DWord
+                    key={currentMsg.accent2}
+                    text={currentMsg.accent2}
+                    reducedMotion={prefersReducedMotion}
+                  />
+                </AnimatePresence>
+              </span>
+            </span>
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-6 pt-1">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentMsg.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                transition={{ duration: 0.35, ease: HERO_EASE }}
+              >
+                {currentMsg.isEnquiry ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openEnquiry({
+                        topic: 'Enterprise Technology Advisory',
+                        source: 'Home Hero Primary Link',
+                      })
+                    }
+                    className="group inline-flex items-center gap-2.5 text-xl sm:text-2xl font-bold font-heading text-white hover:text-cygnusa-sky transition-colors cursor-pointer"
+                  >
+                    <span>{currentMsg.linkLabel}</span>
+                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200 group-hover:translate-x-1.5" />
+                  </button>
+                ) : (
+                  <Link
+                    to={currentMsg.href}
+                    className="group inline-flex items-center gap-2.5 text-xl sm:text-2xl font-bold font-heading text-white hover:text-cygnusa-sky transition-colors"
+                  >
+                    <span>{currentMsg.linkLabel}</span>
+                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200 group-hover:translate-x-1.5" />
+                  </Link>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            <button
+              type="button"
+              onClick={() =>
+                openEnquiry({
+                  topic: 'Enterprise Technology Advisory',
+                  source: 'Home Hero Talk to Our Experts',
+                })
+              }
+              className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/40 hover:border-cygnusa-sky bg-white/5 hover:bg-cygnusa-sky text-white text-sm font-semibold font-sans transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              />
+              <span className="relative z-10">Talk to Our Experts</span>
+              <ArrowUpRight className="relative z-10 w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );
 };
+
+export default HeroSection;

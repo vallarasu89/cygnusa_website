@@ -30,11 +30,11 @@ export const Footer: React.FC = () => {
         className="absolute -top-32 right-0 w-96 h-96 rounded-full bg-cygnusa-sky/10 blur-3xl pointer-events-none"
       />
 
-      <Container className="relative z-10 pt-16 pb-10">
+      <Container className="relative z-10 pt-12 pb-8 sm:pt-16 sm:pb-10">
         {/* Main 12-Column Enterprise Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-white/10">
           {/* Left Brand & Direct Contact (4 cols) */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block" aria-label="CYGNUSA Technologies">
               <img
                 src="/logos/cygnusa-logo-white.png"
@@ -255,9 +255,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4 text-center sm:text-left">
           <p>© {new Date().getFullYear()} CYGNUSA Technologies Private Limited. All Rights Reserved.</p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
             <span className="text-slate-400">CIN: U72900TN2020PTC135633</span>
             <Link to="/terms" className="hover:text-white transition-colors">
               Terms of Use

@@ -196,7 +196,7 @@ export const Services: React.FC = () => {
                     <div
                       aria-hidden="true"
                       className={cn(
-                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60',
+                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 hover:z-20 transition-all duration-300',
                         isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
                       )}
                     >
@@ -204,7 +204,7 @@ export const Services: React.FC = () => {
                         src={service.imageUrl}
                         alt=""
                         loading="lazy"
-                        className="w-full h-full object-cover opacity-45"
+                        className="w-full h-full object-cover opacity-45 hover:opacity-95 transition-opacity duration-300"
                       />
                     </div>
 
