@@ -298,19 +298,21 @@ export const TeamLanyardSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] font-bold text-cygnusa-sky uppercase tracking-[0.14em] font-heading mr-1">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                  <span className="text-[10px] font-bold text-cygnusa-sky uppercase tracking-[0.14em] font-heading mr-1 shrink-0">
                     Core Focus:
                   </span>
-                  {founder.specialties.map((spec, i) => (
-                    <span
-                      key={i}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-cygnusa-sky/20 border border-white/15 hover:border-cygnusa-sky/60 hover:-translate-y-0.5 transition-all duration-200 text-[11px] font-semibold text-white font-sans cursor-default"
-                    >
-                      <CheckCircle2 className="w-3 h-3 text-cygnusa-green shrink-0" />
-                      <span>{spec}</span>
-                    </span>
-                  ))}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {founder.specialties.map((spec, i) => (
+                      <span
+                        key={i}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-cygnusa-sky/20 border border-white/15 hover:border-cygnusa-sky/60 hover:-translate-y-0.5 transition-all duration-200 text-[11px] font-semibold text-white font-sans cursor-default"
+                      >
+                        <CheckCircle2 className="w-3 h-3 text-cygnusa-green shrink-0" />
+                        <span>{spec}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

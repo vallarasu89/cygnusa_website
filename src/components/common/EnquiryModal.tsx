@@ -125,7 +125,6 @@ export const EnquiryModal: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={closeEnquiry}
             className="fixed inset-0 bg-cygnusa-void/70 backdrop-blur-sm"
             aria-hidden="true"
           />
@@ -137,10 +136,10 @@ export const EnquiryModal: React.FC = () => {
             exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.88, x: 60, y: -60, rotate: 1 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: 'top right' }}
-            className="relative z-10 w-full max-w-xl rounded-xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-cygnusa-void"
+            className="relative z-10 w-full max-w-xl max-h-[90dvh] sm:max-h-[88vh] flex flex-col rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-cygnusa-void"
           >
             {/* Header Strip */}
-            <div className="relative bg-cygnusa-void px-6 sm:px-8 py-6 text-white border-b-2 border-cygnusa-sky/40">
+            <div className="relative shrink-0 bg-cygnusa-void px-4 py-4 sm:px-8 sm:py-6 text-white border-b-2 border-cygnusa-sky/40">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-2">
                   {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cygnusa-sky/15 border border-cygnusa-sky/30 text-[10px] font-bold uppercase tracking-[0.16em] text-cygnusa-sky font-heading">
@@ -170,7 +169,7 @@ export const EnquiryModal: React.FC = () => {
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto bg-slate-50/70">
+            <div className="p-4 sm:p-8 flex-1 overflow-y-auto bg-slate-50/70">
               {submissionResult?.status === 'submitted' ? (
                 <div className="py-6 text-center space-y-5">
                   <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">

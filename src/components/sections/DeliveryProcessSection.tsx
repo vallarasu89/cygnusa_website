@@ -42,25 +42,27 @@ export const DeliveryProcessSection: React.FC = () => {
           </h2>
         </Reveal>
 
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Connecting Line (Desktop) */}
           <div
-            className="hidden lg:block absolute top-8 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-cygnusa-sky/30 via-cygnusa-cosmic/40 to-cygnusa-gold/50 pointer-events-none"
+            className="hidden lg:block absolute top-10 left-[12%] right-[12%] h-[2px] bg-gradient-to-r from-cygnusa-sky/30 via-cygnusa-cosmic/40 to-cygnusa-gold/50 pointer-events-none"
             aria-hidden="true"
           />
 
           {PROCESS_STEPS.map((item, idx) => (
             <Reveal key={item.step} delay={idx * 0.08}>
-              <div className="group relative bg-white rounded-xl border border-cygnusa-border p-6 shadow-subtle hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-2 hover:border-cygnusa-sky/60 transition-all duration-300 ease-out h-full cursor-default">
-                <div className="w-11 h-11 rounded-full bg-cygnusa-void text-cygnusa-gold group-hover:bg-cygnusa-sky group-hover:text-white group-hover:scale-110 group-hover:ring-cygnusa-sky/20 font-heading font-bold text-sm flex items-center justify-center mb-5 ring-4 ring-cygnusa-ether-slate relative z-10 transition-all duration-300">
+              <div className="group relative bg-white rounded-2xl border border-cygnusa-border/80 p-5 sm:p-6 shadow-subtle hover:shadow-xl hover:shadow-cygnusa-sky/10 hover:-translate-y-1.5 hover:border-cygnusa-sky/60 transition-all duration-300 ease-out h-full cursor-default flex sm:flex-col items-start gap-4 sm:gap-0">
+                <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-cygnusa-void text-cygnusa-gold group-hover:bg-cygnusa-sky group-hover:text-white group-hover:scale-110 group-hover:ring-cygnusa-sky/20 font-heading font-bold text-xs sm:text-sm flex items-center justify-center sm:mb-5 ring-4 ring-cygnusa-ether-slate relative z-10 transition-all duration-300">
                   {item.step}
                 </div>
-                <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300 mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
-                  {item.description}
-                </p>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-300 mb-1.5 sm:mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-cygnusa-mist font-sans leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}

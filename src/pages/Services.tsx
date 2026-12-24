@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
@@ -7,6 +7,8 @@ import { PageBanner } from '@/components/common/PageBanner';
 import { SERVICES } from '@/data/services';
 import {
   Compass,
+  ChevronLeft,
+  ChevronRight,
   Cloud,
   ShieldCheck,
   Code,
@@ -29,11 +31,22 @@ import { useEnquiryModal } from '@/context/EnquiryModalContext';
 
 export const Services: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeImageId, setActiveImageId] = useState<string | null>(null);
+  const filterScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollFilters = (dir: 'left' | 'right') => {
+    filterScrollRef.current?.scrollBy({
+      left: dir === 'left' ? -180 : 180,
+      behavior: 'smooth',
+    });
+  };
   const prefersReducedMotion = useReducedMotion();
   const { openEnquiry } = useEnquiryModal();
 
   const iconMap: Record<string, React.ElementType> = {
     Compass,
+  ChevronLeft,
+  ChevronRight,
     Cloud,
     ShieldCheck,
     Code,
@@ -74,8 +87,8 @@ export const Services: React.FC = () => {
       <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-10">
         <Container>
           {/* Key Value Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="group relative overflow-hidden flex items-center gap-3.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-cygnusa-green shadow-sm shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -89,7 +102,7 @@ export const Services: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div className="group relative overflow-hidden flex items-center gap-3.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-cygnusa-cosmic shadow-sm shrink-0">
                 <Zap className="w-5 h-5" />
               </div>
@@ -103,7 +116,7 @@ export const Services: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div className="group relative overflow-hidden flex items-center gap-3.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-cygnusa-sky shadow-sm shrink-0">
                 <Server className="w-5 h-5" />
               </div>
@@ -117,7 +130,7 @@ export const Services: React.FC = () => {
               />
             </div>
 
-            <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div className="group relative overflow-hidden flex items-center gap-3.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
               <div className="w-10 h-10 rounded-lg bg-purple-50 border border-purple-100 flex items-center justify-center text-cygnusa-violet shadow-sm shrink-0">
                 <Layers className="w-5 h-5" />
               </div>
@@ -138,22 +151,45 @@ export const Services: React.FC = () => {
       <section className="bg-gradient-to-b from-white via-cygnusa-ether/50 to-white py-8">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={cn(
-                    'px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all',
-                    activeCategory === cat
-                      ? 'bg-cygnusa-cosmic-navy text-white shadow-sm'
-                      : 'bg-white border border-slate-200 text-cygnusa-void hover:border-cygnusa-sky/50'
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="flex items-center gap-1.5 w-full lg:w-auto">
+              <button
+                type="button"
+                onClick={() => scrollFilters('left')}
+                aria-label="Scroll categories left"
+                className="lg:hidden shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky/50 shadow-sm cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+
+              <div
+                ref={filterScrollRef}
+                className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth py-1 flex-1"
+              >
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={cn(
+                      'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all cursor-pointer',
+                      activeCategory === cat
+                        ? 'bg-cygnusa-cosmic-navy text-white shadow-sm'
+                        : 'bg-white border border-slate-200 text-cygnusa-void hover:border-cygnusa-sky/50'
+                    )}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scrollFilters('right')}
+                aria-label="Scroll categories right"
+                className="lg:hidden shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky/50 shadow-sm cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
 
             <span className="text-xs text-cygnusa-mist font-medium">
@@ -195,9 +231,11 @@ export const Services: React.FC = () => {
                   <div className="relative w-full max-w-[460px] py-4">
                     <div
                       aria-hidden="true"
+                      onClick={() => setActiveImageId(activeImageId === service.id ? null : service.id)}
                       className={cn(
-                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 hover:z-20 transition-all duration-300',
-                        isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
+                        'block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 hover:z-20 cursor-pointer transition-all duration-300',
+                        activeImageId === service.id ? 'z-30' : 'z-0',
+                        isEven ? 'left-0 sm:-left-4 -rotate-3' : 'right-0 sm:-right-4 rotate-3'
                       )}
                     >
                       <img
@@ -210,32 +248,32 @@ export const Services: React.FC = () => {
 
                     <div
                       className={cn(
-                        'relative z-10 w-full sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
+                        'relative z-10 w-[90%] sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
                         isEven ? 'ml-auto' : 'mr-auto'
                       )}
                     >
-                      <div className="relative bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white px-7 pt-7 pb-8">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 font-heading block mb-2">
+                      <div className="relative bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white px-5 pt-5 pb-7 sm:px-7 sm:pt-7 sm:pb-8">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 font-heading block mb-1.5 sm:mb-2">
                           0{index + 1} · {service.category}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-bold font-heading leading-snug pr-10">
+                        <h3 className="text-lg sm:text-2xl font-bold font-heading leading-snug pr-10">
                           {service.title}
                         </h3>
 
-                        <div className="absolute -bottom-6 right-6 w-12 h-12 rounded-full bg-cygnusa-sky border-4 border-white text-white flex items-center justify-center shadow-lg">
-                          <Icon className="w-5 h-5" />
+                        <div className="absolute -bottom-5 right-5 sm:-bottom-6 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cygnusa-sky border-4 border-white text-white flex items-center justify-center shadow-lg">
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
                       </div>
 
-                      <div className="p-7 pt-8 space-y-4 bg-white">
+                      <div className="p-5 pt-7 sm:p-7 sm:pt-8 space-y-3 sm:space-y-4 bg-white">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-cygnusa-mist font-heading block">
                           Core Stack &amp; Platforms
                         </span>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
                           {service.techStack.slice(0, 6).map((tech, tIdx) => (
                             <span
                               key={tIdx}
-                              className="text-xs bg-cygnusa-ether-slate border border-slate-200/80 px-3 py-1 rounded-full text-cygnusa-void font-medium"
+                              className="text-[11px] sm:text-xs bg-cygnusa-ether-slate border border-slate-200/80 px-2.5 sm:px-3 py-1 rounded-full text-cygnusa-void font-medium"
                             >
                               {tech}
                             </span>

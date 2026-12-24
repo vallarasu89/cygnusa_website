@@ -32,9 +32,9 @@ export const Footer: React.FC = () => {
 
       <Container className="relative z-10 pt-12 pb-8 sm:pt-16 sm:pb-10">
         {/* Main 12-Column Enterprise Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-white/10">
           {/* Left Brand & Direct Contact (4 cols) */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
+          <div className="col-span-2 lg:col-span-4 space-y-5">
             <Link to="/" className="inline-block" aria-label="CYGNUSA Technologies">
               <img
                 src="/logos/cygnusa-logo-white.png"

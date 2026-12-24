@@ -171,13 +171,13 @@ export const Careers: React.FC = () => {
 
       <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-20 sm:py-24 lg:py-28">
         <Container className="space-y-12">
-          <Reveal className="flex flex-wrap items-center justify-center gap-3.5">
+          <Reveal className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2.5 sm:gap-3.5">
             {CULTURE_VALUES.map((val, idx) => (
               <div
                 key={idx}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-cygnusa-border bg-white px-5 py-3 text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:border-cygnusa-sky hover:bg-cygnusa-ether/40 hover:-translate-y-0.5 hover:shadow-card transition-all duration-200"
+                className="group w-full sm:w-auto inline-flex items-center gap-2.5 rounded-full border border-cygnusa-border bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-semibold font-heading text-cygnusa-void shadow-subtle hover:border-cygnusa-sky hover:bg-cygnusa-ether/40 hover:-translate-y-0.5 hover:shadow-card transition-all duration-200"
               >
-                <span className="w-6 h-6 rounded-full bg-cygnusa-sky/10 text-cygnusa-sky text-[11px] font-bold flex items-center justify-center group-hover:bg-cygnusa-sky group-hover:text-white transition-colors">
+                <span className="shrink-0 w-6 h-6 rounded-full bg-cygnusa-sky/10 text-cygnusa-sky text-[11px] font-bold flex items-center justify-center group-hover:bg-cygnusa-sky group-hover:text-white transition-colors">
                   0{idx + 1}
                 </span>
                 <span>{val}</span>

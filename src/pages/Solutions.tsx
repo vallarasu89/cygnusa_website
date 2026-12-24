@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
@@ -65,6 +65,7 @@ const SOLUTION_PRODUCTS = [
 export const Solutions: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const { openEnquiry } = useEnquiryModal();
+  const [activeImageId, setActiveImageId] = useState<string | null>(null);
 
   const iconMap: Record<string, React.ElementType> = {
     CloudCog,
@@ -150,9 +151,11 @@ export const Solutions: React.FC = () => {
                         x: isEven ? -12 : 12,
                       }}
                       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                      onClick={() => setActiveImageId(activeImageId === sol.id ? null : sol.id)}
                       className={cn(
-                        'hidden sm:block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 cursor-pointer',
-                        isEven ? '-left-4 -rotate-3' : '-right-4 rotate-3'
+                        'block absolute top-6 w-[82%] h-[84%] rounded-2xl overflow-hidden bg-cygnusa-cosmic-navy shadow-xl border border-slate-700/60 cursor-pointer transition-all duration-300',
+                        activeImageId === sol.id ? 'z-30' : 'z-0',
+                        isEven ? 'left-0 sm:-left-4 -rotate-3' : 'right-0 sm:-right-4 rotate-3'
                       )}
                     >
                       <img
@@ -168,7 +171,7 @@ export const Solutions: React.FC = () => {
                       whileHover={{ y: -8, scale: 1.02 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                       className={cn(
-                        'relative z-10 w-full sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
+                        'relative z-10 w-[90%] sm:w-[88%] rounded-2xl bg-white border border-slate-200 shadow-[0_28px_60px_-15px_rgba(10,30,74,0.18)] overflow-hidden',
                         isEven ? 'ml-auto' : 'mr-auto'
                       )}
                     >

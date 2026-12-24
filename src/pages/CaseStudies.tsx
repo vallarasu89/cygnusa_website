@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { SEO } from '@/seo/SEO';
 import { Container } from '@/components/layout/Container';
@@ -6,7 +6,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { CASE_STUDIES, CaseStudyItem } from '@/data/caseStudies';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
@@ -65,6 +65,14 @@ export const CaseStudies: React.FC = () => {
   const [selectedCase, setSelectedCase] = useState<CaseStudyItem | null>(null);
   const { openEnquiry } = useEnquiryModal();
   const [activeFilter, setActiveFilter] = useState<string>('all');
+  const filterScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollFilters = (dir: 'left' | 'right') => {
+    filterScrollRef.current?.scrollBy({
+      left: dir === 'left' ? -180 : 180,
+      behavior: 'smooth',
+    });
+  };
 
   const filteredStudies = useMemo(() => {
     if (activeFilter === 'all') return CASE_STUDIES;
@@ -106,22 +114,45 @@ export const CaseStudies: React.FC = () => {
       <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-14 md:py-24">
         <Container className="space-y-10">
           {/* Sticky Industry Filter Bar */}
-          <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-b border-cygnusa-border/70 flex flex-wrap items-center gap-2">
-            {FILTER_OPTIONS.map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setActiveFilter(opt.value)}
-                className={cn(
-                  'px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all cursor-pointer border',
-                  activeFilter === opt.value
-                    ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-sm'
-                    : 'bg-cygnusa-ether/60 text-cygnusa-void border-cygnusa-border hover:border-cygnusa-sky'
-                )}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-b border-cygnusa-border/70 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollFilters('left')}
+              aria-label="Scroll industries left"
+              className="lg:hidden shrink-0 w-8 h-8 rounded-full bg-white border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky shadow-sm cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div
+              ref={filterScrollRef}
+              className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden scroll-smooth flex-1"
+            >
+              {FILTER_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setActiveFilter(opt.value)}
+                  className={cn(
+                    'shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold font-heading transition-all cursor-pointer border',
+                    activeFilter === opt.value
+                      ? 'bg-cygnusa-cosmic text-white border-cygnusa-cosmic shadow-sm'
+                      : 'bg-cygnusa-ether/60 text-cygnusa-void border-cygnusa-border hover:border-cygnusa-sky'
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollFilters('right')}
+              aria-label="Scroll industries right"
+              className="lg:hidden shrink-0 w-8 h-8 rounded-full bg-white border border-cygnusa-border flex items-center justify-center text-cygnusa-void hover:border-cygnusa-sky shadow-sm cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
           <div className="space-y-8">
@@ -615,7 +646,7 @@ export const CaseStudies: React.FC = () => {
                                 src="/images/case-studies/airport-feedback-2.png"
                                 alt={`${cs.title} Contact Info`}
                                 loading="lazy"
-                                className="w-full h-auto block scale-[1.06]"
+                                className="w-full h-auto block scale-[1.12]"
                               />
                             </div>
                             <div className="hidden sm:block w-[76px] sm:w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
@@ -918,7 +949,7 @@ export const CaseStudies: React.FC = () => {
                           <span className="text-[11px] font-bold uppercase tracking-wider text-cygnusa-sky font-heading">
                             {String(idx + 1).padStart(2, '0')} · {cs.domain}
                           </span>
-                          <span className="px-3 py-0.5 bg-cygnusa-ether border border-cygnusa-border rounded-full text-[11px] font-semibold text-cygnusa-cosmic">
+                          <span className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border rounded-xl text-[11px] font-semibold text-cygnusa-cosmic leading-relaxed">
                             {cs.client}
                           </span>
                         </div>
@@ -1042,7 +1073,7 @@ export const CaseStudies: React.FC = () => {
                 {selectedCase.servicesDelivered.map((srv, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border rounded-full text-xs font-medium text-cygnusa-void"
+                    className="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-cygnusa-ether border border-cygnusa-border rounded-full text-[11px] sm:text-xs font-medium text-cygnusa-void"
                   >
                     {srv}
                   </span>

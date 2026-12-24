@@ -287,18 +287,20 @@ export const InsightDetail: React.FC = () => {
               )}
 
               {/* Topics Strip */}
-              <div className="pt-8 border-t border-cygnusa-border flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading mr-2">
+              <div className="pt-8 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading mr-2 shrink-0">
                   Topics:
                 </span>
-                {article.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border rounded-[5px] text-xs text-cygnusa-cosmic font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                <div className="flex flex-wrap items-center gap-2">
+                  {article.tags.map((tag, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 bg-cygnusa-ether border border-cygnusa-border rounded-[5px] text-xs text-cygnusa-cosmic font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 

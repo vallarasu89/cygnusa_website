@@ -1,3 +1,7 @@
+import iso27001InsightImg from '@/assets/images/iso-27001-insight.jpg';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
+
 export interface InsightKeyAreaItem {
   subHeading: string;
   content: string;
@@ -54,6 +58,7 @@ Key areas where a vCTO drives measurable enterprise ROI include:
     category: 'Technology Update',
     readTime: '5 min read',
     publishedDate: 'October 2026',
+    imageUrl: pragmaticAiInsightImg,
     excerpt: 'Public AI chatbots carry acute data leakage risks for enterprises. Learn how private, self-hosted Retrieval-Augmented Generation (RAG) models are transforming internal operations, contract parsing, and customer support without compromising proprietary IP.',
     content: `While consumer AI tools continue to generate headlines, enterprise executives are rightfully cautious about proprietary confidentiality and regulatory compliance. How can businesses leverage large language models without sending sensitive data to public cloud providers?
 
@@ -73,6 +78,7 @@ Benefits include:
     category: 'Technology Update',
     readTime: '7 min read',
     publishedDate: 'September 2026',
+    imageUrl: zeroTrustInsightImg,
     excerpt: 'Over 60% of cyberattacks target small and medium-sized organizations. Here is a battle-tested framework for implementing least-privilege access, automated endpoint detection, and ISO 27001-aligned controls on a pragmatic budget.',
     content: `The traditional security perimeter is dead. With distributed workforces, personal devices, and multi-cloud applications, enterprises must adopt a Zero-Trust philosophy: 'Never trust, always verify.'
 
@@ -122,6 +128,7 @@ This readiness checklist breaks down the 93 Annex A controls into pragmatic mile
 
 Use this audit matrix to conduct internal mock-audits before engaging certified third-party registrars.`,
     author: 'CYGNUSA Information Security Group',
+    imageUrl: iso27001InsightImg,
     tags: ['ISO 27001', 'Cybersecurity', 'Compliance', 'Audit Checklist', 'Governance'],
   },
   {

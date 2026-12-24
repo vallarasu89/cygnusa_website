@@ -72,11 +72,11 @@ export const IndustryDetail: React.FC = () => {
       {/* ===================================================================== */}
       {/* 2. TAILORED SOLUTIONS & VERIFIED METRICS (Ether White)                */}
       {/* ===================================================================== */}
-      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-20 sm:py-24 lg:py-28">
+      <section className="bg-gradient-to-b from-white via-cygnusa-ether/60 to-white py-12 sm:py-20 lg:py-28">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-start">
             {/* Solutions List (7 cols) */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 border border-slate-200 rounded-2xl shadow-card space-y-6">
+            <div className="lg:col-span-7 bg-white p-4 sm:p-8 border border-slate-200 rounded-2xl shadow-card space-y-5 sm:space-y-6">
               <div className="pb-5 border-b border-slate-200/80 space-y-3">
                 <SectionEyebrow align="left">
                   Domain Architecture
@@ -91,7 +91,7 @@ export const IndustryDetail: React.FC = () => {
                 {industry.keySolutions.map((sol, idx) => (
                   <div
                     key={idx}
-                    className="group p-4 sm:p-5 rounded-2xl bg-cygnusa-ether-slate border border-slate-200/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-4"
+                    className="group p-3.5 sm:p-5 rounded-2xl bg-cygnusa-ether-slate border border-slate-200/80 hover:bg-white hover:border-cygnusa-sky/50 hover:shadow-subtle hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3 sm:gap-4"
                   >
                     <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center text-xs font-bold font-heading shrink-0 shadow-sm">
                       0{idx + 1}
@@ -121,12 +121,12 @@ export const IndustryDetail: React.FC = () => {
                   {industry.metrics.map((m, idx) => (
                     <div
                       key={idx}
-                      className="p-4 bg-cygnusa-cosmic/35 border border-white/15 rounded-2xl flex items-center justify-between gap-4"
+                      className="p-3.5 sm:p-4 bg-cygnusa-cosmic/35 border border-white/15 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4"
                     >
-                      <span className="text-xs text-slate-200 font-sans font-medium">
+                      <span className="text-xs sm:text-sm text-slate-200 font-sans font-medium">
                         {m.label}
                       </span>
-                      <span className="text-2xl font-bold font-heading text-cygnusa-gold shrink-0">
+                      <span className="text-lg sm:text-2xl font-bold font-heading text-cygnusa-gold shrink-0">
                         {m.value}
                       </span>
                     </div>
