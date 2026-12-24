@@ -11,7 +11,6 @@ import caseSixthItechImg from '@/assets/images/case-sixth-itech.jpg';
 import caseCuriohhImg from '@/assets/images/case-curiohh.jpg';
 import caseDiyaLmsImg from '@/assets/images/case-diya-lms.jpg';
 import caseBuddyMentorImg from '@/assets/images/case-buddy-mentor.jpg';
-import caseSwiftHireImg from '@/assets/images/case-swift-hire.jpg';
 import caseManagedItImg from '@/assets/images/case-managed-it.jpg';
 import caseManagedWebsiteImg from '@/assets/images/case-managed-website.jpg';
 
@@ -30,6 +29,7 @@ export interface CaseStudyItem {
   metrics: { label: string; value: string }[];
   featured: boolean;
   imageUrl?: string;
+  gallery?: { label: string; src: string }[];
 }
 
 export const CASE_STUDIES: CaseStudyItem[] = [
@@ -387,26 +387,34 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     id: 'cs-15',
     slug: 'ai-recruitment-platform',
     title: 'AI Based Recruitment Platform – Integrated ATS',
-    client: 'Swift Hire',
+    client: 'TLCx · Hire Swift',
     domain: 'AI Based Recruitment Platform',
     industrySlug: 'technology',
-    challenge: 'SwiftHire was created to streamline the recruitment lifecycle by reducing manual hiring efforts, improving candidate screening efficiency, and enabling organizations to manage talent acquisition through a centralized platform.',
-    solution: 'Designed and developed an AI-powered recruitment platform with an integrated Applicant Tracking System (ATS), automated candidate screening, resume parsing, interview management, and recruitment workflow automation.',
+    challenge: 'High-volume hiring teams needed to replace manual resume screening, fragmented interview tracking, and inconsistent candidate assessments with a centralized AI-driven recruitment platform.',
+    solution: 'Engineered an end-to-end AI recruitment platform (TLCx / Hire Swift) with an integrated ATS, bulk resume upload & parsing, AI JD-match & confidence scoring, functional/technical/psychometric question banks, and automated interviewer shortlisting.',
     impact: [
-      'Faster candidate sourcing and screening',
-      'Improved hiring efficiency and decision-making',
-      'Centralized recruitment and ATS management',
-      'Enhanced candidate experience and recruiter productivity',
+      'Automated AI resume parsing & JD match scoring',
+      'Bulk ZIP/PDF resume ingestion with duplicate checks',
+      'Integrated psychometric, technical & functional assessments',
+      'Centralized interviewer tracking & candidate intelligence',
     ],
     servicesDelivered: ['Product Strategy', 'UI/UX Design', 'AI Integration', 'Web Application Development', 'ATS Implementation', 'Quality Assurance', 'Cloud Deployment'],
-    technologiesUsed: ['AI Resume Parsing', 'ATS Engine', 'Web Application', 'Cloud'],
+    technologiesUsed: ['AI Resume Parsing', 'ATS Engine', 'React + TypeScript', 'Cloud'],
     metrics: [
-      { label: 'Screening', value: 'Automated AI' },
-      { label: 'System', value: 'Integrated ATS' },
-      { label: 'Workflow', value: 'Centralized' },
+      { label: 'Screening', value: 'AI Score & JD Match' },
+      { label: 'Assessments', value: '30+ Bank / Role' },
+      { label: 'Ingestion', value: 'Bulk Resume Upload' },
     ],
-    imageUrl: caseSwiftHireImg,
-    featured: false,
+    imageUrl: '/images/case-studies/ats-ai-score.png',
+    gallery: [
+      { label: 'AI Score & Candidate Intelligence', src: '/images/case-studies/ats-ai-score.png' },
+      { label: 'Interviewer Candidates Table', src: '/images/case-studies/ats-interviewer.jpg' },
+      { label: 'Bulk Resume Upload', src: '/images/case-studies/ats-bulk-upload.jpg' },
+      { label: 'Question Bank (Functional / Tech / Psychometric)', src: '/images/case-studies/ats-question-bank.jpg' },
+      { label: 'Test Summary & Answer Breakdown', src: '/images/case-studies/ats-test-summary.png' },
+      { label: 'Candidate Job Portal', src: '/images/case-studies/ats-job-portal.jpg' },
+    ],
+    featured: true,
   },
   {
     id: 'cs-16',

@@ -2,6 +2,7 @@ import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { Home } from '@/pages/Home';
 
 import { scrollToTargetElement } from '@/lib/scrollUtils';
 import { EnquiryModalProvider } from '@/context/EnquiryModalContext';
@@ -19,8 +20,7 @@ function lazyNamed<K extends string>(
   );
 }
 
-// Route-level code-split pages
-const Home = lazyNamed(() => import('@/pages/Home'), 'Home');
+// Route-level code-split pages (Home is eager so first paint has no spinner flash)
 const About = lazyNamed(() => import('@/pages/About'), 'About');
 const Services = lazyNamed(() => import('@/pages/Services'), 'Services');
 const ServiceDetail = lazyNamed(() => import('@/pages/ServiceDetail'), 'ServiceDetail');
@@ -67,8 +67,32 @@ export const App: React.FC = () => {
           <MainLayout>
             <Suspense
               fallback={
-                <div className="min-h-[60vh] flex items-center justify-center bg-white">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-cygnusa-sky border-t-transparent" />
+                <div className="-mt-[72px] pt-[72px] min-h-[100svh] flex flex-col items-center justify-center bg-[#070B14] text-white px-6">
+                  <div className="relative flex flex-col items-center gap-5">
+                    <div className="relative w-16 h-16 flex items-center justify-center">
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full border border-cygnusa-sky/25 animate-ping"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full border-2 border-transparent border-t-cygnusa-sky border-r-cygnusa-sky/40 animate-spin"
+                      />
+                      <img
+                        src="/logos/cygnusa-emblem.png"
+                        alt="CYGNUSA"
+                        className="w-8 h-8 object-contain"
+                      />
+                    </div>
+                    <div className="flex flex-col items-center gap-1.5">
+                      <span className="text-xs font-heading font-semibold uppercase tracking-[0.28em] text-white/90">
+                        CYGNUSA
+                      </span>
+                      <span className="text-[11px] font-mono tracking-wider text-slate-400">
+                        Loading experience...
+                      </span>
+                    </div>
+                  </div>
                 </div>
               }
             >

@@ -933,6 +933,74 @@ export const CaseStudies: React.FC = () => {
                             />
                           </div>
                         </div>
+                      ) : cs.slug === 'ai-recruitment-platform' ? (
+                        <div className="relative w-full h-full min-h-[380px] p-5 sm:p-6 bg-slate-50/80 bg-enterprise-dots flex items-center justify-center overflow-hidden">
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.14)_0%,transparent_65%)] pointer-events-none" />
+
+                          {/* Floating Status Pill */}
+                          <div className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-sm text-[10px] font-semibold text-cygnusa-void">
+                            <span className="w-2 h-2 rounded-full bg-cygnusa-sky animate-pulse" />
+                            <span>TLCx · AI Score &amp; Integrated ATS</span>
+                          </div>
+
+                          {/* Center Browser Window: AI Score Summary */}
+                          <div className="relative w-[88%] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:scale-[1.03] group-hover:-rotate-1 transition-all duration-500">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+                              <span className="w-2 h-2 rounded-full bg-rose-400" />
+                              <span className="w-2 h-2 rounded-full bg-amber-400" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                              <span className="ml-2 text-[9px] text-slate-400 font-mono truncate">
+                                ats.tlcx.ai
+                              </span>
+                            </div>
+                            <img
+                              src="/images/case-studies/ats-ai-score.png"
+                              alt={`${cs.title} AI Score`}
+                              loading="lazy"
+                              className="w-full h-auto block bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Preview Card (Top Right): Interviewer Table */}
+                          <div className="hidden sm:block absolute top-3 right-3 z-20 w-[35%] max-w-[150px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ats-interviewer.jpg"
+                              alt="Interviewer Candidates"
+                              loading="lazy"
+                              className="w-full h-auto block bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Preview Card (Bottom Left): Bulk Upload */}
+                          <div className="hidden sm:block absolute bottom-3 left-3 z-20 w-[35%] max-w-[150px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ats-bulk-upload.jpg"
+                              alt="Bulk Resume Upload"
+                              loading="lazy"
+                              className="w-full h-auto block bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Preview Card (Bottom Center): Question Bank */}
+                          <div className="hidden sm:block absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-[32%] max-w-[138px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:-translate-y-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ats-question-bank.jpg"
+                              alt="AI Question Bank"
+                              loading="lazy"
+                              className="w-full h-auto block bg-white"
+                            />
+                          </div>
+
+                          {/* Floating Preview Card (Bottom Right): Test Summary */}
+                          <div className="hidden sm:block absolute bottom-3 right-3 z-20 w-[35%] max-w-[150px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
+                            <img
+                              src="/images/case-studies/ats-test-summary.png"
+                              alt="Test Summary & Answer Breakdown"
+                              loading="lazy"
+                              className="w-full h-auto block bg-white"
+                            />
+                          </div>
+                        </div>
                       ) : (
                         <img
                           src={cs.imageUrl || DEFAULT_CASE_IMAGE}
@@ -1067,6 +1135,32 @@ export const CaseStudies: React.FC = () => {
                 ))}
               </ul>
             </div>
+
+            {selectedCase.gallery && selectedCase.gallery.length > 0 && (
+              <div className="space-y-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading">
+                  Platform Screens ({selectedCase.gallery.length})
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {selectedCase.gallery.map((screen, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm"
+                    >
+                      <img
+                        src={screen.src}
+                        alt={screen.label}
+                        loading="lazy"
+                        className="w-full h-36 object-cover object-top bg-white"
+                      />
+                      <div className="px-3 py-1.5 text-[11px] font-medium text-cygnusa-void border-t border-slate-200/80 truncate">
+                        {screen.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="pt-4 border-t border-cygnusa-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex flex-wrap gap-1.5">
