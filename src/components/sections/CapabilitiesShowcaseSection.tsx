@@ -140,8 +140,8 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
                       className={cn(
                         'text-xs font-bold font-heading tracking-wider px-2.5 py-1 rounded-[5px]',
                         isActive
-                          ? 'bg-cygnusa-sky text-white'
-                          : 'bg-white/10 text-slate-300'
+                          ? 'bg-[#0369A1] text-white'
+                          : 'bg-white/10 text-slate-200'
                       )}
                     >
                       {pillar.number}
@@ -169,7 +169,7 @@ export const CapabilitiesShowcaseSection: React.FC = () => {
                         <Link
                           to={pillar.href}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs font-bold transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#0369A1] hover:bg-[#075985] text-white text-xs font-bold transition-colors"
                         >
                           <span>Explore Pillar</span>
                           <ArrowRight className="w-3.5 h-3.5" />

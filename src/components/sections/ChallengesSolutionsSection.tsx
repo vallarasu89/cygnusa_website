@@ -17,8 +17,8 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import iaasImg from '@/assets/images/Iinformation-technology.jpg';
-import vendorCostImg from '@/assets/images/service-detail-vendor-cost.jpg';
+import iaasImg from '@/assets/images/Iinformation-technology.webp';
+import vendorCostImg from '@/assets/images/service-detail-vendor-cost.webp';
 
 const SOLUTIONS = [
   {
@@ -167,13 +167,12 @@ export const ChallengesSolutionsSection: React.FC = () => {
                 to={item.ctaHref}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
                 transition={{
                   duration: 0.38,
                   delay: prefersReducedMotion ? 0 : Math.min(idx * 0.05, 0.25),
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group relative rounded-2xl bg-white border border-slate-200 hover:border-cygnusa-sky/50 overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_-10px_rgba(10,30,74,0.08)] hover:shadow-[0_24px_50px_-15px_rgba(14,165,233,0.2)] transition-all duration-300"
+                className="group relative rounded-2xl bg-white border border-slate-200 hover:border-cygnusa-sky/50 overflow-hidden flex flex-col justify-between shadow-[0_8px_28px_-10px_rgba(10,30,74,0.08)] hover:shadow-[0_24px_50px_-15px_rgba(14,165,233,0.2)] transition-[border-color,box-shadow] duration-200"
               >
                 {/* Top Hover Accent Sweep */}
                 <span

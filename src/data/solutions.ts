@@ -1,15 +1,15 @@
-import solCloudImg from '@/assets/images/multi-cloud-finops.jpg';
-import solCloudHeroImg from '@/assets/images/featured-cloud-neutrality.jpg';
-import solDigitalTransformImg from '@/assets/images/featured-commercial-velocity.jpg';
-import solDigitalTransformHeroImg from '@/assets/images/featured-unified-growth.jpg';
-import solAppModImg from '@/assets/images/featured-eliminate-tech-debt.jpg';
-import solAppModHeroImg from '@/assets/images/featured-engineered-performance.jpg';
-import solEnterpriseAppsImg from '@/assets/images/featured-ip-ownership.jpg';
-import solEnterpriseAppsHeroImg from '@/assets/images/featured-delivery-governance.jpg';
-import solItaasImg from '@/assets/images/featured-it-utility.jpg';
-import solItaasHeroImg from '@/assets/images/featured-scale-overhead.jpg';
-import solAiImg from '@/assets/images/featured-secure-ai.jpg';
-import solAiHeroImg from '@/assets/images/featured-ai-roi.jpg';
+import solCloudImg from '@/assets/images/multi-cloud-finops.webp';
+import solCloudHeroImg from '@/assets/images/featured-cloud-neutrality.webp';
+import solDigitalTransformImg from '@/assets/images/featured-commercial-velocity.webp';
+import solDigitalTransformHeroImg from '@/assets/images/featured-unified-growth.webp';
+import solAppModImg from '@/assets/images/featured-eliminate-tech-debt.webp';
+import solAppModHeroImg from '@/assets/images/featured-engineered-performance.webp';
+import solEnterpriseAppsImg from '@/assets/images/featured-ip-ownership.webp';
+import solEnterpriseAppsHeroImg from '@/assets/images/featured-delivery-governance.webp';
+import solItaasImg from '@/assets/images/featured-it-utility.webp';
+import solItaasHeroImg from '@/assets/images/featured-scale-overhead.webp';
+import solAiImg from '@/assets/images/featured-secure-ai.webp';
+import solAiHeroImg from '@/assets/images/featured-ai-roi.webp';
 
 export interface SolutionItem {
   id: string;

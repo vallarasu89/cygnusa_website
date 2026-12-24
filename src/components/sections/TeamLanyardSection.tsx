@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
-import aravindhanImg from '@/assets/images/team-aravindhan.png';
-import lanyardOfficeBg from '@/assets/images/about-hero.jpg';
+import aravindhanImg from '@/assets/images/team-aravindhan.webp';
+import lanyardOfficeBg from '@/assets/images/about-hero.webp';
 import { Container } from '@/components/layout/Container';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import {
@@ -47,7 +47,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     role: 'Tech Architect',
     department: 'Management',
     empId: 'CYG-002',
-    avatarUrl: '',
+    avatarUrl: '/team/lokesh-b.webp',
     experience: 'Delivery & Operations',
     location: 'Chennai HQ',
     bio: 'Leads project delivery, client coordination, and engineering operations across CYGNUSA web, mobile, and enterprise software engagements.',
@@ -119,11 +119,35 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     role: 'AI & Engineering Catalyst',
     department: 'Software Engineering',
     empId: 'CYG-008',
-    avatarUrl: '',
+    avatarUrl: '/team/madhan-kumar.webp',
     experience: 'Engineering Trainee',
     location: 'Chennai HQ',
     bio: 'Contributes to software development sprints, application testing, and engineering delivery workflows.',
     specialties: ['Software Engineering', 'Web Technologies', 'Testing'],
+  },
+  {
+    id: 'gunasekaran',
+    name: 'Gunasekaran',
+    role: 'IT Support',
+    department: 'IT Operations',
+    empId: 'CYG-009',
+    avatarUrl: '/team/gunasekaran.webp',
+    experience: 'IT Support & Infrastructure',
+    location: 'Chennai HQ',
+    bio: 'Manages enterprise IT support, endpoint troubleshooting, and daily infrastructure operations to keep systems reliable.',
+    specialties: ['IT Support', 'Endpoint Management', 'Infrastructure Ops'],
+  },
+  {
+    id: 'prasanth-sundhar',
+    name: 'Prasanth Sundhar',
+    role: 'Data Analyst',
+    department: 'Data & Analytics',
+    empId: 'CYG-010',
+    avatarUrl: '',
+    experience: 'Data Analytics & BI',
+    location: 'Chennai HQ',
+    bio: 'Transforms enterprise operational datasets into actionable dashboards, performance reports, and data-driven insights.',
+    specialties: ['Data Analysis', 'Reporting & BI', 'SQL & Insights'],
   },
 ];
 

@@ -99,7 +99,7 @@ const HexTile: React.FC<{
     {/* Inner white hexagon tile */}
     <div
       style={{ clipPath: HEX_CLIP }}
-      className="relative w-[calc(100%-2.5px)] h-[calc(100%-2.5px)] bg-white flex items-center justify-center px-3 overflow-hidden"
+      className="relative w-[calc(100%-2.5px)] h-[calc(100%-2.5px)] bg-white flex items-center justify-center px-2.5 overflow-hidden"
     >
       {/* Subtle top-down sheen on hover */}
       <div
@@ -110,7 +110,7 @@ const HexTile: React.FC<{
         src={brand.image}
         alt={brand.name}
         loading="lazy"
-        className="relative z-10 max-h-10 max-w-[82px] xl:max-h-12 xl:max-w-[96px] w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-110 select-none"
+        className="relative z-10 max-h-12 max-w-[92px] xl:max-h-14 xl:max-w-[106px] w-auto object-contain transition-transform duration-300 group-hover:scale-105 select-none"
       />
     </div>
   </motion.div>

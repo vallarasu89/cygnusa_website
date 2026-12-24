@@ -26,11 +26,11 @@ import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { SectionSubNav } from '@/components/common/SectionSubNav';
 import { cn } from '@/lib/utils';
-import serviceDetailRoadmapImg from '@/assets/images/service-detail-roadmap.jpg';
-import serviceDetailVendorCostImg from '@/assets/images/service-detail-vendor-cost.jpg';
-import serviceDetailSecurityImg from '@/assets/images/service-detail-security.jpg';
-import serviceDetailCloudImg from '@/assets/images/multi-cloud-finops.jpg';
-import serviceDetailAdvisoryImg from '@/assets/images/virtual-cto-insight.jpg';
+import serviceDetailRoadmapImg from '@/assets/images/service-detail-roadmap.webp';
+import serviceDetailVendorCostImg from '@/assets/images/service-detail-vendor-cost.webp';
+import serviceDetailSecurityImg from '@/assets/images/service-detail-security.webp';
+import serviceDetailCloudImg from '@/assets/images/multi-cloud-finops.webp';
+import serviceDetailAdvisoryImg from '@/assets/images/virtual-cto-insight.webp';
 
 interface ServiceVspConfig {
   heroKicker: string;

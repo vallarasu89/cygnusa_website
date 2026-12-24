@@ -713,6 +713,8 @@ export const InteractiveGlobe3D: React.FC = () => {
                 <button
                   key={region.name}
                   type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   onClick={() => handleSelectRegion(idx)}
                   title={isSelected ? 'Click again or double click to resume rotation' : `Focus on ${region.name}`}
                   className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${isSelected

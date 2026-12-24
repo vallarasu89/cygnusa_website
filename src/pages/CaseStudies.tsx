@@ -46,7 +46,7 @@ const MANAGED_CLIENT_LOGOS: { name: string; src?: string }[] = [
   { name: 'Sundaram & Srinivasan', src: sundaramSrinivasanLogo },
   { name: 'Amarprakash', src: amarprakashLogo },
 ];
-import caseStudiesHeroImg from '@/assets/images/case-studies-hero.jpg';
+import caseStudiesHeroImg from '@/assets/images/case-studies-hero.webp';
 
 const DEFAULT_CASE_IMAGE = caseStudiesHeroImg;
 
@@ -193,7 +193,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/apac-dice-ui-1.png"
+                              src="/images/case-studies/apac-dice-ui-1.webp"
                               alt={`${cs.title} Dashboard`}
                               loading="lazy"
                               className="w-full h-[185px] object-contain bg-white"
@@ -203,7 +203,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Phone Left */}
                           <div className="absolute bottom-3 left-3 z-20 w-[32%] max-w-[128px] rounded-[20px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 transition-transform duration-500">
                             <img
-                              src="/images/case-studies/apac-dice-ui-2.png"
+                              src="/images/case-studies/apac-dice-ui-2.webp"
                               alt={`${cs.title} Mobile 1`}
                               loading="lazy"
                               className="w-full h-auto max-h-[190px] object-contain bg-white"
@@ -213,7 +213,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Phone Right */}
                           <div className="absolute top-3 right-3 z-20 w-[32%] max-w-[128px] rounded-[20px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:translate-y-1.5 transition-transform duration-500">
                             <img
-                              src="/images/case-studies/apac-dice-ui-3.png"
+                              src="/images/case-studies/apac-dice-ui-3.webp"
                               alt={`${cs.title} Mobile 2`}
                               loading="lazy"
                               className="w-full h-auto max-h-[190px] object-contain bg-white"
@@ -242,7 +242,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/pms-ui-2.png"
+                              src="/images/case-studies/pms-ui-2.webp"
                               alt={`${cs.title} KRA & KPI Dashboard`}
                               loading="lazy"
                               className="w-full h-[195px] object-contain bg-white"
@@ -252,7 +252,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Login Card */}
                           <div className="absolute bottom-3 right-3 z-20 w-[46%] max-w-[185px] rounded-xl border border-slate-200 bg-white shadow-[0_20px_40px_-10px_rgba(10,30,74,0.25)] overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/pms-ui-1.jpg"
+                              src="/images/case-studies/pms-ui-1.webp"
                               alt={`${cs.title} Login Portal`}
                               loading="lazy"
                               className="w-full h-[112px] object-contain bg-white"
@@ -280,7 +280,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/gold-stake-1.jpg"
+                              src="/images/case-studies/gold-stake-1.webp"
                               alt={`${cs.title} Dashboard`}
                               loading="lazy"
                               className="w-full h-[195px] object-contain bg-white"
@@ -290,7 +290,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Purchaser List (Bottom Left) */}
                           <div className="absolute bottom-3 left-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/gold-stake-2.png"
+                              src="/images/case-studies/gold-stake-2.webp"
                               alt={`${cs.title} Purchaser List`}
                               loading="lazy"
                               className="w-full h-[95px] object-contain bg-white"
@@ -300,7 +300,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Preview Modal (Top Right) */}
                           <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/gold-stake-3.jpg"
+                              src="/images/case-studies/gold-stake-3.webp"
                               alt={`${cs.title} Preview`}
                               loading="lazy"
                               className="w-full h-[90px] object-contain bg-white"
@@ -310,7 +310,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Sign In (Bottom Right) */}
                           <div className="absolute bottom-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/gold-stake-4.jpg"
+                              src="/images/case-studies/gold-stake-4.webp"
                               alt={`${cs.title} Sign In`}
                               loading="lazy"
                               className="w-full h-[90px] object-contain bg-white"
@@ -338,7 +338,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/buddy-mentor-1.jpg"
+                              src="/images/case-studies/buddy-mentor-1.webp"
                               alt={`${cs.title} Course Player`}
                               loading="lazy"
                               className="w-full h-[180px] object-contain bg-white"
@@ -348,7 +348,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Enrollments Web Card (Top Right) */}
                           <div className="absolute top-3 right-3 z-20 w-[32%] max-w-[130px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/buddy-mentor-3.jpg"
+                              src="/images/case-studies/buddy-mentor-3.webp"
                               alt={`${cs.title} Enrollments`}
                               loading="lazy"
                               className="w-full h-[76px] object-contain bg-white"
@@ -358,7 +358,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Left (Course Streams) */}
                           <div className="absolute bottom-3 left-2.5 z-20 w-[22%] max-w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/buddy-mentor-7.jpg"
+                              src="/images/case-studies/buddy-mentor-7.webp"
                               alt={`${cs.title} Mobile Streams`}
                               loading="lazy"
                               className="w-full max-h-[155px] object-cover object-top block"
@@ -368,7 +368,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Right (Certificate) */}
                           <div className="absolute bottom-3 right-2.5 z-20 w-[22%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/buddy-mentor-4.jpg"
+                              src="/images/case-studies/buddy-mentor-4.webp"
                               alt={`${cs.title} Mobile Certificate`}
                               loading="lazy"
                               className="w-full h-auto block"
@@ -424,7 +424,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/ev-fleet-5.jpg"
+                              src="/images/case-studies/ev-fleet-5.webp"
                               alt={`${cs.title} Admin Dashboard`}
                               loading="lazy"
                               className="w-full h-[180px] object-contain bg-white"
@@ -434,7 +434,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Left (Home / QR Scan) */}
                           <div className="absolute bottom-3 left-2.5 z-20 w-[22%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ev-fleet-1.png"
+                              src="/images/case-studies/ev-fleet-1.webp"
                               alt={`${cs.title} Mobile Home`}
                               loading="lazy"
                               className="w-full h-auto block"
@@ -444,7 +444,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Top Left (Map / Stations) */}
                           <div className="absolute top-12 left-3 z-20 w-[18%] max-w-[72px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:-rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ev-fleet-2.png"
+                              src="/images/case-studies/ev-fleet-2.webp"
                               alt={`${cs.title} Stations Map`}
                               loading="lazy"
                               className="w-full h-auto block"
@@ -454,7 +454,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Bottom Right (Swap Battery) */}
                           <div className="absolute bottom-3 right-2.5 z-20 w-[22%] max-w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ev-fleet-4.png"
+                              src="/images/case-studies/ev-fleet-4.webp"
                               alt={`${cs.title} Battery Swap`}
                               loading="lazy"
                               className="w-full max-h-[155px] object-cover object-top block"
@@ -482,7 +482,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/loyalty-2.png"
+                              src="/images/case-studies/loyalty-2.webp"
                               alt={`${cs.title} Dashboard`}
                               loading="lazy"
                               className="w-full h-[180px] object-contain bg-white"
@@ -492,7 +492,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Left (Boarding Pass Scan) */}
                           <div className="absolute bottom-3 left-2.5 z-20 w-[22%] max-w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/loyalty-4.png"
+                              src="/images/case-studies/loyalty-4.webp"
                               alt={`${cs.title} Boarding Pass Scan`}
                               loading="lazy"
                               className="w-full h-auto block"
@@ -502,7 +502,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Web Login (Top Right) */}
                           <div className="absolute top-3 right-3 z-20 w-[32%] max-w-[130px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/loyalty-1.jpg"
+                              src="/images/case-studies/loyalty-1.webp"
                               alt={`${cs.title} Web Portal`}
                               loading="lazy"
                               className="w-full h-[76px] object-contain bg-white"
@@ -512,7 +512,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Phone Bottom Right (Vistara Enrollment) */}
                           <div className="absolute bottom-3 right-2.5 z-20 w-[22%] max-w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-2 transition-all duration-500">
                             <img
-                              src="/images/case-studies/loyalty-3.png"
+                              src="/images/case-studies/loyalty-3.webp"
                               alt={`${cs.title} Mobile Enrollment`}
                               loading="lazy"
                               className="w-full max-h-[155px] object-cover object-top block"
@@ -533,7 +533,7 @@ export const CaseStudies: React.FC = () => {
                           <div className="relative flex items-center justify-center gap-2 pt-4">
                             <div className="w-[76px] sm:w-[86px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/comm-3.jpg"
+                                src="/images/case-studies/comm-3.webp"
                                 alt={`${cs.title} Biometric`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -541,7 +541,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-20 w-[88px] sm:w-[98px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
                               <img
-                                src="/images/case-studies/comm-2.jpg"
+                                src="/images/case-studies/comm-2.webp"
                                 alt={`${cs.title} Dashboard`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -549,7 +549,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-10 w-[80px] sm:w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                               <img
-                                src="/images/case-studies/comm-1.png"
+                                src="/images/case-studies/comm-1.webp"
                                 alt={`${cs.title} Group Call`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -557,7 +557,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="hidden sm:block w-[76px] sm:w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/comm-4.jpg"
+                                src="/images/case-studies/comm-4.webp"
                                 alt={`${cs.title} Video Call`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -586,7 +586,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/epf-1.png"
+                              src="/images/case-studies/epf-1.webp"
                               alt={`${cs.title} Dashboard`}
                               loading="lazy"
                               className="w-full h-[195px] object-contain bg-white"
@@ -596,7 +596,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Status & Archival Card (Bottom Left) */}
                           <div className="absolute bottom-3 left-3 z-20 w-[42%] max-w-[165px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/epf-2.png"
+                              src="/images/case-studies/epf-2.webp"
                               alt={`${cs.title} Status & Archival`}
                               loading="lazy"
                               className="w-full h-[95px] object-contain bg-white"
@@ -606,7 +606,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating User Admin Card (Bottom Right) */}
                           <div className="absolute bottom-3 right-3 z-20 w-[42%] max-w-[165px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/epf-3.png"
+                              src="/images/case-studies/epf-3.webp"
                               alt={`${cs.title} User Administration`}
                               loading="lazy"
                               className="w-full h-[95px] object-contain bg-white"
@@ -627,7 +627,7 @@ export const CaseStudies: React.FC = () => {
                           <div className="relative flex items-center justify-center gap-2 pt-4">
                             <div className="w-[76px] sm:w-[86px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/airport-feedback-4.png"
+                                src="/images/case-studies/airport-feedback-4.webp"
                                 alt={`${cs.title} Rating`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -635,7 +635,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-20 w-[88px] sm:w-[98px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
                               <img
-                                src="/images/case-studies/airport-feedback-1.png"
+                                src="/images/case-studies/airport-feedback-1.webp"
                                 alt={`${cs.title} Improvement Areas`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -643,7 +643,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-10 w-[80px] sm:w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                               <img
-                                src="/images/case-studies/airport-feedback-2.png"
+                                src="/images/case-studies/airport-feedback-2.webp"
                                 alt={`${cs.title} Contact Info`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.12]"
@@ -651,7 +651,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="hidden sm:block w-[76px] sm:w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/airport-feedback-3.png"
+                                src="/images/case-studies/airport-feedback-3.webp"
                                 alt={`${cs.title} Thank You`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -673,7 +673,7 @@ export const CaseStudies: React.FC = () => {
                           <div className="relative flex items-center justify-center gap-2 pt-4">
                             <div className="w-[76px] sm:w-[86px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/gofuel-1.jpg"
+                                src="/images/case-studies/gofuel-1.webp"
                                 alt={`${cs.title} Splash`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -681,7 +681,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-20 w-[88px] sm:w-[98px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
                               <img
-                                src="/images/case-studies/gofuel-2.png"
+                                src="/images/case-studies/gofuel-2.webp"
                                 alt={`${cs.title} Order Fuel`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -689,7 +689,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-10 w-[80px] sm:w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                               <img
-                                src="/images/case-studies/gofuel-3.jpg"
+                                src="/images/case-studies/gofuel-3.webp"
                                 alt={`${cs.title} Location & Schedule`}
                                 loading="lazy"
                                 className="w-full h-auto object-contain"
@@ -697,7 +697,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="hidden sm:block w-[76px] sm:w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/gofuel-4.jpg"
+                                src="/images/case-studies/gofuel-4.webp"
                                 alt={`${cs.title} Notification`}
                                 loading="lazy"
                                 className="w-full h-auto object-contain"
@@ -726,7 +726,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/audit-1.png"
+                              src="/images/case-studies/audit-1.webp"
                               alt={`${cs.title} Overall Report`}
                               loading="lazy"
                               className="w-full h-[195px] object-contain bg-white"
@@ -736,7 +736,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Constituencies Card (Bottom Left) */}
                           <div className="absolute bottom-3 left-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/audit-2.png"
+                              src="/images/case-studies/audit-2.webp"
                               alt={`${cs.title} Constituencies`}
                               loading="lazy"
                               className="w-full h-[105px] object-contain bg-white"
@@ -746,7 +746,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Admin Login Card (Bottom Right) */}
                           <div className="absolute bottom-3 right-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/audit-3.jpg"
+                              src="/images/case-studies/audit-3.webp"
                               alt={`${cs.title} Admin Login`}
                               loading="lazy"
                               className="w-full h-[105px] object-contain bg-white"
@@ -774,7 +774,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/sop-2.jpg"
+                              src="/images/case-studies/sop-2.webp"
                               alt={`${cs.title} Consolidated Report`}
                               loading="lazy"
                               className="w-full h-[195px] object-contain bg-white"
@@ -784,7 +784,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Mobile Audits Card (Bottom Left) */}
                           <div className="absolute bottom-3 left-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/sop-1.jpg"
+                              src="/images/case-studies/sop-1.webp"
                               alt={`${cs.title} Mobile Audits`}
                               loading="lazy"
                               className="w-full h-[105px] object-contain bg-white"
@@ -794,7 +794,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Checklists & Reports Card (Bottom Right) */}
                           <div className="absolute bottom-3 right-3 z-20 w-[44%] max-w-[175px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/sop-3.jpg"
+                              src="/images/case-studies/sop-3.webp"
                               alt={`${cs.title} Checklists & Reports`}
                               loading="lazy"
                               className="w-full h-[105px] object-contain bg-white"
@@ -815,7 +815,7 @@ export const CaseStudies: React.FC = () => {
                           <div className="relative flex items-center justify-center gap-2 pt-4">
                             <div className="w-[76px] sm:w-[86px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden -rotate-6 translate-y-2 group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/diya-lms-1.jpg"
+                                src="/images/case-studies/diya-lms-1.webp"
                                 alt={`${cs.title} App Version`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -823,7 +823,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-20 w-[88px] sm:w-[98px] rounded-[18px] border-[3px] border-slate-900 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
                               <img
-                                src="/images/case-studies/diya-lms-4.jpg"
+                                src="/images/case-studies/diya-lms-4.webp"
                                 alt={`${cs.title} Academy Dashboard`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -831,7 +831,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="relative z-10 w-[80px] sm:w-[88px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-3 translate-y-1 group-hover:-translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                               <img
-                                src="/images/case-studies/diya-lms-2.jpg"
+                                src="/images/case-studies/diya-lms-2.webp"
                                 alt={`${cs.title} Purchases`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -839,7 +839,7 @@ export const CaseStudies: React.FC = () => {
                             </div>
                             <div className="hidden sm:block w-[76px] sm:w-[84px] rounded-[16px] border-[3px] border-slate-900 bg-white shadow-xl overflow-hidden rotate-6 translate-y-3 group-hover:-translate-y-1 group-hover:rotate-3 transition-all duration-500">
                               <img
-                                src="/images/case-studies/diya-lms-3.jpg"
+                                src="/images/case-studies/diya-lms-3.webp"
                                 alt={`${cs.title} Subjects`}
                                 loading="lazy"
                                 className="w-full h-auto block scale-[1.06]"
@@ -868,7 +868,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/ecommerce-ui-1.jpg"
+                              src="/images/case-studies/ecommerce-ui-1.webp"
                               alt={`${cs.title} Storefront`}
                               loading="lazy"
                               className="w-full h-[230px] object-contain bg-white"
@@ -896,7 +896,7 @@ export const CaseStudies: React.FC = () => {
                               </span>
                             </div>
                             <img
-                              src="/images/case-studies/ats-ai-score.png"
+                              src="/images/case-studies/ats-ai-score.webp"
                               alt={`${cs.title} AI Score`}
                               loading="lazy"
                               className="w-full h-auto block bg-white"
@@ -906,7 +906,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Question Bank Card (Top Left below pill) */}
                           <div className="absolute top-12 left-3 z-20 w-[34%] max-w-[135px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ats-question-bank.jpg"
+                              src="/images/case-studies/ats-question-bank.webp"
                               alt={`${cs.title} Question Bank`}
                               loading="lazy"
                               className="w-full h-auto block bg-white"
@@ -916,7 +916,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Bulk Upload Card (Bottom Left) */}
                           <div className="absolute bottom-3 left-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-1.5 group-hover:-rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ats-bulk-upload.jpg"
+                              src="/images/case-studies/ats-bulk-upload.webp"
                               alt={`${cs.title} Bulk Resume Upload`}
                               loading="lazy"
                               className="w-full h-auto block bg-white"
@@ -926,7 +926,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Interviewer Card (Top Right) */}
                           <div className="absolute top-3 right-3 z-20 w-[38%] max-w-[145px] rounded-xl border border-slate-200 bg-white shadow-xl overflow-hidden group-hover:translate-y-1.5 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ats-interviewer.jpg"
+                              src="/images/case-studies/ats-interviewer.webp"
                               alt={`${cs.title} Interviewer Portal`}
                               loading="lazy"
                               className="w-full h-auto block bg-white"
@@ -936,7 +936,7 @@ export const CaseStudies: React.FC = () => {
                           {/* Floating Test Summary Card (Bottom Right) */}
                           <div className="absolute bottom-3 right-3 z-20 w-[40%] max-w-[155px] rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden group-hover:-translate-y-2 group-hover:rotate-1 transition-all duration-500">
                             <img
-                              src="/images/case-studies/ats-test-summary.png"
+                              src="/images/case-studies/ats-test-summary.webp"
                               alt={`${cs.title} Test Summary`}
                               loading="lazy"
                               className="w-full h-auto block bg-white"

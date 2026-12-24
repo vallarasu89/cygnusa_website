@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import industriesHeroImg from '@/assets/images/industries-hero.jpg';
+import industriesHeroImg from '@/assets/images/industries-hero.webp';
 
 const INDUSTRY_IMAGES: Record<string, string> = {
   manufacturing:

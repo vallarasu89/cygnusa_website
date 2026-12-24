@@ -90,14 +90,13 @@ export const PlatformCapabilitiesSection: React.FC = () => {
                   to={item.ctaHref}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{
                     duration: 0.45,
                     delay: prefersReducedMotion ? 0 : idx * 0.08,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-cygnusa-sky/45 p-7 sm:p-8 flex flex-col justify-between min-h-[260px] transition-all duration-200 hover:shadow-[0_16px_36px_-14px_rgba(10,30,74,0.12)]"
+                  className="group rounded-2xl bg-slate-50/90 hover:bg-white border border-slate-200/90 hover:border-cygnusa-sky/45 p-7 sm:p-8 flex flex-col justify-between min-h-[260px] transition-[background-color,border-color,box-shadow] duration-200 hover:shadow-[0_16px_36px_-14px_rgba(10,30,74,0.12)]"
                 >
                   <div className="space-y-5">
                     <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cygnusa-sky to-cygnusa-cosmic text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">

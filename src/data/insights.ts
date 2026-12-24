@@ -1,6 +1,6 @@
-import iso27001InsightImg from '@/assets/images/iso-27001-insight.jpg';
-import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
-import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
+import iso27001InsightImg from '@/assets/images/iso-27001-insight.webp';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.webp';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.webp';
 
 export interface InsightKeyAreaItem {
   subHeading: string;
@@ -35,7 +35,7 @@ export const INSIGHTS: InsightItem[] = [
     slug: 'why-growing-smbs-need-virtual-cto-2026',
     title: 'Why Growing SMBs Need a Virtual CTO in 2026: Balancing Innovation with Capital Efficiency',
     category: 'Article',
-    imageUrl: '/images/insights/virtual-cto-2026.jpg',
+    imageUrl: '/images/insights/virtual-cto-2026.webp',
     readTime: '6 min read',
     publishedDate: 'November 2026',
     excerpt: 'Hiring a full-time enterprise CTO often costs upwards of $250k+ annually—an expense few mid-market businesses can justify. Discover how fractional executive advisory delivers enterprise architecture, cybersecurity governance, and scale-readiness at a fraction of the cost.',

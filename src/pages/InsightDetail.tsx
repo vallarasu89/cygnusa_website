@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { Button } from '@/components/common/Button';
 import { INSIGHTS, InsightItem } from '@/data/insights';
-import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.webp';
 import { fetchDynamicInsightBySlug, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import {
   Clock,

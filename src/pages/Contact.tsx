@@ -7,7 +7,7 @@ import { PageBanner } from '@/components/common/PageBanner';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Mail, Phone, Clock, ShieldCheck, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import contactHeroImg from '@/assets/images/featured-partnerships.jpg';
+import contactHeroImg from '@/assets/images/featured-partnerships.webp';
 
 export const Contact: React.FC = () => {
   return (

@@ -85,7 +85,7 @@ export const CaseStudiesSection: React.FC = () => {
                   <p className="text-sm text-slate-200 font-sans leading-relaxed line-clamp-3">
                     {primaryCase.solution}
                   </p>
-                  <div className="pt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white text-xs font-bold transition-colors">
+                  <div className="pt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0369A1] hover:bg-[#075985] text-white text-xs font-bold transition-colors">
                     <span>Read Case Study</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </div>

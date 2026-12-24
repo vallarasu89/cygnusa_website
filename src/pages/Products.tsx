@@ -10,7 +10,7 @@ import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { Check, ExternalLink, Smartphone, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import solutionsHeroImg from '@/assets/images/solutions-hero.jpg';
+import solutionsHeroImg from '@/assets/images/solutions-hero.webp';
 
 const PRODUCTS = [
   {
@@ -27,7 +27,7 @@ const PRODUCTS = [
       'Real-time analytics on profile views and lead captures',
       'CRM & contact export integration for sales teams',
     ],
-    image: '/images/products/flipintro.jpg',
+    image: '/images/products/flipintro.webp',
     url: 'https://flipintro-uat.cygnusa.in/',
   },
   {
@@ -44,7 +44,7 @@ const PRODUCTS = [
       'KPI & quarterly performance review dashboards',
       'Role-based access control & audit-ready payroll exports',
     ],
-    image: '/images/products/workforce.png',
+    image: '/images/products/workforce.webp',
     url: 'https://hrms.cygnusa.in/',
   },
 ];

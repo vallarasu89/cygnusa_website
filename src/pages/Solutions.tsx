@@ -25,7 +25,7 @@ import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 import { cn } from '@/lib/utils';
 import { motion, useReducedMotion } from 'framer-motion';
-import solutionsHeroImg from '@/assets/images/solutions-hero.jpg';
+import solutionsHeroImg from '@/assets/images/solutions-hero.webp';
 
 const SOLUTION_PRODUCTS = [
   {

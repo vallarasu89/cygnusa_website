@@ -1,11 +1,11 @@
-import serviceVirtualCtoImg from '@/assets/images/service-virtual-cto.jpg';
-import serviceManagedItCloudImg from '@/assets/images/service-managed-it-cloud.jpg';
-import serviceSecurityComplianceImg from '@/assets/images/service-detail-security.jpg';
-import serviceSoftwareEngineeringImg from '@/assets/images/featured-engineered-performance.jpg';
-import serviceAiIntegrationImg from '@/assets/images/featured-secure-ai.jpg';
-import serviceStaffAugmentationImg from '@/assets/images/featured-engineering-talent.jpg';
-import serviceOdcImg from '@/assets/images/about-global-footprint.jpg';
-import serviceSoftwareResellerImg from '@/assets/images/software-hardware-channels.jpg';
+import serviceVirtualCtoImg from '@/assets/images/service-virtual-cto.webp';
+import serviceManagedItCloudImg from '@/assets/images/service-managed-it-cloud.webp';
+import serviceSecurityComplianceImg from '@/assets/images/service-detail-security.webp';
+import serviceSoftwareEngineeringImg from '@/assets/images/featured-engineered-performance.webp';
+import serviceAiIntegrationImg from '@/assets/images/featured-secure-ai.webp';
+import serviceStaffAugmentationImg from '@/assets/images/featured-engineering-talent.webp';
+import serviceOdcImg from '@/assets/images/about-global-footprint.webp';
+import serviceSoftwareResellerImg from '@/assets/images/software-hardware-channels.webp';
 
 export interface ServiceItem {
   id: string;

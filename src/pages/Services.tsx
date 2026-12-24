@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
-import servicesHeroImg from '@/assets/images/services-hero.jpg';
+import servicesHeroImg from '@/assets/images/services-hero.webp';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
 

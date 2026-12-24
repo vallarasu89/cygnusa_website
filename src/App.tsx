@@ -20,7 +20,7 @@ function lazyNamed<K extends string>(
   );
 }
 
-// Route-level code-split pages (Home is eager so first paint has no spinner flash)
+// Route-level code-split pages (Home is eager for fast LCP; all 16 subpages lazy-loaded)
 const About = lazyNamed(() => import('@/pages/About'), 'About');
 const Services = lazyNamed(() => import('@/pages/Services'), 'Services');
 const ServiceDetail = lazyNamed(() => import('@/pages/ServiceDetail'), 'ServiceDetail');

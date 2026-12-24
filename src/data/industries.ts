@@ -1,15 +1,15 @@
-import manufacturingImg from '@/assets/images/industry-manufacturing.jpg';
-import energyImg from '@/assets/images/industry-energy.jpg';
-import aviationImg from '@/assets/images/industry-aviation.jpg';
-import retailImg from '@/assets/images/industry-retail.jpg';
-import professionalServicesImg from '@/assets/images/industry-professional-services.jpg';
-import smbImg from '@/assets/images/industry-smb.jpg';
-import evFueltechImg from '@/assets/images/industry-ev-fueltech.jpg';
-import edutechImg from '@/assets/images/industry-edutech.jpg';
-import governmentImg from '@/assets/images/industry-government.jpg';
-import fintechImg from '@/assets/images/industry-fintech.jpg';
-import technologyImg from '@/assets/images/industry-technology.jpg';
-import customerExperienceImg from '@/assets/images/industry-customer-experience.jpg';
+import manufacturingImg from '@/assets/images/industry-manufacturing.webp';
+import energyImg from '@/assets/images/industry-energy.webp';
+import aviationImg from '@/assets/images/industry-aviation.webp';
+import retailImg from '@/assets/images/industry-retail.webp';
+import professionalServicesImg from '@/assets/images/industry-professional-services.webp';
+import smbImg from '@/assets/images/industry-smb.webp';
+import evFueltechImg from '@/assets/images/industry-ev-fueltech.webp';
+import edutechImg from '@/assets/images/industry-edutech.webp';
+import governmentImg from '@/assets/images/industry-government.webp';
+import fintechImg from '@/assets/images/industry-fintech.webp';
+import technologyImg from '@/assets/images/industry-technology.webp';
+import customerExperienceImg from '@/assets/images/industry-customer-experience.webp';
 
 export interface IndustryItem {
   id: string;

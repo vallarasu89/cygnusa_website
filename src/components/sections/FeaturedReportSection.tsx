@@ -55,7 +55,7 @@ export const FeaturedReportSection: React.FC = () => {
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <Link
                 to="/insights/why-growing-smbs-need-virtual-cto-2026"
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-cygnusa-sky hover:bg-cygnusa-sky-hover text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0369A1] hover:bg-[#075985] text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cygnusa-sky/20 transition-all duration-200"
               >
                 <span>Read the Report</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />

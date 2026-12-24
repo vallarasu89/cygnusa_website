@@ -10,13 +10,13 @@ import { INSIGHTS, InsightItem } from '@/data/insights';
 import { ApiInsightCategory, fetchDynamicInsightsData } from '@/lib/insightsApi';
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import insightsHeroImg from '@/assets/images/insights-hero.jpg';
-import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
-import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
-import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
-import finopsTcoInsightImg from '@/assets/images/finops-tco-insight.jpg';
-import iso27001InsightImg from '@/assets/images/iso-27001-insight.jpg';
-import roadmapCanvasInsightImg from '@/assets/images/roadmap-canvas-insight.jpg';
+import insightsHeroImg from '@/assets/images/insights-hero.webp';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.webp';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.webp';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.webp';
+import finopsTcoInsightImg from '@/assets/images/finops-tco-insight.webp';
+import iso27001InsightImg from '@/assets/images/iso-27001-insight.webp';
+import roadmapCanvasInsightImg from '@/assets/images/roadmap-canvas-insight.webp';
 
 const ARTICLE_IMAGES = [
   virtualCtoInsightImg,

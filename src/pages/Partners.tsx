@@ -18,13 +18,13 @@ import {
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { cn } from '@/lib/utils';
-import twoStrengthsImg from '@/assets/images/two-strengths.jpg';
-import multiCloudFinopsImg from '@/assets/images/multi-cloud-finops.jpg';
-import enterpriseCybersecurityImg from '@/assets/images/enterprise-cybersecurity.jpg';
-import softwareHardwareImg from '@/assets/images/software-hardware-channels.jpg';
-import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.jpg';
-import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.jpg';
-import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.jpg';
+import twoStrengthsImg from '@/assets/images/two-strengths.webp';
+import multiCloudFinopsImg from '@/assets/images/multi-cloud-finops.webp';
+import enterpriseCybersecurityImg from '@/assets/images/enterprise-cybersecurity.webp';
+import softwareHardwareImg from '@/assets/images/software-hardware-channels.webp';
+import virtualCtoInsightImg from '@/assets/images/virtual-cto-insight.webp';
+import pragmaticAiInsightImg from '@/assets/images/pragmatic-ai-insight.webp';
+import zeroTrustInsightImg from '@/assets/images/zero-trust-insight.webp';
 
 export const Partners: React.FC = () => {
   const [resourceFilter, setResourceFilter] = useState<'all' | 'cloud' | 'security'>('all');

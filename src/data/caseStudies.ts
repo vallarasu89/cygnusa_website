@@ -1,18 +1,18 @@
-import caseGofuelImg from '@/assets/images/case-gofuel.jpg';
-import caseSopManagementImg from '@/assets/images/case-sop-management.jpg';
-import casePerformanceManagementImg from '@/assets/images/case-performance-management.jpg';
-import industryManufacturingImg from '@/assets/images/featured-industries.jpg';
-import industryAviationImg from '@/assets/images/featured-aviation-ground.jpg';
-import industryEvFueltechImg from '@/assets/images/featured-fuel-logistics.jpg';
-import industryGovernmentImg from '@/assets/images/featured-delivery-governance.jpg';
-import caseAuditManagementImg from '@/assets/images/iso-27001-insight.jpg';
-import caseGoldStakingImg from '@/assets/images/industry-fintech.jpg';
-import caseSixthItechImg from '@/assets/images/case-sixth-itech.jpg';
-import caseCuriohhImg from '@/assets/images/case-curiohh.jpg';
-import caseDiyaLmsImg from '@/assets/images/case-diya-lms.jpg';
-import caseBuddyMentorImg from '@/assets/images/case-buddy-mentor.jpg';
-import caseManagedItImg from '@/assets/images/case-managed-it.jpg';
-import caseManagedWebsiteImg from '@/assets/images/case-managed-website.jpg';
+import caseGofuelImg from '@/assets/images/case-gofuel.webp';
+import caseSopManagementImg from '@/assets/images/case-sop-management.webp';
+import casePerformanceManagementImg from '@/assets/images/case-performance-management.webp';
+import industryManufacturingImg from '@/assets/images/featured-industries.webp';
+import industryAviationImg from '@/assets/images/featured-aviation-ground.webp';
+import industryEvFueltechImg from '@/assets/images/featured-fuel-logistics.webp';
+import industryGovernmentImg from '@/assets/images/featured-delivery-governance.webp';
+import caseAuditManagementImg from '@/assets/images/iso-27001-insight.webp';
+import caseGoldStakingImg from '@/assets/images/industry-fintech.webp';
+import caseSixthItechImg from '@/assets/images/case-sixth-itech.webp';
+import caseCuriohhImg from '@/assets/images/case-curiohh.webp';
+import caseDiyaLmsImg from '@/assets/images/case-diya-lms.webp';
+import caseBuddyMentorImg from '@/assets/images/case-buddy-mentor.webp';
+import caseManagedItImg from '@/assets/images/case-managed-it.webp';
+import caseManagedWebsiteImg from '@/assets/images/case-managed-website.webp';
 
 export interface CaseStudyItem {
   id: string;
@@ -405,14 +405,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Assessments', value: '30+ Bank / Role' },
       { label: 'Ingestion', value: 'Bulk Resume Upload' },
     ],
-    imageUrl: '/images/case-studies/ats-ai-score.png',
+    imageUrl: '/images/case-studies/ats-ai-score.webp',
     gallery: [
-      { label: 'AI Score & Candidate Intelligence', src: '/images/case-studies/ats-ai-score.png' },
-      { label: 'Interviewer Candidates Table', src: '/images/case-studies/ats-interviewer.jpg' },
-      { label: 'Bulk Resume Upload', src: '/images/case-studies/ats-bulk-upload.jpg' },
-      { label: 'Question Bank (Functional / Tech / Psychometric)', src: '/images/case-studies/ats-question-bank.jpg' },
-      { label: 'Test Summary & Answer Breakdown', src: '/images/case-studies/ats-test-summary.png' },
-      { label: 'Candidate Job Portal', src: '/images/case-studies/ats-job-portal.jpg' },
+      { label: 'AI Score & Candidate Intelligence', src: '/images/case-studies/ats-ai-score.webp' },
+      { label: 'Interviewer Candidates Table', src: '/images/case-studies/ats-interviewer.webp' },
+      { label: 'Bulk Resume Upload', src: '/images/case-studies/ats-bulk-upload.webp' },
+      { label: 'Question Bank (Functional / Tech / Psychometric)', src: '/images/case-studies/ats-question-bank.webp' },
+      { label: 'Test Summary & Answer Breakdown', src: '/images/case-studies/ats-test-summary.webp' },
+      { label: 'Candidate Job Portal', src: '/images/case-studies/ats-job-portal.webp' },
     ],
     featured: true,
   },

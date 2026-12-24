@@ -1,19 +1,96 @@
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { SEO } from '@/seo/SEO';
 import { getOrganizationSchema, getWebsiteSchema } from '@/seo/schema';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { PlatformCapabilitiesSection } from '@/components/sections/PlatformCapabilitiesSection';
 import { TrustSection } from '@/components/sections/TrustSection';
-import { CapabilitiesShowcaseSection } from '@/components/sections/CapabilitiesShowcaseSection';
-import { ChallengesSolutionsSection } from '@/components/sections/ChallengesSolutionsSection';
-import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
-import { FeaturedReportSection } from '@/components/sections/FeaturedReportSection';
-import { DeliveryProcessSection } from '@/components/sections/DeliveryProcessSection';
-import { InsightsSection } from '@/components/sections/InsightsSection';
-import { InteractiveGlobeSection } from '@/components/sections/InteractiveGlobe3D';
-import { LogoRevealSection } from '@/components/sections/LogoRevealSection';
-import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { Reveal } from '@/components/common/Reveal';
+
+const lazySection = <K extends string>(
+  factory: () => Promise<Record<K, React.ComponentType>>,
+  name: K
+) => lazy(() => factory().then((m) => ({ default: m[name] })));
+
+const CapabilitiesShowcaseSection = lazySection(
+  () => import('@/components/sections/CapabilitiesShowcaseSection'),
+  'CapabilitiesShowcaseSection'
+);
+const ChallengesSolutionsSection = lazySection(
+  () => import('@/components/sections/ChallengesSolutionsSection'),
+  'ChallengesSolutionsSection'
+);
+const CaseStudiesSection = lazySection(
+  () => import('@/components/sections/CaseStudiesSection'),
+  'CaseStudiesSection'
+);
+const DeliveryProcessSection = lazySection(
+  () => import('@/components/sections/DeliveryProcessSection'),
+  'DeliveryProcessSection'
+);
+const FeaturedReportSection = lazySection(
+  () => import('@/components/sections/FeaturedReportSection'),
+  'FeaturedReportSection'
+);
+const InsightsSection = lazySection(
+  () => import('@/components/sections/InsightsSection'),
+  'InsightsSection'
+);
+const InteractiveGlobeSection = lazySection(
+  () => import('@/components/sections/InteractiveGlobe3D'),
+  'InteractiveGlobeSection'
+);
+const LogoRevealSection = lazySection(
+  () => import('@/components/sections/LogoRevealSection'),
+  'LogoRevealSection'
+);
+const ContactCTASection = lazySection(
+  () => import('@/components/sections/ContactCTASection'),
+  'ContactCTASection'
+);
+
+/**
+ * Defers fetching and hydrating below-the-fold chunks (including Three.js)
+ * until the user scrolls within 350px or navigates with a URL hash.
+ */
+const DeferUntilVisible: React.FC<{
+  children: React.ReactNode;
+  minHeight?: string;
+}> = ({ children, minHeight = 'min-h-[420px]' }) => {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState<boolean>(() =>
+    typeof window !== 'undefined' && Boolean(window.location.hash)
+  );
+
+  useEffect(() => {
+    if (visible) return;
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '350px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={hostRef} className={visible ? undefined : minHeight}>
+      {visible ? (
+        <Suspense fallback={<div className={minHeight} aria-hidden="true" />}>
+          {children}
+        </Suspense>
+      ) : null}
+    </div>
+  );
+};
 
 export const Home: React.FC = () => {
   const homeStructuredData = {
@@ -32,7 +109,7 @@ export const Home: React.FC = () => {
       {/* 1. Full-Bleed Enterprise Hero -> Morphs into Editorial Impact Statement */}
       <HeroSection />
 
-      {/* 3. Platform Capabilities (2x2 Full-Bleed Overlay Showcase) */}
+      {/* 2. Platform Capabilities (2x2 Full-Bleed Overlay Showcase) */}
       <PlatformCapabilitiesSection />
 
       {/* 3. Customer Trust & Honeycomb Logo Grid */}
@@ -40,42 +117,52 @@ export const Home: React.FC = () => {
         <TrustSection />
       </Reveal>
 
-      {/* 4. Deep Navy Interactive Expanding Practice Pillars */}
-      <CapabilitiesShowcaseSection />
+      {/* Below-the-fold sections deferred until near viewport */}
+      <DeferUntilVisible minHeight="min-h-[560px]">
+        <CapabilitiesShowcaseSection />
+      </DeferUntilVisible>
 
-      {/* 5. "Your challenges drive our solutions" Interactive Accordion */}
-      <Reveal>
-        <ChallengesSolutionsSection />
-      </Reveal>
+      <DeferUntilVisible minHeight="min-h-[560px]">
+        <Reveal>
+          <ChallengesSolutionsSection />
+        </Reveal>
+      </DeferUntilVisible>
 
-      {/* 6. Customer Impact Story with Floating White Card */}
-      <Reveal>
-        <CaseStudiesSection />
-      </Reveal>
+      <DeferUntilVisible minHeight="min-h-[560px]">
+        <Reveal>
+          <CaseStudiesSection />
+        </Reveal>
+      </DeferUntilVisible>
 
-      {/* 7. 4-Step Delivery Methodology Timeline */}
-      <DeliveryProcessSection />
+      <DeferUntilVisible minHeight="min-h-[480px]">
+        <DeliveryProcessSection />
+      </DeferUntilVisible>
 
-      {/* 8. Dark High-Impact Featured Report Banner */}
-      <Reveal>
-        <FeaturedReportSection />
-      </Reveal>
+      <DeferUntilVisible minHeight="min-h-[420px]">
+        <Reveal>
+          <FeaturedReportSection />
+        </Reveal>
+      </DeferUntilVisible>
 
-      {/* 9. "This just in" Insights & News Grid */}
-      <Reveal>
-        <InsightsSection />
-      </Reveal>
+      <DeferUntilVisible minHeight="min-h-[460px]">
+        <Reveal>
+          <InsightsSection />
+        </Reveal>
+      </DeferUntilVisible>
 
-      {/* 10. Interactive 3D Real-World Earth: Global Delivery Grid */}
-      <Reveal>
-        <InteractiveGlobeSection />
-      </Reveal>
+      <DeferUntilVisible minHeight="min-h-[620px]">
+        <Reveal>
+          <InteractiveGlobeSection />
+        </Reveal>
+      </DeferUntilVisible>
 
-      {/* 11. Scroll-Driven CYGNUSA Brand Logo Reveal */}
-      <LogoRevealSection />
+      <DeferUntilVisible minHeight="min-h-[420px]">
+        <LogoRevealSection />
+      </DeferUntilVisible>
 
-      {/* 12. Split Modern Pre-Footer CTA Form & Enterprise FAQ Accordion */}
-      <ContactCTASection />
+      <DeferUntilVisible minHeight="min-h-[520px]">
+        <ContactCTASection />
+      </DeferUntilVisible>
     </>
   );
 };

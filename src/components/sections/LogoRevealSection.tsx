@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import defaultLogoBgImg from '@/assets/images/logo-reveal-building.jpg';
+import defaultLogoBgImg from '@/assets/images/logo-reveal-building.webp';
 import {
   motion,
   useReducedMotion,

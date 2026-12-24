@@ -5,9 +5,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEnquiryModal } from '@/context/EnquiryModalContext';
-import heroItDatacenterImg from '@/assets/images/hero-it-datacenter.jpg';
-import slotCloudArchitectureImg from '@/assets/images/slot-cloud-architecture.jpg';
-import slotSoftwareGrowthImg from '@/assets/images/slot-software-growth.jpg';
+import heroItDatacenterImg from '@/assets/images/hero-it-datacenter.webp';
+import slotCloudArchitectureImg from '@/assets/images/slot-cloud-architecture.webp';
+import slotSoftwareGrowthImg from '@/assets/images/slot-software-growth.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -307,7 +307,7 @@ export const HeroSection: React.FC = () => {
         {!videoFailed && !prefersReducedMotion ? (
           <video
             src="/videos/hero-banner.mp4"
-            preload="auto"
+            preload="metadata"
             autoPlay
             loop
             muted

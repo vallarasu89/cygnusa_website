@@ -8,11 +8,11 @@ import { Reveal } from '@/components/common/Reveal';
 import { PageBanner } from '@/components/common/PageBanner';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
-import careersHeroImg from '@/assets/images/careers-hero.jpg';
-import whyEngineeringImg from '@/assets/images/about-phase-build.jpg';
-import whyGlobalImg from '@/assets/images/about-global-footprint.jpg';
-import whyMentorshipImg from '@/assets/images/featured-engineering-talent.jpg';
-import whyCertsImg from '@/assets/images/featured-delivery-governance.jpg';
+import careersHeroImg from '@/assets/images/careers-hero.webp';
+import whyEngineeringImg from '@/assets/images/about-phase-build.webp';
+import whyGlobalImg from '@/assets/images/about-global-footprint.webp';
+import whyMentorshipImg from '@/assets/images/featured-engineering-talent.webp';
+import whyCertsImg from '@/assets/images/featured-delivery-governance.webp';
 import { fetchActiveJobOpenings, PublicJobOpening } from '@/lib/careersApi';
 import {
   Award,
