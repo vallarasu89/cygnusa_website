@@ -95,13 +95,13 @@ export const FeaturedReportSection: React.FC = () => {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/90 via-cygnusa-cosmic-navy/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/90 via-cygnusa-cosmic-navy/30 to-cygnusa-cosmic-navy/35" />
 
                 <div className="absolute top-5 left-6 flex items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-full bg-cygnusa-cosmic-navy/85 backdrop-blur-xs border border-cygnusa-gold/50 text-[10px] font-bold uppercase tracking-wider text-cygnusa-gold font-heading">
+                  <span className="px-3 py-1 rounded-full bg-cygnusa-cosmic-navy/85 backdrop-blur-md border border-cygnusa-gold/50 text-[10px] font-bold uppercase tracking-wider text-cygnusa-gold font-heading">
                     2026 Edition
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-[10px] font-semibold uppercase tracking-wider text-white font-heading">
+                  <span className="px-3 py-1 rounded-full bg-cygnusa-cosmic-navy/85 backdrop-blur-md border border-white/25 text-[10px] font-semibold uppercase tracking-wider text-white font-heading">
                     CYGNUSA Advisory
                   </span>
                 </div>

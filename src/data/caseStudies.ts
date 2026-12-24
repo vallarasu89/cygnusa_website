@@ -285,11 +285,11 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'cs-11',
     slug: 'ai-communication-collaboration-platform',
-    title: 'AI Based Communication & Collaboration Platform',
+    title: 'AI-Based Communication & Collaboration Platform',
     client: 'Sixth Itech',
     domain: 'Enterprise Collaboration & Communication',
     industrySlug: 'technology',
-    challenge: 'Sixth Itech required a high-featured mobile application to streamline internal communication, collaboration, and access control across teams.',
+    challenge: 'Sixth Itech required a feature-rich mobile application to streamline internal communication, collaboration, and access control across teams.',
     solution: 'Designed and developed a secure mobile collaboration platform integrating voice calls, video calls, chat, channels, teams, and role-based access controls within a single application.',
     impact: [
       'Unified internal communication',
@@ -317,7 +317,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     challenge: 'JETSETWIN required a simple, scalable e-commerce platform tailored for the aviation industry to enable product listing, customer engagement, and efficient order fulfillment.',
     solution: 'Designed and developed an end-to-end aviation-focused e-commerce platform with product categorization, promotional offers, secure digital payments, and real-time delivery tracking.',
     impact: [
-      'Streamlined product listing & fulfilment',
+      'Streamlined product listing & fulfillment',
       'Enhanced customer shopping experience',
       'Secure digital transactions',
       'Scalable platform for future growth',
@@ -327,7 +327,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     metrics: [
       { label: 'Payments', value: 'Secure Digital' },
       { label: 'Tracking', value: 'Real-Time' },
-      { label: 'Fulfilment', value: 'Streamlined' },
+      { label: 'Fulfillment', value: 'Streamlined' },
     ],
     imageUrl: caseCuriohhImg,
     featured: false,
@@ -360,7 +360,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'cs-14',
     slug: 'ai-web-mobile-lms-platform',
-    title: 'AI Based Web & Mobile LMS Platform – Career Mentoring',
+    title: 'AI-Based Web & Mobile LMS Platform – Career Mentoring',
     client: 'Buddy Mentor',
     domain: 'EdTech | Engineering',
     industrySlug: 'edutech',
@@ -386,9 +386,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'cs-15',
     slug: 'ai-recruitment-platform',
-    title: 'AI Based Recruitment Platform – Integrated ATS',
+    title: 'AI-Based Recruitment Platform – Integrated ATS',
     client: 'TLCx · Hire Swift',
-    domain: 'AI Based Recruitment Platform',
+    domain: 'AI-Based Recruitment Platform',
     industrySlug: 'technology',
     challenge: 'High-volume hiring teams needed to replace manual resume screening, fragmented interview tracking, and inconsistent candidate assessments with a centralized AI-driven recruitment platform.',
     solution: 'Engineered an end-to-end AI recruitment platform (TLCx / Hire Swift) with an integrated ATS, bulk resume upload & parsing, AI JD-match & confidence scoring, functional/technical/psychometric question banks, and automated interviewer shortlisting.',
@@ -420,7 +420,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     id: 'cs-16',
     slug: 'managed-it-cloud-operations',
     title: 'Managed IT Services & Cloud Operations',
-    client: 'GoFuel, BrandMidas, AGS, Mediant Labs, GoZap, Airportzo, NIFT, OliveQSol, Sundaram & Srinivasan, Amarprakash',
+    client: 'GoFuel, BrandMidas, AGS, Mediant Labs, GoZap, AirportZo, NIFT, OliveQSol, Sundaram & Srinivasan, Amarprakash',
     domain: 'Managed IT Services / Cloud Operations',
     industrySlug: 'smb-enterprises',
     challenge: 'Growing organizations required a reliable managed IT services model to ensure uninterrupted operations, control IT costs, enhance security, and scale technology without building large in-house IT teams.',

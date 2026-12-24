@@ -110,30 +110,30 @@ export const About: React.FC = () => {
     desc: string;
     badge?: string;
   }> = [
-    {
-      code: 'ISO/IEC 27001:2022',
-      title: 'Information Security Management System (ISMS)',
-      desc: 'Certified security frameworks safeguarding enterprise data, intellectual property, and client confidentiality.',
-      badge: '/logos/iso-27001-badge.png',
-    },
-    {
-      code: 'ISO 20000-1:2018',
-      title: 'IT Service Management System (ITSM)',
-      desc: 'Standardized SLA delivery, incident governance, and continuous service improvement operations.',
-      badge: '/logos/iso-20000-badge.png',
-    },
-    {
-      code: 'ISO 9001:2015',
-      title: 'Quality Management System (QMS)',
-      desc: 'Enterprise-grade software delivery, rigorous QA benchmarks, and structured engineering workflows.',
-      badge: '/logos/iso-9001-badge.png',
-    },
-    {
-      code: '#StartupIndia',
-      title: 'DPIIT Recognized Startup',
-      desc: 'Department for Promotion of Industry and Internal Trade, Ministry of Commerce & Industry, Government of India.',
-    },
-  ];
+      {
+        code: 'ISO/IEC 27001:2022',
+        title: 'Information Security Management System (ISMS)',
+        desc: 'Certified security frameworks safeguarding enterprise data, intellectual property, and client confidentiality.',
+        badge: '/logos/iso-27001-badge.png',
+      },
+      {
+        code: 'ISO 20000-1:2018',
+        title: 'IT Service Management System (ITSM)',
+        desc: 'Standardized SLA delivery, incident governance, and continuous service improvement operations.',
+        badge: '/logos/iso-20000-badge.png',
+      },
+      {
+        code: 'ISO 9001:2015',
+        title: 'Quality Management System (QMS)',
+        desc: 'Enterprise-grade software delivery, rigorous QA benchmarks, and structured engineering workflows.',
+        badge: '/logos/iso-9001-badge.png',
+      },
+      {
+        code: '#StartupIndia',
+        title: 'DPIIT Recognized Startup',
+        desc: 'Department for Promotion of Industry and Internal Trade, Ministry of Commerce & Industry, Government of India.',
+      },
+    ];
 
   const companyStats = [
     {
@@ -194,7 +194,7 @@ export const About: React.FC = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-cygnusa-mist font-sans leading-relaxed max-w-xl mx-auto">
-                We help growing businesses build, modernise, secure and scale their technology ecosystem through strategic IT consulting, cloud infrastructure, and enterprise software engineering.
+                We help growing businesses build, modernize, secure, and scale their technology ecosystem through strategic IT consulting, cloud infrastructure, and enterprise software engineering.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center justify-center gap-4">

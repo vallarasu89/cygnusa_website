@@ -24,7 +24,7 @@ export const Home: React.FC = () => {
     <>
       <SEO
         title="CYGNUSA Technologies | Enterprise IT Consulting, Cloud Infrastructure & Cybersecurity"
-        description="CYGNUSA Technologies helps mid-market businesses modernise, secure and scale through strategic IT consulting, Virtual CTO advisory, cloud infrastructure, cybersecurity and enterprise software engineering."
+        description="CYGNUSA Technologies helps mid-market businesses modernize, secure, and scale through strategic IT consulting, Virtual CTO advisory, cloud infrastructure, cybersecurity, and enterprise software engineering."
         canonical="https://www.cygnusa.in/"
         structuredData={homeStructuredData}
       />

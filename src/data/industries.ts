@@ -69,7 +69,7 @@ export const INDUSTRIES: IndustryItem[] = [
     slug: 'aviation',
     title: 'Aviation & Hospitality',
     shortDescription: 'Airport passenger loyalty onboarding, aviation e-commerce, QR feedback digitization, and hospitality digital platforms.',
-    heroSummary: 'Engineered mission-critical software for aviation and hospitality leaders (including GSR, AirportZo, Curiohh, Holiday Seasonz, and MGM Hotels & Resorts), ensuring seamless passenger onboarding and operational compliance.',
+    heroSummary: 'We engineer mission-critical software for aviation and hospitality leaders (including GSR, AirportZo, Curiohh, Holiday Seasonz, and MGM Hotels & Resorts), ensuring seamless passenger onboarding and operational compliance.',
     keySolutions: [
       'QR-Based Airport Passenger Loyalty Enrollment',
       'Aviation-Focused E-Commerce & Fulfillment Platforms',

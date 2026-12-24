@@ -14,7 +14,7 @@ export const Contact: React.FC = () => {
     <>
       <SEO
         title="Contact CYGNUSA Technologies | Connect with Strategic IT Experts"
-        description="Connect with CYGNUSA Technologies. Reach out to our senior technology partners in Chennai and Guwahati to discuss strategic IT consulting, cloud infrastructure, and enterprise software engineering."
+        description="Connect with CYGNUSA Technologies in Chennai and Guwahati for strategic IT consulting, cloud infrastructure, cybersecurity, and software engineering."
         canonical="https://www.cygnusa.in/contact"
       />
 

@@ -38,7 +38,7 @@ export const OFFICE_MEMBERS: OfficeMember[] = [
     avatarUrl: '/team/muthuraman-r.jpg',
     experience: '25+ Years in Enterprise Tech',
     location: 'Chennai HQ',
-    bio: 'Founder and executive leader of CYGNUSA Technologies with over 25+ years guiding enterprise IT service delivery, strategic technology advisory, and digital transformations across Asia-Pacific and North America.',
+    bio: 'Founder and executive leader of CYGNUSA Technologies with over 25 years guiding enterprise IT service delivery, strategic technology advisory, and digital transformations across Asia-Pacific and North America.',
     specialties: ['Enterprise IT Strategy', 'Global Delivery Leadership', 'Advise-Build-Run Model'],
   },
   {
@@ -196,7 +196,7 @@ export const TeamLanyardSection: React.FC = () => {
       <section id="leadership" className="py-12 md:py-16 bg-white overflow-hidden scroll-mt-28">
         <Container>
           {/* Split Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5/70">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-5 border-b border-slate-200/70">
             <div className="max-w-2xl space-y-3">
               <SectionEyebrow align="left">
                 Office of the Founder &amp; Managing Director
@@ -513,9 +513,9 @@ export const TeamLanyardSection: React.FC = () => {
                           </div>
 
                           <div className="relative bg-cygnusa-cosmic-navy text-white px-4 pt-4 pb-4 text-center z-10">
-                            <h4 className="text-sm sm:text-base font-bold font-heading text-white leading-[1.65] truncate">
+                            <h3 className="text-sm sm:text-base font-bold font-heading text-white leading-[1.65] truncate">
                               {member.name}
-                            </h4>
+                            </h3>
                             <p className="text-[10px] sm:text-[11px] font-medium text-sky-300 mt-1 truncate font-sans">
                               {member.role}
                             </p>

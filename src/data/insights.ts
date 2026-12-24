@@ -39,7 +39,7 @@ export const INSIGHTS: InsightItem[] = [
     readTime: '6 min read',
     publishedDate: 'November 2026',
     excerpt: 'Hiring a full-time enterprise CTO often costs upwards of $250k+ annually—an expense few mid-market businesses can justify. Discover how fractional executive advisory delivers enterprise architecture, cybersecurity governance, and scale-readiness at a fraction of the cost.',
-    content: `In an era defined by rapid AI advancements, escalating cyber threats, and multi-cloud complexity, SMBs face an acute strategic dilemma: they need top-tier technology guidance, but cannot warrant the executive salary and rigid commitments of a full-time Chief Technology Officer.
+    content: `In an era defined by rapid AI advancements, escalating cyber threats, and multi-cloud complexity, SMBs face an acute strategic dilemma: they need top-tier technology guidance, but cannot justify the executive salary and rigid commitments of a full-time Chief Technology Officer.
 
 A Virtual CTO (vCTO) bridges this gap by acting as an embedded strategic partner. Instead of simply advising on tools, a vCTO evaluates codebases, aligns technical investments with EBITDA targets, eliminates redundant SaaS expenses, and establishes audit-grade ISO 27001 security baselines.
 
@@ -84,7 +84,7 @@ Benefits include:
 
 A practical Zero-Trust implementation for growing companies focuses on four critical pillars:
 1. Identity & Access Management (IAM): Enforcing mandatory phishing-resistant Multi-Factor Authentication (MFA) and granular Single Sign-On (SSO).
-2. Endpoint Detection and Response (EDR): Replacing passive consumer antiviruses with modern telemetry agents (like CrowdStrike or SentinelOne) that isolate compromised machines in real time.
+2. Endpoint Detection and Response (EDR): Replacing passive consumer antivirus tools with modern telemetry agents (like CrowdStrike or SentinelOne) that isolate compromised machines in real time.
 3. Network Segmentation & Least Privilege: Ensuring compromised employee credentials cannot access production databases or backup storage.
 4. Automated Immutable Backups: Establishing air-gapped snapshots that allow complete system recovery in hours rather than weeks during a ransomware emergency.`,
     author: 'CYGNUSA Cyber Security Division',
@@ -97,7 +97,7 @@ A practical Zero-Trust implementation for growing companies focuses on four crit
     category: 'Tools & Templates',
     readTime: 'Template & Tool',
     publishedDate: 'November 2026',
-    excerpt: 'A comprehensive downloadable FinOps evaluation framework to identify unattached EBS volumes, rightsizing oversized RDS instances, and forecasting savings before multi-cloud migration.',
+    excerpt: 'A comprehensive downloadable FinOps evaluation framework to identify unattached EBS volumes, rightsize oversized RDS instances, and forecast savings before multi-cloud migration.',
     content: `Effective cloud governance requires disciplined FinOps practices. Most mid-market enterprises overspend on AWS and Azure by 30% to 45% due to idle instances, orphaned snapshots, and lack of committed savings plans.
 
 This CYGNUSA FinOps & TCO Assessment Toolkit provides:
@@ -113,7 +113,7 @@ Contact the CYGNUSA Cloud Engineering Group to execute an automated FinOps analy
   {
     id: 'tool-2',
     slug: 'iso-27001-audit-readiness-checklist',
-    title: 'ISO 27001:2022 Audit Readiness & Annex A Controls Checklist for Growing SaaS & Fintechs',
+    title: 'ISO 27001:2022 Audit Readiness & Annex A Controls Checklist for Growing SaaS & FinTechs',
     category: 'Tools & Templates',
     readTime: 'Compliance Checklist',
     publishedDate: 'October 2026',
@@ -126,7 +126,7 @@ This readiness checklist breaks down the 93 Annex A controls into pragmatic mile
 3. Physical Controls (A.7): Physical security perimeters, clean desk policies, and device disposal logging.
 4. Technological Controls (A.8): Endpoint security, data masking, privileged access management (PAM), web filtering, and secure software development lifecycle (SSDLC).
 
-Use this audit matrix to conduct internal mock-audits before engaging certified third-party registrars.`,
+Use this audit matrix to conduct internal mock audits before engaging certified third-party registrars.`,
     author: 'CYGNUSA Information Security Group',
     imageUrl: iso27001InsightImg,
     tags: ['ISO 27001', 'Cybersecurity', 'Compliance', 'Audit Checklist', 'Governance'],

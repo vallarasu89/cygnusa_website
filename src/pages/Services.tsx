@@ -67,7 +67,7 @@ export const Services: React.FC = () => {
     <>
       <SEO
         title="Enterprise Technology Services | CYGNUSA Technologies"
-        description="Explore CYGNUSA's 8 core technology capabilities: Virtual CTO, Managed IT & Cloud, Cybersecurity & Compliance, Software Engineering, AI Integration, Staff Augmentation, Offshore Centers, and Reseller."
+        description="Explore CYGNUSA's 8 core technology capabilities: Virtual CTO, Managed IT & Cloud, Cybersecurity & Compliance, Software Engineering, AI Integration, Staff Augmentation, Offshore Centers, and Software & Hardware Reselling."
         canonical="https://www.cygnusa.in/services"
       />
 
@@ -193,7 +193,7 @@ export const Services: React.FC = () => {
             </div>
 
             <span className="text-xs text-cygnusa-mist font-medium">
-              Showing {filteredServices.length} Enterprise Capabilities
+              Showing {filteredServices.length} Enterprise {filteredServices.length === 1 ? 'Capability' : 'Capabilities'}
             </span>
           </div>
         </Container>

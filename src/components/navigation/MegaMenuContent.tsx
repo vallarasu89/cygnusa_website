@@ -38,7 +38,7 @@ export const MegaMenuContent: React.FC<MegaMenuContentProps> = ({
             onClick={(e) => handleLinkClick(e, link.href)}
             className="group block py-2.5 px-3 -mx-3 rounded-[5px] hover:bg-cygnusa-ether/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cygnusa-sky/40"
           >
-            <div className="flex items-center justify-between text-sm font-semibold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-150">
+            <div className="flex items-center justify-between text-sm font-semibold font-sans text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors duration-150">
               <span>{link.title}</span>
               <ArrowRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 text-cygnusa-sky shrink-0 ml-2" />
             </div>

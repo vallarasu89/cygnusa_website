@@ -177,8 +177,13 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/services/software-hardware-reseller" className="hover:text-white transition-colors">
-                  Software &amp; Hardware
+                <Link to="/services/software-reseller" className="hover:text-white transition-colors">
+                  Software Reseller
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/hardware-reseller" className="hover:text-white transition-colors">
+                  Hardware Reseller
                 </Link>
               </li>
             </ul>

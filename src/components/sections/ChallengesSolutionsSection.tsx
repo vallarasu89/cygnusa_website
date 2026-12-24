@@ -111,13 +111,6 @@ const SOLUTIONS = [
   },
 ] as const;
 
-const EMBLEM_PLACEMENTS = [
-  'top-[38%] left-[62%] -translate-x-1/2 -translate-y-1/2 h-11',
-  'top-[34%] left-[30%] -translate-x-1/2 -translate-y-1/2 h-10',
-  'bottom-8 right-9 h-10',
-  'top-8 left-9 h-10',
-] as const;
-
 const MotionLink = motion.create(Link);
 
 export const ChallengesSolutionsSection: React.FC = () => {
@@ -196,15 +189,13 @@ export const ChallengesSolutionsSection: React.FC = () => {
                     loading="lazy"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/25 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cygnusa-cosmic-navy/30 via-transparent to-slate-950/20" />
                   <img
                     src="/logos/cygnusa-emblem.png"
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className={`pointer-events-none absolute z-10 w-auto object-contain brightness-0 invert opacity-45 group-hover:opacity-65 mix-blend-overlay transition-opacity duration-300 select-none ${
-                      EMBLEM_PLACEMENTS[idx % EMBLEM_PLACEMENTS.length]
-                    }`}
+                    className="pointer-events-none absolute top-3.5 right-3.5 z-10 h-6 w-auto object-contain brightness-0 invert opacity-25 group-hover:opacity-45 drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)] transition-opacity duration-300 select-none"
                   />
                 </div>
 

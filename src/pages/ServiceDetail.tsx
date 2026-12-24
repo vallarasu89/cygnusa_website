@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 import { ContactCTASection } from '@/components/sections/ContactCTASection';
 import { SectionEyebrow } from '@/components/common/SectionEyebrow';
@@ -75,7 +76,7 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
       },
       {
         name: 'Enterprise Transformation',
-        subtitle: 'For complex multi-region modernisation',
+        subtitle: 'For complex multi-region modernization',
         specs: [
           'Dedicated principal architect + Virtual CTO pod',
           'Scale-readiness & application modernization',
@@ -87,7 +88,7 @@ const SERVICE_VSP_CONFIG: Record<string, ServiceVspConfig> = {
     faqs: [
       {
         q: 'What organizations benefit from a Virtual CTO?',
-        a: 'Small and Medium Businesses (SMBs) and growing organizations that need senior architectural leadership, vendor & cost optimization, and board-level tech strategy without the cost and rigidity of a full-time CTO.',
+        a: 'Small and Medium Businesses (SMBs) and growing organizations benefit most when they need senior architectural leadership, vendor and cost optimization, and board-level tech strategy without the cost and rigidity of a full-time CTO.',
       },
       {
         q: 'How is CYGNUSA Virtual CTO different from traditional consulting?',
@@ -237,9 +238,11 @@ export const ServiceDetail: React.FC = () => {
     return () => clearTimeout(timer);
   }, [hash, slug]);
   const [activeTab, setActiveTab] = useState<number>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   useEffect(() => {
     setActiveTab(0);
+    setOpenFaqIdx(0);
   }, [slug]);
 
   const service = SERVICES.find((s) => s.slug === slug);
@@ -685,7 +688,7 @@ export const ServiceDetail: React.FC = () => {
       {/* 6. RESOURCES & RELATED CASE STUDIES (Ether White #F0F9FF)             */}
       {/* ===================================================================== */}
       {relatedCases.length > 0 && (
-        <section id="spotlight" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
+        <section id="related-case-studies" className="bg-white py-16 md:py-24 border-b border-cygnusa-border scroll-mt-24">
           <Container>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div className="space-y-2">
@@ -710,7 +713,7 @@ export const ServiceDetail: React.FC = () => {
               {relatedCases[0] && (
                 <Reveal className="lg:col-span-6 flex">
                   <Link
-                    to={`/case-studies#${relatedCases[0].id}`}
+                    to={`/case-studies#${relatedCases[0].slug}`}
                     className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
                   >
                     <img
@@ -747,7 +750,7 @@ export const ServiceDetail: React.FC = () => {
               {relatedCases.length === 2 && relatedCases[1] && (
                 <Reveal delay={0.08} className="lg:col-span-6 flex">
                   <Link
-                    to={`/case-studies#${relatedCases[1].id}`}
+                    to={`/case-studies#${relatedCases[1].slug}`}
                     className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
                   >
                     <img
@@ -785,7 +788,7 @@ export const ServiceDetail: React.FC = () => {
                   {relatedCases.slice(1, 3).map((cs, idx) => (
                     <Reveal key={cs.id} delay={0.08 + idx * 0.08} className="flex-1 flex">
                       <Link
-                        to={`/case-studies#${cs.id}`}
+                        to={`/case-studies#${cs.slug}`}
                         className="group flex-1 w-full grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden bg-cygnusa-ether-slate border border-cygnusa-border shadow-subtle hover:shadow-card-hover hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300"
                       >
                         <div className="sm:col-span-5 relative min-h-[190px] bg-slate-950 overflow-hidden">
@@ -835,6 +838,56 @@ export const ServiceDetail: React.FC = () => {
                   ))}
                 </div>
               )}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* ===================================================================== */}
+      {/* 7. SERVICE-SPECIFIC FAQS                                              */}
+      {/* ===================================================================== */}
+      {config.faqs && config.faqs.length > 0 && (
+        <section id="faqs" className="bg-cygnusa-ether/50 py-16 md:py-20 border-b border-cygnusa-border scroll-mt-24">
+          <Container className="max-w-4xl">
+            <div className="text-center space-y-2 mb-10">
+              <SectionEyebrow align="center">Frequently Asked Questions</SectionEyebrow>
+              <h2 className="text-2xl sm:text-[28px] font-bold font-heading text-cygnusa-void tracking-normal">
+                {service.title} FAQs
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {config.faqs.map((faq, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="rounded-2xl border border-cygnusa-border bg-white overflow-hidden shadow-subtle"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 transition-colors"
+                    >
+                      <span className="text-sm sm:text-base font-bold font-heading text-cygnusa-void">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          'w-4 h-4 text-cygnusa-sky shrink-0 transition-transform duration-200',
+                          isOpen && 'rotate-180'
+                        )}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 pt-1 text-sm text-cygnusa-mist font-sans leading-relaxed border-t border-slate-100">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </Container>
         </section>

@@ -80,7 +80,7 @@ export const Solutions: React.FC = () => {
     <>
       <SEO
         title="Enterprise Technology Solutions | CYGNUSA Technologies"
-        description="Explore CYGNUSA's enterprise solutions: Cloud & Infrastructure, Digital Transformation, Application Modernisation, Enterprise Apps, ITaaS, and AI & Automation."
+        description="Explore CYGNUSA's enterprise solutions: Cloud & Infrastructure, Digital Transformation, Application Modernization, Enterprise Apps, ITaaS, and AI & Automation."
         canonical="https://www.cygnusa.in/solutions"
       />
 

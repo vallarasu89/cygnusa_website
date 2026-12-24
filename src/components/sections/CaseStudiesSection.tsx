@@ -64,7 +64,7 @@ export const CaseStudiesSection: React.FC = () => {
             {/* Left: Featured Dark Navy Spotlight Case Study (6 cols) */}
             <Reveal className="lg:col-span-6 flex">
               <Link
-                to={`/case-studies#${primaryCase.id}`}
+                to={`/case-studies#${primaryCase.slug}`}
                 className="group relative w-full rounded-3xl overflow-hidden bg-cygnusa-void text-white border border-slate-800 shadow-xl flex flex-col justify-end p-7 sm:p-9 min-h-[420px] hover:-translate-y-1 transition-all duration-300"
               >
                 <img
@@ -98,7 +98,7 @@ export const CaseStudiesSection: React.FC = () => {
               {secondaryCases.map((cs, idx) => (
                 <Reveal key={cs.id} delay={0.08 + idx * 0.08} className="flex-1 flex">
                   <Link
-                    to={`/case-studies#${cs.id}`}
+                    to={`/case-studies#${cs.slug}`}
                     className="group flex-1 w-full grid grid-cols-1 sm:grid-cols-12 rounded-2xl overflow-hidden bg-cygnusa-ether-slate border border-cygnusa-border shadow-subtle hover:shadow-card-hover hover:-translate-y-1 hover:border-cygnusa-sky/50 transition-all duration-300"
                   >
                     <div className="sm:col-span-5 relative min-h-[190px] bg-slate-950 overflow-hidden">

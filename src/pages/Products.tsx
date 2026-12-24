@@ -56,7 +56,7 @@ export const Products: React.FC = () => {
     <>
       <SEO
         title="Products"
-        description="Explore CYGNUSA Technologies proprietary enterprise products including Flipintro and WorkForce."
+        description="Explore CYGNUSA Technologies' proprietary enterprise products, Flipintro and WorkForce, built to streamline digital identity and workforce operations."
         canonical="https://www.cygnusa.in/products"
       />
 

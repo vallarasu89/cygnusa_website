@@ -16,8 +16,6 @@ export const ServicesITAnimation: React.FC = () => {
     let H = 0;
     let P = 0;
     let rafId = 0;
-    let ac: AudioContext | null = null;
-    let last = -1;
 
     const sm = (a: number, b: number, v: number) => {
       const q = Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -326,64 +324,7 @@ export const ServicesITAnimation: React.FC = () => {
       }
     };
 
-    const onPointerDown = () => {};
     // Thunder audio disabled per user request
-
-    const thunder = () => {
-      if (!ac || ac.state !== 'running') return;
-      const n = Math.floor(ac.sampleRate * 2.2);
-      const b = ac.createBuffer(1, n, ac.sampleRate);
-      const d = b.getChannelData(0);
-      let v = 0;
-      for (let i = 0; i < n; i++) {
-        const u = i / n;
-        v = (v + (Math.random() * 2 - 1) * 0.06) / 1.02;
-        d[i] = (v * 2.5 * (1 + 0.6 * Math.sin(u * 38)) + (Math.random() * 2 - 1) * Math.exp(-u * 40) * 0.5) * Math.exp(-u * 3.5);
-      }
-      const src = ac.createBufferSource();
-      const f = ac.createBiquadFilter();
-      src.buffer = b;
-      f.type = 'lowpass';
-      f.frequency.value = 900;
-      src.connect(f).connect(ac.destination);
-      src.start();
-    };
-
-    const storm = (t: number, pos: number, k: number) => {
-      const n = Math.floor(t / 1.7);
-      const age = t - n * 1.7;
-      for (let i = 0; i < 9; i++) {
-        const X = (i / 8) * W + Math.sin(t * 0.2 + i) * 60;
-        const r = W * 0.16;
-        const g = x.createRadialGradient(X, 0, 0, X, 0, r);
-        g.addColorStop(0, 'rgba(75,100,140,.45)');
-        g.addColorStop(1, 'transparent');
-        x.fillStyle = g;
-        x.fillRect(X - r, 0, r * 2, r);
-      }
-      if (age > 0.6) {
-        c.style.translate = '';
-        return;
-      }
-      if (n !== last) {
-        last = n;
-        thunder();
-      }
-      const a = (1 - age / 0.6) * (Math.sin(age * 55) > -0.4 ? 1 : 0.25);
-      const ty = H / 2 + [-200, -135, -65, -98][Math.round(pos)] * k;
-      x.fillStyle = `rgba(150,200,255,${a * 0.22})`;
-      x.fillRect(0, 0, W, H);
-      bolt(W * (0.2 + R(n) * 0.6), -10, W / 2, ty, n * 13 + 1, 3.5, a, 1);
-      if (n % 2) {
-        bolt(W * (R(n + 7) < 0.5 ? 0.08 : 0.92), -10, W * (R(n + 7) < 0.5 ? 0.2 : 0.8), H * 0.85, n * 29 + 3, 2, a * 0.8, 1);
-      }
-      const g = x.createRadialGradient(W / 2, ty, 0, W / 2, ty, 130 * k);
-      g.addColorStop(0, `rgba(220,242,255,${a})`);
-      g.addColorStop(1, 'transparent');
-      x.fillStyle = g;
-      x.fillRect(W / 2 - 130 * k, ty - 130 * k, 260 * k, 260 * k);
-      c.style.translate = `${Math.sin(t * 90) * 7 * a}px ${Math.cos(t * 77) * 5 * a}px`;
-    };
 
     const draw = (now: number) => {
       const t = now / 1000;
@@ -441,10 +382,6 @@ export const ServicesITAnimation: React.FC = () => {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', size);
-      window.removeEventListener('pointerdown', onPointerDown);
-      if (ac) {
-        ac.close().catch(() => {});
-      }
     };
   }, []);
 

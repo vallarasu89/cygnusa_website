@@ -139,9 +139,9 @@ export const IndustryDetail: React.FC = () => {
                   <span className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-md bg-cygnusa-cosmic/10 text-[10px] font-bold uppercase tracking-wider text-cygnusa-cosmic font-heading">
                     Featured Case Study
                   </span>
-                  <h4 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold font-heading text-cygnusa-void group-hover:text-cygnusa-cosmic transition-colors leading-snug">
                     {relatedCases[0].title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-cygnusa-mist font-sans line-clamp-3 leading-relaxed">
                     {relatedCases[0].challenge}
                   </p>

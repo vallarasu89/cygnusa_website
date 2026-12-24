@@ -93,7 +93,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         title: 'Leadership & Expertise',
         heading: 'Seasoned Technologists & Enterprise Executives',
         description:
-          'Our leadership brings over 25+ years of combined experience across enterprise cloud transformations, cybersecurity, and global software delivery.',
+          'Our leadership brings over 25 years of combined experience across enterprise cloud transformations, cybersecurity, and global software delivery.',
         links: [
           {
             title: 'Executive Advisory Team',
@@ -170,7 +170,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         ],
         featureCard: {
           title: 'Global Reach, Local Ownership',
-          description: 'Around-the-clock development and 24/7 incident response across global timezones.',
+          description: 'Around-the-clock development and 24/7 incident response across global time zones.',
           image: featuredCommercialVelocityImg,
           linkText: 'View Global Presence',
           linkHref: '/about#global',
@@ -431,7 +431,7 @@ export const NAVIGATION_DATA: NavItem[] = [
         ],
         featureCard: {
           title: 'Plug-and-Play Engineering Talent',
-          description: 'Experienced developers aligned with your timezone, working directly inside your GitHub and Jira.',
+          description: 'Experienced developers aligned with your time zone, working directly inside your GitHub and Jira.',
           image: featuredEngineeringTalentImg,
           linkText: 'Explore Staff Augmentation',
           linkHref: '/services/staff-augmentation#spotlight',
@@ -561,7 +561,7 @@ export const NAVIGATION_DATA: NavItem[] = [
       },
       {
         id: 'app-modern',
-        title: 'Application Modernisation',
+        title: 'Application Modernization',
         heading: 'Refactoring Monoliths for Cloud Agility',
         description:
           'Deconstruct brittle legacy applications into modular, cloud-native microservices and containerized environments.',
@@ -933,7 +933,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'APAC Dice App – Automotive Parts Platform',
             description: 'Onsite parts inspection, verification, and consolidation with real-time process control.',
-            href: '/case-studies',
+            href: '/case-studies#apac-dice-app',
           },
           {
             title: 'GoFuel Ecosystem – Licensed HSD Fuel Distribution',
@@ -988,7 +988,7 @@ export const NAVIGATION_DATA: NavItem[] = [
           {
             title: 'Aviation E-Commerce Platform – Curiohh Marketplace',
             description: 'In-airport duty-free & travel retail marketplace with seamless passenger ordering.',
-            href: '/case-studies#aviation-ecommerce-curiohh',
+            href: '/case-studies#aviation-ecommerce-platform',
           },
           {
             title: 'Mobile LMS Platform – Medical Exam Preparation',
@@ -996,32 +996,12 @@ export const NAVIGATION_DATA: NavItem[] = [
             href: '/case-studies#mobile-lms-platform',
           },
           {
-            title: 'AI Based Web & Mobile LMS Platform – Career Mentoring',
+            title: 'AI-Based Web & Mobile LMS Platform – Career Mentoring',
             description: 'AI-driven career mentoring, skill assessments, and personalized learning paths.',
-            href: '/case-studies#ai-lms-career-mentoring',
+            href: '/case-studies#ai-web-mobile-lms-platform',
           },
           {
-            title: 'AI Based Recruitment Platform – Integrated ATS',
-            description: 'AI-assisted candidate screening, interview scheduling, and applicant tracking.',
-            href: '/case-studies#ai-recruitment-platform',
-          },
-          {
-            title: 'Managed IT Services & Cloud Operations',
-            description: '24/7 enterprise IT infrastructure management, cloud governance, and SLA reliability.',
-            href: '/case-studies#managed-it-cloud-operations',
-          },
-          {
-            title: 'Managed Website Services – Centralized Web Operations',
-            description: 'Centralized multi-site web operations, uptime monitoring, and continuous updates.',
-            href: '/case-studies#managed-website-services',
-          },
-          {
-            title: 'AI Based Web & Mobile LMS Platform – Career Mentoring',
-            description: 'AI-driven career mentoring, skill assessments, and personalized learning paths.',
-            href: '/case-studies#ai-lms-career-mentoring',
-          },
-          {
-            title: 'AI Based Recruitment Platform – Integrated ATS',
+            title: 'AI-Based Recruitment Platform – Integrated ATS',
             description: 'AI-assisted candidate screening, interview scheduling, and applicant tracking.',
             href: '/case-studies#ai-recruitment-platform',
           },

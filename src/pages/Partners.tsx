@@ -85,7 +85,7 @@ export const Partners: React.FC = () => {
       description:
         'Direct Tier-1 procurement for Microsoft Enterprise Licensing, Dell servers, Lenovo workstations, and Cisco networking.',
       image: softwareHardwareImg,
-      href: '/services/software-hardware-reseller',
+      href: '/services/software-reseller',
       linkText: 'Explore Procurement',
     },
   ];

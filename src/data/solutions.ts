@@ -141,7 +141,7 @@ export const SOLUTIONS: SolutionItem[] = [
       'Zero-touch employee provisioning with pre-configured secure laptops.',
       '24/7 enterprise helpdesk resolving 85%+ of tickets on first contact.',
     ],
-    relatedServicesSlugs: ['managed-it-cloud', 'software-hardware-reseller'],
+    relatedServicesSlugs: ['managed-it-cloud', 'software-reseller', 'hardware-reseller'],
   },
   {
     id: 'sol-6',
